@@ -411,6 +411,40 @@ components:
           $ref: '#/components/schemas/PlaceCategoryOverview'
         geoJson:
           $ref: '#/components/schemas/GeoJsonPolygon'
+    Client:
+      type: object
+      required:
+        - buildNumber
+        - appVersion
+        - name
+      properties:
+        buildNumber:
+          type: string
+          example: '1060200'
+        appVersion:
+          type: string
+          example: 1.6.2
+        fcmRegistrationToken:
+          type: string
+          example: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
+        name:
+          type: string
+          example: Students app
+        id:
+          type: string
+          example: 5a54f626-4b7e-488e-a0e3-300f54051510
+    ClientVersionRequest:
+      type: object
+      required:
+        - buildNumber
+        - appVersion
+      properties:
+        buildNumber:
+          type: string
+          example: '1060200'
+        appVersion:
+          type: string
+          example: 1.6.2
     Department:
       type: object
       required:
@@ -425,6 +459,24 @@ components:
           nullable: true
         type:
           type: string
+    Device:
+      type: object
+      required:
+        - platform
+        - toothPicCompatible
+      properties:
+        name:
+          type: string
+        platform:
+          type: string
+        version:
+          type: string
+        model:
+          type: string
+        manufacturer:
+          type: string
+        toothPicCompatible:
+          type: boolean
     ErrorResponse:
       type: object
       properties:
@@ -432,6 +484,12 @@ components:
           type: integer
         message:
           type: string
+    FcmRegistrationRequest:
+      type: object
+      properties:
+        fcmRegistrationToken:
+          type: string
+          example: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
     Floor:
       type: object
       required:
@@ -517,6 +575,31 @@ components:
       example:
         latitude: 45.064254
         longitude: 7.657823
+    Identity:
+      type: object
+      required:
+        - username
+        - type
+        - clientId
+        - token
+      properties:
+        username:
+          type: string
+          example: s290683
+        type:
+          type: string
+          example: student
+        clientId:
+          type: string
+          example: 5a54f626-4b7e-488e-a0e3-300f54051510
+        token:
+          type: string
+          example: c679fa38ff665df6a676acd833194385
+      example:
+        username: s290683
+        type: student
+        clientId: 5a54f626-4b7e-488e-a0e3-300f54051510
+        token: c679fa38ff665df6a676acd833194385
     Place:
       type: object
       required:
