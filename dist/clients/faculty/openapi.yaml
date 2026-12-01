@@ -1109,42 +1109,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
         - Courses
-  /courses/{courseId}:
-    get:
-      operationId: Courses_getCourse
-      summary: Show course | Mostra corso
-      parameters:
-        - name: courseId
-          in: path
-          required: true
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/Course'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Courses
   /courses/{courseId}/files:
     get:
       operationId: Courses_getCourseFiles

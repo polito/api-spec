@@ -24,6 +24,16 @@ model UpdateAssignmentRequest {
 
 @tag("Courses")
 @route("/courses")
+interface StudentCoursesV1 {
+  @route("/{courseId}")
+  @get
+  @summary("Show course | Mostra corso")
+  @operationId("Courses_getCourse")
+  getCourse(@path courseId: integer): OkDataResponse<Course> | BaseErrors;
+}
+
+@tag("Courses")
+@route("/courses")
 interface StudentCourseAssignments {
   @route("/{courseId}/assignments")
   @get

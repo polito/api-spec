@@ -323,11 +323,6 @@ model CoursePreferencesRequest {
 @tag("Courses")
 @route("/courses")
 interface Courses {
-  @route("/{courseId}")
-  @get
-  @summary("Show course | Mostra corso")
-  getCourse(@path courseId: integer): OkDataResponse<Course> | BaseErrors;
-
   @route("/{courseId}/files")
   @get
   @summary("List files | Elenca file")
