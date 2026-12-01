@@ -15,6 +15,7 @@ tags:
   - name: News
   - name: People
   - name: Places
+  - name: Students
 paths:
   /announcements:
     get:
@@ -2392,8 +2393,6 @@ paths:
                     lastName: Sassi
                     username: s123456
                     email: s123456@studenti.polito.it
-                    picture:
-                      url: https://didattica.polito.it/photos/s123456.jpg
                     hasSpecialNeeds: true
                     isGraduating: false
                     hasTakenExam: true
@@ -2404,8 +2403,6 @@ paths:
                     lastName: Verdi
                     username: s234567
                     email: s234567@studenti.polito.it
-                    picture:
-                      url: https://didattica.polito.it/photos/s234567.jpg
                     hasSpecialNeeds: false
                     isGraduating: true
                     hasTakenExam: false
@@ -2591,22 +2588,16 @@ paths:
                     lastName: Bianchi
                     username: s345670
                     email: s345670@studenti.polito.it
-                    picture:
-                      url: https://didattica.polito.it/photos/s345670.jpg
                   - id: 345671
                     firstName: Federica
                     lastName: Rossi
                     username: s345671
                     email: s345671@studenti.polito.it
-                    picture:
-                      url: https://didattica.polito.it/photos/s345671.jpg
                   - id: 345672
                     firstName: Federica
                     lastName: Verdi
                     username: s345672
                     email: s345672@studenti.polito.it
-                    picture:
-                      url: https://didattica.polito.it/photos/s345672.jpg
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
@@ -2724,8 +2715,6 @@ paths:
                   lastName: Sassi
                   username: s123456
                   email: s123456@studenti.polito.it
-                  picture:
-                    url: https://didattica.polito.it/photos/s123456.jpg
                   hasSpecialNeeds: true
                   isGraduating: false
                   notes:
@@ -3634,6 +3623,144 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
         - People
+  /people/{personId}/picture:
+    get:
+      operationId: People_getPersonPicture
+      summary: Download staff picture | Scarica la fotografia del personale
+      description: Returns the staff picture as a downloadable file when available. | Restituisce la fotografia del personale come file scaricabile, se disponibile.
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '302':
+          description: Redirection
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The server cannot find the requested resource.
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - People
+  /students/{studentId}/picture:
+    get:
+      operationId: FacultyStudents_getStudentPicture
+      summary: Download student picture | Scarica la fotografia dello studente
+      description: Returns the student picture as a downloadable file when available. | Restituisce la fotografia dello studente come file scaricabile, se disponibile.
+      parameters:
+        - name: studentId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '302':
+          description: Redirection
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The server cannot find the requested resource.
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Students
+  /v2/courses/{courseId}:
+    get:
+      operationId: CoursesV2_getCourse
+      summary: Show course | Mostra corso
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/CourseV2'
+                required:
+                  - data
+              example:
+                data:
+                  id: 251008
+                  shortcode: 01NYHOV
+                  name: Programming Module A
+                  parentName: System and device programming
+                  teachingPeriod: 2-2
+                  teacherId: 3001
+                  teacherName: Mario Rossi
+                  isOverBooking: false
+                  category: I
+                  enrollmentRole: teacher
+                  year: '2025'
+                  style: null
+                  cfu: 5
+                  links: []
+                  moodleCourses: null
+                  vcPreviousYears: []
+                  vcOtherCourses: []
+                  notifications:
+                    notices: true
+                    files: true
+                    lectures: true
+                  staff:
+                    - role: teacher
+                      id: 3001
+                    - role: collaborator
+                      id: 3002
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Courses
   /v2/place-categories:
     get:
       operationId: PlaceCategories_getPlaceCategories
@@ -4978,6 +5105,177 @@ components:
             color: '#2563EB'
             icon: faCode
             label: SDP
+    CourseStaffRole:
+      type: string
+      enum:
+        - teacher
+        - collaborator
+    CourseV2:
+      type: object
+      required:
+        - name
+        - staff
+      properties:
+        name:
+          type: string
+          description: Course name; for a module, this is the module name. | Nome dell'insegnamento; se si tratta di un modulo, è il nome del modulo.
+        parentName:
+          type: string
+          description: Name of the full course, present when this course is a module. | Nome dell'insegnamento completo, presente se questo insegnamento è un modulo.
+        staff:
+          type: array
+          items:
+            type: object
+            properties:
+              role:
+                $ref: '#/components/schemas/CourseStaffRole'
+              id:
+                type: number
+                example: 244577
+            required:
+              - role
+              - id
+      allOf:
+        - type: object
+          required:
+            - cfu
+            - links
+            - moodleCourses
+            - vcPreviousYears
+            - vcOtherCourses
+            - notifications
+            - id
+            - shortcode
+            - teachingPeriod
+            - teacherId
+            - teacherName
+            - isOverBooking
+            - category
+            - enrollmentRole
+            - year
+            - style
+          properties:
+            cfu:
+              type: integer
+              example: 10
+            links:
+              type: array
+              items:
+                type: object
+                properties:
+                  url:
+                    type: string
+                    example: https://docs.google.com/document/d/13hpWEDQxziSkhSU0PuqxMXntqZYp3ffDKZ2-umQ7Ywo/edit?usp=sharing
+                  description:
+                    type: string
+                    example: Calendario settimanale dei contenuti del corso
+                required:
+                  - url
+            moodleCourses:
+              type: array
+              items:
+                type: object
+                properties:
+                  name:
+                    type: string
+                    example: Analisi Matematica I
+                  id:
+                    type: string
+                    example: '645376'
+              nullable: true
+            vcPreviousYears:
+              type: array
+              items:
+                $ref: '#/components/schemas/CourseModuleEdition'
+              example:
+                - id: 244577
+                  name: Fisica I
+                  year: '2021'
+            vcOtherCourses:
+              type: array
+              items:
+                type: object
+                properties:
+                  year:
+                    type: string
+                    example: '2021'
+                  name:
+                    type: string
+                    example: Fisica II
+                  id:
+                    type: integer
+                    example: 244577
+                required:
+                  - year
+                  - name
+                  - id
+              description: Other editions/courses to be included in virtual classrooms
+            notifications:
+              type: object
+              properties:
+                notices:
+                  type: boolean
+                  example: true
+                files:
+                  type: boolean
+                  example: true
+                lectures:
+                  type: boolean
+                  example: true
+              required:
+                - notices
+                - files
+                - lectures
+            id:
+              type: integer
+              nullable: true
+              description: |-
+                The identifier for the current instance of this course.
+                If null this is not a teaching (such as thesis), it won't have a course page
+              example: 258674
+            shortcode:
+              type: string
+              example: 01NYHOV
+            teachingPeriod:
+              type: string
+              description: The semester(s) this course belongs to
+              example: 2-2
+            teacherId:
+              type: integer
+              nullable: true
+              example: 2893
+            teacherName:
+              type: string
+              nullable: true
+              example: Mario Rossi
+            isOverBooking:
+              type: boolean
+              example: false
+            category:
+              type: string
+              description: |-
+                Defines the course type and whether the course page should be opened
+                when no instructor is assigned to the course.
+              example: I
+            enrollmentRole:
+              allOf:
+                - $ref: '#/components/schemas/CourseEnrollmentRole'
+              description: Type of enrollment of the user for this course
+              example: student
+            year:
+              type: string
+              example: '2022'
+            style:
+              type: object
+              allOf:
+                - $ref: '#/components/schemas/Symbol'
+              nullable: true
+              description: Custom icon, color and label (acronym) chosen by the user for this course. `null` if never set
+              example:
+                color: '#2563EB'
+                icon: faCode
+                label: SDP
+          description: The template for omitting properties.
     CreateBookingRequest:
       type: object
       required:
@@ -5358,15 +5656,6 @@ components:
         email:
           type: string
           example: s123456@studenti.polito.it
-        picture:
-          type: object
-          properties:
-            url:
-              type: string
-              format: uri
-              example: https://example.com/picture.jpg
-          required:
-            - url
         course:
           type: object
           properties:
@@ -5432,15 +5721,6 @@ components:
         email:
           type: string
           example: s123456@studenti.polito.it
-        picture:
-          type: object
-          properties:
-            url:
-              type: string
-              format: uri
-              example: https://example.com/picture.jpg
-          required:
-            - url
     FacultyCourseStudentsStats:
       type: object
       required:

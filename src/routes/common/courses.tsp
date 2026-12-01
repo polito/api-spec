@@ -144,6 +144,26 @@ model Course extends CourseModule {
   }[];
 }
 
+enum CourseStaffRole {
+  teacher: "teacher",
+  collaborator: "collaborator",
+}
+
+model CourseV2 extends OmitProperties<Course, "name" | "staff"> {
+  /** Course name; for a module, this is the module name. | Nome dell'insegnamento; se si tratta di un modulo, è il nome del modulo. */
+  name: string;
+
+  /** Name of the full course, present when this course is a module. | Nome dell'insegnamento completo, presente se questo insegnamento è un modulo. */
+  parentName?: string;
+
+  staff: {
+    role: CourseStaffRole;
+
+    @example(244577)
+    id: numeric;
+  }[];
+}
+
 @example(_ex_course_directory)
 model CourseDirectory {
   id: string;
@@ -228,6 +248,12 @@ interface CoursesV2 {
   @summary("List courses | Elenca corsi")
   @opExample(_ex_courses_list)
   getCourses(): OkDataResponse<CourseOverview[]> | BaseErrors;
+
+  @route("/{courseId}")
+  @get
+  @summary("Show course | Mostra corso")
+  @opExample(_ex_course_v2_detail)
+  getCourse(@path courseId: integer): OkDataResponse<CourseV2> | BaseErrors;
 }
 
 model CourseAssignment {

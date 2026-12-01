@@ -26,11 +26,6 @@ model FacultyCourseStudentOverview {
 
   @example("s123456@studenti.polito.it")
   email: string;
-
-  picture?: {
-    @example("https://example.com/picture.jpg")
-    url: url;
-  };
 }
 
 model FacultyCourseEnrolledStudentOverview

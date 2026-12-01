@@ -76,7 +76,6 @@ const _ex_listFacultyCourseStudents_resp = #{
           lastName: "Sassi",
           username: "s123456",
           email: "s123456@studenti.polito.it",
-          picture: #{ url: "https://didattica.polito.it/photos/s123456.jpg" },
           hasSpecialNeeds: true,
           isGraduating: false,
           hasTakenExam: true,
@@ -88,7 +87,6 @@ const _ex_listFacultyCourseStudents_resp = #{
           lastName: "Verdi",
           username: "s234567",
           email: "s234567@studenti.polito.it",
-          picture: #{ url: "https://didattica.polito.it/photos/s234567.jpg" },
           hasSpecialNeeds: false,
           isGraduating: true,
           hasTakenExam: false,
@@ -111,7 +109,6 @@ const _ex_searchEnrollableStudents_resp = #{
           lastName: "Bianchi",
           username: "s345670",
           email: "s345670@studenti.polito.it",
-          picture: #{ url: "https://didattica.polito.it/photos/s345670.jpg" },
         },
         #{
           id: 345671,
@@ -119,7 +116,6 @@ const _ex_searchEnrollableStudents_resp = #{
           lastName: "Rossi",
           username: "s345671",
           email: "s345671@studenti.polito.it",
-          picture: #{ url: "https://didattica.polito.it/photos/s345671.jpg" },
         },
         #{
           id: 345672,
@@ -127,7 +123,6 @@ const _ex_searchEnrollableStudents_resp = #{
           lastName: "Verdi",
           username: "s345672",
           email: "s345672@studenti.polito.it",
-          picture: #{ url: "https://didattica.polito.it/photos/s345672.jpg" },
         }
       ],
     },
@@ -178,7 +173,6 @@ const _ex_getFacultyCourseStudent_resp = #{
         lastName: "Sassi",
         username: "s123456",
         email: "s123456@studenti.polito.it",
-        picture: #{ url: "https://didattica.polito.it/photos/s123456.jpg" },
         hasSpecialNeeds: true,
         isGraduating: false,
         notes: #["Dual Career"],

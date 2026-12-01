@@ -90,6 +90,39 @@ const _ex_course_file_overview = #{
   checksum: "deadbeefcafebabe0000000000000000",
 };
 
+const _ex_course_v2_detail = #{
+  parameters: #{ courseId: 251008 },
+  returnType: #{
+    statusCode: 200,
+    body: #{
+      data: #{
+        id: 251008,
+        shortcode: "01NYHOV",
+        name: "Programming Module A",
+        parentName: "System and device programming",
+        teachingPeriod: "2-2",
+        teacherId: 3001,
+        teacherName: "Mario Rossi",
+        isOverBooking: false,
+        category: "I",
+        enrollmentRole: CourseEnrollmentRole.teacher,
+        year: "2025",
+        style: null,
+        cfu: 5,
+        links: #[],
+        moodleCourses: null,
+        vcPreviousYears: #[],
+        vcOtherCourses: #[],
+        notifications: #{ notices: true, files: true, lectures: true },
+        staff: #[
+          #{ role: CourseStaffRole.teacher, id: 3001 },
+          #{ role: CourseStaffRole.collaborator, id: 3002 }
+        ],
+      },
+    },
+  },
+};
+
 const _ex_courses_list = #{
   returnType: #{
     statusCode: 200,

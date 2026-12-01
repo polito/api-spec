@@ -88,4 +88,17 @@ interface People {
   @route("/{personId}")
   @summary("Show person | Mostra persona")
   getPerson(@path personId: numeric): OkDataResponse<Person> | BaseErrors;
+
+  @get
+  @route("/{personId}/picture")
+  @summary("Download staff picture | Scarica la fotografia del personale")
+  @doc("Returns the staff picture as a downloadable file when available. | Restituisce la fotografia del personale come file scaricabile, se disponibile.")
+  getPersonPicture(@path personId: numeric):
+    | {
+        @header contentType: "application/octet-stream";
+        @body body: bytes;
+      }
+    | RedirectResponse
+    | NotFoundResponse
+    | BaseErrors;
 }
