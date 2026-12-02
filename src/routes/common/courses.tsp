@@ -99,7 +99,18 @@ model CourseOverview extends CourseModuleOverview {
   modules: CourseModuleOverview[] | null;
 }
 
-model Course extends CourseModule {
+enum CourseStaffRole {
+  teacher: "teacher",
+  collaborator: "collaborator",
+}
+
+model CourseV2 extends CourseModule {
+  /** Course name; for a module, this is the module name. | Nome dell'insegnamento; se si tratta di un modulo, è il nome del modulo. */
+  name: string;
+
+  /** Name of the full course, present when this course is a module. | Nome dell'insegnamento completo, presente se questo insegnamento è un modulo. */
+  parentName?: string;
+
   @example(10)
   cfu: integer;
 
@@ -136,26 +147,6 @@ model Course extends CourseModule {
     @example(true)
     lectures: boolean;
   };
-  staff: {
-    role: string;
-
-    @example(244577)
-    id: numeric;
-  }[];
-}
-
-enum CourseStaffRole {
-  teacher: "teacher",
-  collaborator: "collaborator",
-}
-
-model CourseV2 extends OmitProperties<Course, "name" | "staff"> {
-  /** Course name; for a module, this is the module name. | Nome dell'insegnamento; se si tratta di un modulo, è il nome del modulo. */
-  name: string;
-
-  /** Name of the full course, present when this course is a module. | Nome dell'insegnamento completo, presente se questo insegnamento è un modulo. */
-  parentName?: string;
-
   staff: {
     role: CourseStaffRole;
 

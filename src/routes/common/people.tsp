@@ -42,9 +42,6 @@ model PersonOverview {
   @example("Corno")
   lastName: string;
 
-  @example("https://www.swas.polito.it/_library/image_pub.asp?matricola=002154")
-  picture: string | null;
-
   @example("Docente")
   role: string;
 }

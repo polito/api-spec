@@ -4615,103 +4615,6 @@ components:
           type: string
           format: uri
           example: https://didattica.polito.it/docs/handbook.pdf
-    Course:
-      type: object
-      required:
-        - cfu
-        - links
-        - moodleCourses
-        - vcPreviousYears
-        - vcOtherCourses
-        - notifications
-        - staff
-      properties:
-        cfu:
-          type: integer
-          example: 10
-        links:
-          type: array
-          items:
-            type: object
-            properties:
-              url:
-                type: string
-                example: https://docs.google.com/document/d/13hpWEDQxziSkhSU0PuqxMXntqZYp3ffDKZ2-umQ7Ywo/edit?usp=sharing
-              description:
-                type: string
-                example: Calendario settimanale dei contenuti del corso
-            required:
-              - url
-        moodleCourses:
-          type: array
-          items:
-            type: object
-            properties:
-              name:
-                type: string
-                example: Analisi Matematica I
-              id:
-                type: string
-                example: '645376'
-          nullable: true
-        vcPreviousYears:
-          type: array
-          items:
-            $ref: '#/components/schemas/CourseModuleEdition'
-          example:
-            - id: 244577
-              name: Fisica I
-              year: '2021'
-        vcOtherCourses:
-          type: array
-          items:
-            type: object
-            properties:
-              year:
-                type: string
-                example: '2021'
-              name:
-                type: string
-                example: Fisica II
-              id:
-                type: integer
-                example: 244577
-            required:
-              - year
-              - name
-              - id
-          description: Other editions/courses to be included in virtual classrooms
-        notifications:
-          type: object
-          properties:
-            notices:
-              type: boolean
-              example: true
-            files:
-              type: boolean
-              example: true
-            lectures:
-              type: boolean
-              example: true
-          required:
-            - notices
-            - files
-            - lectures
-        staff:
-          type: array
-          items:
-            type: object
-            properties:
-              role:
-                type: string
-              id:
-                type: number
-                example: 244577
-            required:
-              - role
-              - id
-      allOf:
-        - $ref: '#/components/schemas/CourseModule'
     CourseAssignment:
       type: object
       required:
@@ -5080,6 +4983,12 @@ components:
       type: object
       required:
         - name
+        - cfu
+        - links
+        - moodleCourses
+        - vcPreviousYears
+        - vcOtherCourses
+        - notifications
         - staff
       properties:
         name:
@@ -5088,6 +4997,77 @@ components:
         parentName:
           type: string
           description: Name of the full course, present when this course is a module. | Nome dell'insegnamento completo, presente se questo insegnamento è un modulo.
+        cfu:
+          type: integer
+          example: 10
+        links:
+          type: array
+          items:
+            type: object
+            properties:
+              url:
+                type: string
+                example: https://docs.google.com/document/d/13hpWEDQxziSkhSU0PuqxMXntqZYp3ffDKZ2-umQ7Ywo/edit?usp=sharing
+              description:
+                type: string
+                example: Calendario settimanale dei contenuti del corso
+            required:
+              - url
+        moodleCourses:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                example: Analisi Matematica I
+              id:
+                type: string
+                example: '645376'
+          nullable: true
+        vcPreviousYears:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourseModuleEdition'
+          example:
+            - id: 244577
+              name: Fisica I
+              year: '2021'
+        vcOtherCourses:
+          type: array
+          items:
+            type: object
+            properties:
+              year:
+                type: string
+                example: '2021'
+              name:
+                type: string
+                example: Fisica II
+              id:
+                type: integer
+                example: 244577
+            required:
+              - year
+              - name
+              - id
+          description: Other editions/courses to be included in virtual classrooms
+        notifications:
+          type: object
+          properties:
+            notices:
+              type: boolean
+              example: true
+            files:
+              type: boolean
+              example: true
+            lectures:
+              type: boolean
+              example: true
+          required:
+            - notices
+            - files
+            - lectures
         staff:
           type: array
           items:
@@ -5107,146 +5087,7 @@ components:
               - id
               - name
       allOf:
-        - type: object
-          required:
-            - cfu
-            - links
-            - moodleCourses
-            - vcPreviousYears
-            - vcOtherCourses
-            - notifications
-            - id
-            - shortcode
-            - teachingPeriod
-            - teacherId
-            - teacherName
-            - isOverBooking
-            - category
-            - enrollmentRole
-            - year
-            - style
-          properties:
-            cfu:
-              type: integer
-              example: 10
-            links:
-              type: array
-              items:
-                type: object
-                properties:
-                  url:
-                    type: string
-                    example: https://docs.google.com/document/d/13hpWEDQxziSkhSU0PuqxMXntqZYp3ffDKZ2-umQ7Ywo/edit?usp=sharing
-                  description:
-                    type: string
-                    example: Calendario settimanale dei contenuti del corso
-                required:
-                  - url
-            moodleCourses:
-              type: array
-              items:
-                type: object
-                properties:
-                  name:
-                    type: string
-                    example: Analisi Matematica I
-                  id:
-                    type: string
-                    example: '645376'
-              nullable: true
-            vcPreviousYears:
-              type: array
-              items:
-                $ref: '#/components/schemas/CourseModuleEdition'
-              example:
-                - id: 244577
-                  name: Fisica I
-                  year: '2021'
-            vcOtherCourses:
-              type: array
-              items:
-                type: object
-                properties:
-                  year:
-                    type: string
-                    example: '2021'
-                  name:
-                    type: string
-                    example: Fisica II
-                  id:
-                    type: integer
-                    example: 244577
-                required:
-                  - year
-                  - name
-                  - id
-              description: Other editions/courses to be included in virtual classrooms
-            notifications:
-              type: object
-              properties:
-                notices:
-                  type: boolean
-                  example: true
-                files:
-                  type: boolean
-                  example: true
-                lectures:
-                  type: boolean
-                  example: true
-              required:
-                - notices
-                - files
-                - lectures
-            id:
-              type: integer
-              nullable: true
-              description: |-
-                The identifier for the current instance of this course.
-                If null this is not a teaching (such as thesis), it won't have a course page
-              example: 258674
-            shortcode:
-              type: string
-              example: 01NYHOV
-            teachingPeriod:
-              type: string
-              description: The semester(s) this course belongs to
-              example: 2-2
-            teacherId:
-              type: integer
-              nullable: true
-              example: 2893
-            teacherName:
-              type: string
-              nullable: true
-              example: Mario Rossi
-            isOverBooking:
-              type: boolean
-              example: false
-            category:
-              type: string
-              description: |-
-                Defines the course type and whether the course page should be opened
-                when no instructor is assigned to the course.
-              example: I
-            enrollmentRole:
-              allOf:
-                - $ref: '#/components/schemas/CourseEnrollmentRole'
-              description: Type of enrollment of the user for this course
-              example: student
-            year:
-              type: string
-              example: '2022'
-            style:
-              type: object
-              allOf:
-                - $ref: '#/components/schemas/Symbol'
-              nullable: true
-              description: Custom icon, color and label (acronym) chosen by the user for this course. `null` if never set
-              example:
-                color: '#2563EB'
-                icon: faCode
-                label: SDP
-          description: The template for omitting properties.
+        - $ref: '#/components/schemas/CourseModule'
     CreateBookingRequest:
       type: object
       required:
@@ -6176,7 +6017,6 @@ components:
         id: 2154
         firstName: Fulvio
         lastName: Corno
-        picture: https://www.swas.polito.it/_library/image_pub.asp?matricola=002154
         role: Docente
         email: fulvio.corno@polito.it
         phoneNumbers:
@@ -6230,7 +6070,6 @@ components:
         - id
         - firstName
         - lastName
-        - picture
         - role
       properties:
         id:
@@ -6242,10 +6081,6 @@ components:
         lastName:
           type: string
           example: Corno
-        picture:
-          type: string
-          nullable: true
-          example: https://www.swas.polito.it/_library/image_pub.asp?matricola=002154
         role:
           type: string
           example: Docente
@@ -6253,7 +6088,6 @@ components:
         id: 2154
         firstName: Fulvio
         lastName: Corno
-        picture: https://www.swas.polito.it/_library/image_pub.asp?matricola=002154
         role: Docente
     PhoneNumber:
       type: object
