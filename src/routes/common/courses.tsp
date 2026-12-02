@@ -161,6 +161,10 @@ model CourseV2 extends OmitProperties<Course, "name" | "staff"> {
 
     @example(244577)
     id: numeric;
+
+    /** Display name of the staff member. | Nome visualizzato del membro dello staff. */
+    @example("Mario Rossi")
+    name: string;
   }[];
 }
 

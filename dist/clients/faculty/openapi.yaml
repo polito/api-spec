@@ -3709,8 +3709,10 @@ paths:
                   staff:
                     - role: teacher
                       id: 3001
+                      name: Mario Rossi
                     - role: collaborator
                       id: 3002
+                      name: Giovanni Verdi
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
@@ -5096,9 +5098,14 @@ components:
               id:
                 type: number
                 example: 244577
+              name:
+                type: string
+                description: Display name of the staff member. | Nome visualizzato del membro dello staff.
+                example: Mario Rossi
             required:
               - role
               - id
+              - name
       allOf:
         - type: object
           required:

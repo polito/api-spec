@@ -115,8 +115,12 @@ const _ex_course_v2_detail = #{
         vcOtherCourses: #[],
         notifications: #{ notices: true, files: true, lectures: true },
         staff: #[
-          #{ role: CourseStaffRole.teacher, id: 3001 },
-          #{ role: CourseStaffRole.collaborator, id: 3002 }
+          #{ role: CourseStaffRole.teacher, id: 3001, name: "Mario Rossi" },
+          #{
+            role: CourseStaffRole.collaborator,
+            id: 3002,
+            name: "Giovanni Verdi",
+          }
         ],
       },
     },
