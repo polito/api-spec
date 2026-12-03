@@ -35,6 +35,12 @@ enum CourseEnrollmentRole {
   collaborator: "collaborator",
 }
 
+enum CourseNoticeStatus {
+  visible: "visible",
+  draft: "draft",
+  expired: "expired",
+}
+
 @example(_ex_course_module)
 model CourseModule {
   /** The identifier for the current instance of this course.
@@ -93,7 +99,18 @@ model CourseOverview extends CourseModuleOverview {
   modules: CourseModuleOverview[] | null;
 }
 
-model Course extends CourseModule {
+enum CourseStaffRole {
+  teacher: "teacher",
+  collaborator: "collaborator",
+}
+
+model CourseV2 extends CourseModule {
+  /** Course name; for a module, this is the module name. | Nome dell'insegnamento; se si tratta di un modulo, è il nome del modulo. */
+  name: string;
+
+  /** Name of the full course, present when this course is a module. | Nome dell'insegnamento completo, presente se questo insegnamento è un modulo. */
+  parentName?: string;
+
   @example(10)
   cfu: integer;
 
@@ -131,10 +148,14 @@ model Course extends CourseModule {
     lectures: boolean;
   };
   staff: {
-    role: string;
+    role: CourseStaffRole;
 
     @example(244577)
     id: numeric;
+
+    /** Display name of the staff member. | Nome visualizzato del membro dello staff. */
+    @example("Mario Rossi")
+    name: string;
   }[];
 }
 
@@ -222,11 +243,12 @@ interface CoursesV2 {
   @summary("List courses | Elenca corsi")
   @opExample(_ex_courses_list)
   getCourses(): OkDataResponse<CourseOverview[]> | BaseErrors;
-}
 
-model CourseAssignmentUpload {
-  description: HttpPart<string>;
-  file: HttpPart<bytes>;
+  @route("/{courseId}")
+  @get
+  @summary("Show course | Mostra corso")
+  @opExample(_ex_course_v2_detail)
+  getCourse(@path courseId: integer): OkDataResponse<CourseV2> | BaseErrors;
 }
 
 model CourseAssignment {
@@ -254,17 +276,26 @@ model CourseAssignment {
   sizeInKiloBytes: integer;
 }
 
-model CourseNotices {
+model CourseNotice {
   @example(360724)
   id: integer;
 
+  /** Publication date displayed to the user, supplied by the server:
+   * visibleFrom when set, otherwise the notice creation timestamp.
+   * Data di pubblicazione mostrata all'utente, fornita dal server:
+   * visibleFrom se valorizzato, altrimenti il timestamp di creazione dell'avviso.
+   */
   @example(utcDateTime.fromISO("2022-07-03T14:00:00Z"))
   publishedAt: utcDateTime;
 
-  expiresAt: utcDateTime | null;
+  /** End of visibility in UTC; null means no upper bound. | Fine della visibilità in UTC; null indica nessun limite superiore. */
+  visibleUntil: utcDateTime | null;
 
   @example("<p>Conferma spostamento orario esame:</p><p><b>Ore 15</b></p>")
   content: string;
+
+  @example(CourseNoticeStatus.visible)
+  status: CourseNoticeStatus;
 }
 
 model CoursePreferencesRequest {
@@ -284,20 +315,9 @@ model CoursePreferencesRequest {
   style?: Symbol | null;
 }
 
-model UpdateAssignmentRequest {
-  /** Set to a date to withdraw the assignment, `null` to restore it */
-  @example(utcDateTime.fromISO("2022-09-03T10:00:00Z"))
-  deletedAt: utcDateTime | null;
-}
-
 @tag("Courses")
 @route("/courses")
 interface Courses {
-  @route("/{courseId}")
-  @get
-  @summary("Show course | Mostra corso")
-  getCourse(@path courseId: integer): OkDataResponse<Course> | BaseErrors;
-
   @route("/{courseId}/files")
   @get
   @summary("List files | Elenca file")
@@ -315,35 +335,6 @@ interface Courses {
     | NotFoundResponse
     | BaseErrors;
 
-  @route("/{courseId}/assignments")
-  @get
-  @summary("List assignments | Elenca elaborati")
-  @opExample(_ex_getCourseAssignments_resp)
-  getCourseAssignments(
-    @path courseId: integer,
-  ): OkDataResponse<CourseAssignment[]> | BaseErrors;
-
-  @route("/{courseId}/assignments")
-  @post
-  @summary("Upload assignment | Carica elaborato")
-  uploadCourseAssignment(
-    @path courseId: integer,
-    @header contentType: "multipart/form-data",
-    @multipartBody body: CourseAssignmentUpload,
-  ): NoContentResponse | BaseErrors;
-
-  /**
-   * Withdraws the assignment if `deletedAt` is set to a date, restores it if `deletedAt` is `null`.
-   */
-  @route("/{courseId}/assignments/{assignmentId}")
-  @patch(#{ implicitOptionality: false })
-  @summary("Update assignment | Aggiorna elaborato")
-  updateAssignment(
-    @path courseId: integer,
-    @path assignmentId: integer,
-    @body body: UpdateAssignmentRequest,
-  ): NoContentResponse | BaseErrors;
-
   @route("/{courseId}/guide")
   @get
   @summary("Show guide | Mostra guida")
@@ -358,7 +349,7 @@ interface Courses {
   @opExample(_ex_getCourseNotices_resp)
   getCourseNotices(
     @path courseId: integer,
-  ): OkDataResponse<CourseNotices[]> | BaseErrors;
+  ): OkDataResponse<CourseNotice[]> | BaseErrors;
 
   @route("/{courseId}/virtual-classrooms")
   @get
