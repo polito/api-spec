@@ -132,10 +132,7 @@ const _ex_checkAttendance_resp = #{
 
 // Notify exam subscribers example
 const _ex_notifyExamSubscribers_resp = #{
-  returnType: #{
-    statusCode: 202,
-    body: #{ data: #{ status: "accepted", trackingId: "track-abc-123" } },
-  },
+  returnType: #{ statusCode: 202 },
 };
 
 // Add student to exam example (201 - created)

@@ -1742,19 +1742,6 @@ paths:
       responses:
         '202':
           description: The request has been accepted for processing, but processing has not yet completed.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/AcceptedData'
-                required:
-                  - data
-              example:
-                data:
-                  status: accepted
-                  trackingId: track-abc-123
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
@@ -3264,18 +3251,6 @@ security:
   - BearerAuth: []
 components:
   schemas:
-    AcceptedData:
-      type: object
-      required:
-        - status
-        - trackingId
-      properties:
-        status:
-          type: string
-          example: accepted
-        trackingId:
-          type: string
-          example: track-abc-123
     Announcement:
       type: object
       required:
@@ -4618,7 +4593,7 @@ components:
       required:
         - subject
         - message
-        - channels
+        - channel
         - recipients
       properties:
         subject:
@@ -4630,14 +4605,11 @@ components:
           type: string
           description: Body of the message
           example: Si comunica che l'orario dell'esame è stato spostato alle ore 14:00.
-        channels:
-          type: array
-          items:
-            $ref: '#/components/schemas/NotificationChannel'
-          description: Delivery channels for the message
-          example:
-            - email
-            - notification
+        channel:
+          allOf:
+            - $ref: '#/components/schemas/NotificationChannel'
+          description: Delivery channel for the message
+          example: email
         recipients:
           allOf:
             - $ref: '#/components/schemas/ExamNotificationRecipients'

@@ -158,9 +158,9 @@ model ExamNotificationRequest {
   @example("Si comunica che l'orario dell'esame è stato spostato alle ore 14:00.")
   message: string;
 
-  /** Delivery channels for the message */
-  @example(#[NotificationChannel.email, NotificationChannel.notification])
-  channels: NotificationChannel[];
+  /** Delivery channel for the message */
+  @example(NotificationChannel.email)
+  channel: NotificationChannel;
 
   /** Students booked for the exam who should receive the message. | Studenti iscritti all'appello a cui inviare il messaggio. */
   @example(#{ type: "courses", courseInstanceIds: #[0, 1] })
@@ -175,14 +175,6 @@ model EnrollmentCheckResult {
   /** Outcome message of the enrollment check */
   @example("Lo studente può essere iscritto all'appello")
   message: string;
-}
-
-model AcceptedData {
-  @example("accepted")
-  status: string;
-
-  @example("track-abc-123")
-  trackingId: string;
 }
 
 @tag("Faculty - Exams")
@@ -218,9 +210,7 @@ interface FacultyExams extends Exams<FacultyExam> {
   notifyExamSubscribers(
     @path examId: integer,
     @body body: ExamNotificationRequest,
-  ): AcceptedResponse<{
-    data: AcceptedData;
-  }> | NotAuthorized | BaseErrors;
+  ): { @statusCode statusCode: 202 } | NotAuthorized | BaseErrors;
 
   @route("/{examId}/students/{studentId}")
   @get
