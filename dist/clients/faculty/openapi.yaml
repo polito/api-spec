@@ -1602,14 +1602,16 @@ paths:
               example:
                 data:
                   - id: 888122
-                    courseId: 262147
-                    courseShortcode: 02JSKOV
-                    courseName: Human Computer Interaction
-                    teacher:
-                      id: 1847
-                      name: Antonio Lioy
-                    surnameRange: AAA-MMM
-                    courseInstanceId: 0
+                    course:
+                      id: 262147
+                      shortcode: 02JSKOV
+                      name: Human Computer Interaction
+                      teacher:
+                        id: 1847
+                        name: Antonio Lioy
+                      surnameRange: AAA-MMM
+                      courseInstanceId: 0
+                      moduleNumber: 1
                     aggregatedCourses:
                       - teacher:
                           id: 1847
@@ -1634,7 +1636,6 @@ paths:
                     examEndsAt: '2026-09-02T17:00:00Z'
                     bookedCount: 42
                     availableCount: 8
-                    moduleNumber: 1
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
@@ -4404,10 +4405,7 @@ components:
       type: object
       required:
         - id
-        - courseId
-        - courseShortcode
-        - courseName
-        - teacherId
+        - course
         - type
         - bookingStartsAt
         - bookingEndsAt
@@ -4415,40 +4413,14 @@ components:
         - examEndsAt
         - bookedCount
         - availableCount
-        - moduleNumber
       properties:
         id:
           type: integer
           description: The exam call (appello) identifier
-        courseId:
-          type: number
-          description: Corresponds to the internal "id_inc" value
-        courseShortcode:
-          type: string
-        courseName:
-          type: string
-        courseInstanceId:
-          type: integer
-          nullable: true
-          description: |-
-            Instance number assigned to this course.
-            Corresponds to the internal "num_cor" value.
-          example: 0
-        surnameRange:
-          type: string
-          nullable: true
-          description: |-
-            Alphabetical surname range assigned to this course instance.
-            Format: "<letters>-<letters>".
-          example: AAA-ZZZ
-        enrollmentRole:
+        course:
           allOf:
-            - $ref: '#/components/schemas/CourseEnrollmentRole'
-          description: Not returned for faculty calls
-          example: student
-        teacherId:
-          type: integer
-          description: The teacher's ID number (matricola)
+            - $ref: '#/components/schemas/ExamCourse'
+          description: Main course associated with this exam call. | Insegnamento principale associato a questo appello.
         type:
           type: string
         places:
@@ -4486,15 +4458,6 @@ components:
           type: string
           nullable: true
           description: Free-text notes attached to the exam call. Not returned for faculty calls
-        moduleNumber:
-          type: integer
-          description: The module number, if this is a module
-        modulePermanentId:
-          type: integer
-          description: |-
-            Permanent module identifier within the parent course.
-            Stable across academic years and associated with the course shortcode.
-          example: 1
         status:
           allOf:
             - $ref: '#/components/schemas/ExamStatus'
@@ -4529,6 +4492,54 @@ components:
           type: string
           nullable: true
           description: Not returned for faculty calls
+    ExamCourse:
+      type: object
+      required:
+        - id
+        - shortcode
+        - name
+        - teacher
+        - courseInstanceId
+        - surnameRange
+        - moduleNumber
+      properties:
+        id:
+          type: number
+          description: Corresponds to the internal "id_inc" value. | Corrisponde al valore interno "id_inc".
+        shortcode:
+          type: string
+        name:
+          type: string
+        teacher:
+          allOf:
+            - $ref: '#/components/schemas/ExamTeacher'
+          description: Teacher of this course instance. | Docente di questa istanza dell'insegnamento.
+        courseInstanceId:
+          type: integer
+          description: |-
+            Instance number assigned to this course.
+            Corresponds to the internal "num_cor" value.
+          example: 0
+        surnameRange:
+          type: string
+          description: |-
+            Alphabetical surname range assigned to this course instance.
+            Format: "<letters>-<letters>".
+          example: AAA-ZZZ
+        enrollmentRole:
+          allOf:
+            - $ref: '#/components/schemas/CourseEnrollmentRole'
+          description: Type of enrollment of the user for this course. Not returned for faculty calls.
+          example: student
+        moduleNumber:
+          type: integer
+          description: The module number, if this is a module
+        modulePermanentId:
+          type: integer
+          description: |-
+            Permanent module identifier within the parent course.
+            Stable across academic years and associated with the course shortcode.
+          example: 1
     ExamEnrolledStudent:
       type: object
       required:
@@ -4553,7 +4564,7 @@ components:
         - courseInstanceId
       properties:
         teacher:
-          $ref: '#/components/schemas/FacultyExamTeacher'
+          $ref: '#/components/schemas/ExamTeacher'
         surnameRange:
           type: string
           description: Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento.
@@ -4711,161 +4722,7 @@ components:
           type: integer
           description: Students about to graduate
           example: 2
-    FacultyExam:
-      type: object
-      required:
-        - teacher
-        - surnameRange
-        - courseInstanceId
-        - aggregatedCourses
-      properties:
-        teacher:
-          allOf:
-            - $ref: '#/components/schemas/FacultyExamTeacher'
-          description: Teacher of this exam call. | Docente di questo appello.
-        surnameRange:
-          type: string
-          description: Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento.
-          example: AAA-MMM
-        courseInstanceId:
-          type: integer
-          description: Instance number assigned to the course (num_cor). | Numero di istanza dell'insegnamento (num_cor).
-          example: 0
-        aggregatedCourses:
-          type: array
-          items:
-            $ref: '#/components/schemas/FacultyExamAggregatedCourse'
-          description: Courses aggregated in this exam call. | Insegnamenti aggregati in questo appello.
-      allOf:
-        - type: object
-          required:
-            - id
-            - courseId
-            - courseShortcode
-            - courseName
-            - type
-            - bookingStartsAt
-            - bookingEndsAt
-            - examStartsAt
-            - examEndsAt
-            - bookedCount
-            - availableCount
-            - moduleNumber
-          properties:
-            id:
-              type: integer
-              description: The exam call (appello) identifier
-            courseId:
-              type: number
-              description: Corresponds to the internal "id_inc" value
-            courseShortcode:
-              type: string
-            courseName:
-              type: string
-            enrollmentRole:
-              allOf:
-                - $ref: '#/components/schemas/CourseEnrollmentRole'
-              description: Not returned for faculty calls
-              example: student
-            type:
-              type: string
-            places:
-              type: array
-              items:
-                $ref: '#/components/schemas/PlaceRef'
-            bookingStartsAt:
-              type: string
-              format: date-time
-              nullable: true
-            bookingEndsAt:
-              type: string
-              format: date-time
-            examStartsAt:
-              type: string
-              format: date-time
-              nullable: true
-            examEndsAt:
-              type: string
-              format: date-time
-              nullable: true
-            bookedCount:
-              type: integer
-              description: Number of students booked for this exam call
-            availableCount:
-              type: integer
-              description: Corresponds to the internal "max_pren" value
-            feedback:
-              type: string
-              nullable: true
-              description: |-
-                Message returned by the booking system about the exam status
-                (e.g. why a booking is not possible). Not returned for faculty calls
-            notes:
-              type: string
-              nullable: true
-              description: Free-text notes attached to the exam call. Not returned for faculty calls
-            moduleNumber:
-              type: integer
-              description: The module number, if this is a module
-            modulePermanentId:
-              type: integer
-              description: |-
-                Permanent module identifier within the parent course.
-                Stable across academic years and associated with the course shortcode.
-              example: 1
-            status:
-              allOf:
-                - $ref: '#/components/schemas/ExamStatus'
-              description: Not returned for faculty calls
-            question:
-              type: object
-              properties:
-                id:
-                  type: integer
-                statement:
-                  type: string
-                options:
-                  type: array
-                  items:
-                    type: string
-              required:
-                - id
-                - statement
-                - options
-              nullable: true
-              description: Not returned for faculty calls
-            isReschedulable:
-              type: boolean
-              description: |-
-                If true, the student can ask the professor to reschedule the exam.
-                Not returned for faculty calls
-            requestReason:
-              type: string
-              nullable: true
-              description: Not returned for faculty calls
-            requestDetails:
-              type: string
-              nullable: true
-              description: Not returned for faculty calls
-          description: The template for omitting properties.
-    FacultyExamAggregatedCourse:
-      type: object
-      required:
-        - teacher
-        - surnameRange
-        - courseInstanceId
-      properties:
-        teacher:
-          $ref: '#/components/schemas/FacultyExamTeacher'
-        surnameRange:
-          type: string
-          description: Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento.
-          example: AAA-MMM
-        courseInstanceId:
-          type: integer
-          description: Instance number assigned to the course (num_cor). | Numero di istanza dell'insegnamento (num_cor).
-          example: 0
-    FacultyExamTeacher:
+    ExamTeacher:
       type: object
       required:
         - id
@@ -4879,6 +4736,35 @@ components:
           type: string
           description: Teacher's full name. | Nome completo del docente.
           example: Antonio Lioy
+    FacultyExam:
+      type: object
+      required:
+        - aggregatedCourses
+      properties:
+        aggregatedCourses:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacultyExamAggregatedCourse'
+          description: Courses aggregated in this exam call. | Insegnamenti aggregati in questo appello.
+      allOf:
+        - $ref: '#/components/schemas/Exam'
+    FacultyExamAggregatedCourse:
+      type: object
+      required:
+        - teacher
+        - surnameRange
+        - courseInstanceId
+      properties:
+        teacher:
+          $ref: '#/components/schemas/ExamTeacher'
+        surnameRange:
+          type: string
+          description: Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento.
+          example: AAA-MMM
+        courseInstanceId:
+          type: integer
+          description: Instance number assigned to the course (num_cor). | Numero di istanza dell'insegnamento (num_cor).
+          example: 0
     FcmRegistrationRequest:
       type: object
       properties:

@@ -9,18 +9,8 @@ using Http;
 
 namespace PolitoAPI;
 
-model FacultyExamTeacher {
-  /** Teacher's ID number (matricola). | Matricola del docente. */
-  @example(1847)
-  id: integer;
-
-  /** Teacher's full name. | Nome completo del docente. */
-  @example("Antonio Lioy")
-  name: string;
-}
-
 model FacultyExamAggregatedCourse {
-  teacher: FacultyExamTeacher;
+  teacher: ExamTeacher;
 
   /** Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento. */
   @example("AAA-MMM")
@@ -31,18 +21,7 @@ model FacultyExamAggregatedCourse {
   courseInstanceId: integer;
 }
 
-model FacultyExam extends OmitProperties<Exam, "teacherId" | "surnameRange" | "courseInstanceId"> {
-  /** Teacher of this exam call. | Docente di questo appello. */
-  teacher: FacultyExamTeacher;
-
-  /** Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento. */
-  @example("AAA-MMM")
-  surnameRange: string;
-
-  /** Instance number assigned to the course (num_cor). | Numero di istanza dell'insegnamento (num_cor). */
-  @example(0)
-  courseInstanceId: integer;
-
+model FacultyExam extends Exam {
   /** Courses aggregated in this exam call. | Insegnamenti aggregati in questo appello. */
   aggregatedCourses: FacultyExamAggregatedCourse[];
 }
@@ -79,7 +58,7 @@ model Student {
 }
 
 model ExamEnrolledStudentCourse {
-  teacher: FacultyExamTeacher;
+  teacher: ExamTeacher;
 
   /** Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento. */
   @example("AAA-MMM")

@@ -1770,10 +1770,16 @@ paths:
               example:
                 data:
                   - id: 888137
-                    courseId: 262147
-                    courseShortcode: 01UDROV
-                    courseName: Cybersecurity (AA-ZZ)
-                    teacherId: 1847
+                    course:
+                      id: 262147
+                      shortcode: 01UDROV
+                      name: Cybersecurity (AA-ZZ)
+                      teacher:
+                        id: 1847
+                        name: Antonio Lioy
+                      surnameRange: AA-ZZ
+                      courseInstanceId: 0
+                      moduleNumber: 1
                     type: Scritto
                     status: booked
                     bookingStartsAt: null
@@ -1782,7 +1788,6 @@ paths:
                     examEndsAt: '2022-08-29T10:00:00Z'
                     bookedCount: 12
                     availableCount: 8
-                    moduleNumber: 1
                     notes: null
                     places: []
                     isReschedulable: false
@@ -1791,10 +1796,16 @@ paths:
                     requestReason: null
                     requestDetails: null
                   - id: 887981
-                    courseId: 262789
-                    courseShortcode: 01NYHOV
-                    courseName: System and device programming (AA-ZZ)
-                    teacherId: 2893
+                    course:
+                      id: 262789
+                      shortcode: 01NYHOV
+                      name: System and device programming (AA-ZZ)
+                      teacher:
+                        id: 2893
+                        name: Stefano Quer
+                      surnameRange: AA-ZZ
+                      courseInstanceId: 0
+                      moduleNumber: 1
                     type: Esami scritti a risposta aperta o chiusa tramite PC
                     status: available
                     bookingStartsAt: null
@@ -1803,7 +1814,6 @@ paths:
                     examEndsAt: '2022-09-08T18:00:00Z'
                     bookedCount: 42
                     availableCount: 108
-                    moduleNumber: 1
                     notes: null
                     places: []
                     isReschedulable: false
@@ -5700,10 +5710,7 @@ components:
       type: object
       required:
         - id
-        - courseId
-        - courseShortcode
-        - courseName
-        - teacherId
+        - course
         - type
         - bookingStartsAt
         - bookingEndsAt
@@ -5711,40 +5718,14 @@ components:
         - examEndsAt
         - bookedCount
         - availableCount
-        - moduleNumber
       properties:
         id:
           type: integer
           description: The exam call (appello) identifier
-        courseId:
-          type: number
-          description: Corresponds to the internal "id_inc" value
-        courseShortcode:
-          type: string
-        courseName:
-          type: string
-        courseInstanceId:
-          type: integer
-          nullable: true
-          description: |-
-            Instance number assigned to this course.
-            Corresponds to the internal "num_cor" value.
-          example: 0
-        surnameRange:
-          type: string
-          nullable: true
-          description: |-
-            Alphabetical surname range assigned to this course instance.
-            Format: "<letters>-<letters>".
-          example: AAA-ZZZ
-        enrollmentRole:
+        course:
           allOf:
-            - $ref: '#/components/schemas/CourseEnrollmentRole'
-          description: Not returned for faculty calls
-          example: student
-        teacherId:
-          type: integer
-          description: The teacher's ID number (matricola)
+            - $ref: '#/components/schemas/ExamCourse'
+          description: Main course associated with this exam call. | Insegnamento principale associato a questo appello.
         type:
           type: string
         places:
@@ -5782,15 +5763,6 @@ components:
           type: string
           nullable: true
           description: Free-text notes attached to the exam call. Not returned for faculty calls
-        moduleNumber:
-          type: integer
-          description: The module number, if this is a module
-        modulePermanentId:
-          type: integer
-          description: |-
-            Permanent module identifier within the parent course.
-            Stable across academic years and associated with the course shortcode.
-          example: 1
         status:
           allOf:
             - $ref: '#/components/schemas/ExamStatus'
@@ -5825,6 +5797,54 @@ components:
           type: string
           nullable: true
           description: Not returned for faculty calls
+    ExamCourse:
+      type: object
+      required:
+        - id
+        - shortcode
+        - name
+        - teacher
+        - courseInstanceId
+        - surnameRange
+        - moduleNumber
+      properties:
+        id:
+          type: number
+          description: Corresponds to the internal "id_inc" value. | Corrisponde al valore interno "id_inc".
+        shortcode:
+          type: string
+        name:
+          type: string
+        teacher:
+          allOf:
+            - $ref: '#/components/schemas/ExamTeacher'
+          description: Teacher of this course instance. | Docente di questa istanza dell'insegnamento.
+        courseInstanceId:
+          type: integer
+          description: |-
+            Instance number assigned to this course.
+            Corresponds to the internal "num_cor" value.
+          example: 0
+        surnameRange:
+          type: string
+          description: |-
+            Alphabetical surname range assigned to this course instance.
+            Format: "<letters>-<letters>".
+          example: AAA-ZZZ
+        enrollmentRole:
+          allOf:
+            - $ref: '#/components/schemas/CourseEnrollmentRole'
+          description: Type of enrollment of the user for this course. Not returned for faculty calls.
+          example: student
+        moduleNumber:
+          type: integer
+          description: The module number, if this is a module
+        modulePermanentId:
+          type: integer
+          description: |-
+            Permanent module identifier within the parent course.
+            Stable across academic years and associated with the course shortcode.
+          example: 1
     ExamGrade:
       type: object
       required:
@@ -5880,6 +5900,20 @@ components:
         - requestAccepted
         - requestRejected
         - unavailable
+    ExamTeacher:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          description: Teacher's ID number (matricola). | Matricola del docente.
+          example: 1847
+        name:
+          type: string
+          description: Teacher's full name. | Nome completo del docente.
+          example: Antonio Lioy
     FcmRegistrationRequest:
       type: object
       properties:

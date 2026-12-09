@@ -12,12 +12,15 @@ const _ex_getExams_resp = #{
       data: #[
         #{
           id: 888122,
-          courseId: 262147,
-          courseShortcode: "02JSKOV",
-          courseName: "Human Computer Interaction",
-          teacher: #{ id: 1847, name: "Antonio Lioy" },
-          surnameRange: "AAA-MMM",
-          courseInstanceId: 0,
+          course: #{
+            id: 262147,
+            shortcode: "02JSKOV",
+            name: "Human Computer Interaction",
+            teacher: #{ id: 1847, name: "Antonio Lioy" },
+            surnameRange: "AAA-MMM",
+            courseInstanceId: 0,
+            moduleNumber: 1,
+          },
           aggregatedCourses: #[
             #{ teacher: #{ id: 1847, name: "Antonio Lioy" }, surnameRange: "AAA-MMM", courseInstanceId: 0 },
             #{ teacher: #{ id: 2893, name: "Stefano Quer" }, surnameRange: "NNN-ZZZ", courseInstanceId: 1 }
@@ -38,7 +41,6 @@ const _ex_getExams_resp = #{
           examEndsAt: utcDateTime.fromISO("2026-09-02T17:00:00Z"),
           bookedCount: 42,
           availableCount: 8,
-          moduleNumber: 1,
         }
       ],
     },

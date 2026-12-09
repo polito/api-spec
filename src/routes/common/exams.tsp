@@ -17,36 +17,61 @@ union ExamStatus {
   unavailable: "unavailable",
 }
 
-model Exam {
-  /** The exam call (appello) identifier */
+model ExamTeacher {
+  /** Teacher's ID number (matricola). | Matricola del docente. */
+  @example(1847)
   id: integer;
 
-  /** Corresponds to the internal "id_inc" value */
-  courseId: numeric;
+  /** Teacher's full name. | Nome completo del docente. */
+  @example("Antonio Lioy")
+  name: string;
+}
 
-  courseShortcode: string;
-  courseName: string;
+model ExamCourse {
+  /** Corresponds to the internal "id_inc" value. | Corrisponde al valore interno "id_inc". */
+  id: numeric;
+
+  shortcode: string;
+  name: string;
+
+  /** Teacher of this course instance. | Docente di questa istanza dell'insegnamento. */
+  teacher: ExamTeacher;
 
   /**
    * Instance number assigned to this course.
    * Corresponds to the internal "num_cor" value.
    */
   @example(0)
-  courseInstanceId?: integer | null;
+  courseInstanceId: integer;
 
   /**
    * Alphabetical surname range assigned to this course instance.
    * Format: "<letters>-<letters>".
    */
   @example("AAA-ZZZ")
-  surnameRange?: string | null;
+  surnameRange: string;
 
-  /** Not returned for faculty calls */
+  /** Type of enrollment of the user for this course. Not returned for faculty calls. */
   @example(CourseEnrollmentRole.student)
   enrollmentRole?: CourseEnrollmentRole;
 
-  /** The teacher's ID number (matricola) */
-  teacherId: integer;
+  /** The module number, if this is a module */
+  moduleNumber: integer;
+
+  /**
+   * Permanent module identifier within the parent course.
+   * Stable across academic years and associated with the course shortcode.
+   */
+  @example(1)
+  modulePermanentId?: integer;
+}
+
+model Exam {
+  /** The exam call (appello) identifier */
+  id: integer;
+
+  /** Main course associated with this exam call. | Insegnamento principale associato a questo appello. */
+  course: ExamCourse;
 
   type: string;
   places?: PlaceRef[];
@@ -69,16 +94,6 @@ model Exam {
 
   /** Free-text notes attached to the exam call. Not returned for faculty calls */
   notes?: string | null;
-
-  /** The module number, if this is a module */
-  moduleNumber: integer;
-
-  /**
-   * Permanent module identifier within the parent course.
-   * Stable across academic years and associated with the course shortcode.
-   */
-  @example(1)
-  modulePermanentId?: integer;
 
   /** Not returned for faculty calls */
   status?: ExamStatus;
