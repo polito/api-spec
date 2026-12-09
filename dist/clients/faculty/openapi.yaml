@@ -1596,7 +1596,7 @@ paths:
                   data:
                     type: array
                     items:
-                      $ref: '#/components/schemas/Exam'
+                      $ref: '#/components/schemas/FacultyExam'
                 required:
                   - data
               example:
@@ -1605,7 +1605,22 @@ paths:
                     courseId: 262147
                     courseShortcode: 02JSKOV
                     courseName: Human Computer Interaction
-                    teacherId: 1847
+                    teacher:
+                      id: 1847
+                      name: Antonio Lioy
+                    surnameRange: AAA-MMM
+                    courseInstanceId: 0
+                    aggregatedCourses:
+                      - teacher:
+                          id: 1847
+                          name: Antonio Lioy
+                        surnameRange: AAA-MMM
+                        courseInstanceId: 0
+                      - teacher:
+                          id: 2893
+                          name: Stefano Quer
+                        surnameRange: NNN-ZZZ
+                        courseInstanceId: 1
                     type: Esami scritti a risposta aperta o chiusa tramite PC
                     places:
                       - buildingId: TO_CIT22
@@ -1799,6 +1814,12 @@ paths:
                     - studentId: '290683'
                       name: Mario
                       surname: Rossi
+                      course:
+                        teacher:
+                          id: 2893
+                          name: Stefano Quer
+                        surnameRange: NNN-ZZZ
+                        courseInstanceId: 1
                       hasSpecialNeeds: true
                       isPresent: null
                       isWithdrawn: false
@@ -1809,6 +1830,12 @@ paths:
                     - studentId: '291045'
                       name: Laura
                       surname: Bianchi
+                      course:
+                        teacher:
+                          id: 1847
+                          name: Antonio Lioy
+                        surnameRange: AAA-MMM
+                        courseInstanceId: 0
                       hasSpecialNeeds: false
                       isPresent: false
                       isWithdrawn: false
@@ -2758,8 +2785,11 @@ paths:
                     shortcode: 01NYHOV
                     cfu: 10
                     teachingPeriod: 2-2
-                    teacherId: 2893
-                    teacherName: Stefano Quer
+                    teacher:
+                      id: 2893
+                      name: Stefano Quer
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -2769,8 +2799,11 @@ paths:
                         name: Programming Module A
                         shortcode: 01NYHOV
                         teachingPeriod: 2-2
-                        teacherId: 3001
-                        teacherName: Mario Rossi
+                        teacher:
+                          id: 3001
+                          name: Mario Rossi
+                        surnameRange: null
+                        courseInstanceId: null
                         previousEditions:
                           - id: 251005
                             year: '2024'
@@ -2781,8 +2814,11 @@ paths:
                         name: Programming Module B
                         shortcode: 01NYHOV
                         teachingPeriod: 2-2
-                        teacherId: 3002
-                        teacherName: Giovanni Verdi
+                        teacher:
+                          id: 3002
+                          name: Giovanni Verdi
+                        surnameRange: null
+                        courseInstanceId: null
                         previousEditions:
                           - id: 251006
                             year: '2024'
@@ -2794,8 +2830,11 @@ paths:
                     shortcode: 01TXSOV
                     cfu: 6
                     teachingPeriod: 2-2
-                    teacherId: 2235
-                    teacherName: Giovanni Malnati
+                    teacher:
+                      id: 2235
+                      name: Giovanni Malnati
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -2806,8 +2845,11 @@ paths:
                     shortcode: 01TYAOV
                     cfu: 6
                     teachingPeriod: 1-1
-                    teacherId: 1943
-                    teacherName: Riccardo Sisto
+                    teacher:
+                      id: 1943
+                      name: Riccardo Sisto
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -2818,8 +2860,11 @@ paths:
                     shortcode: 01TYMOV
                     cfu: 6
                     teachingPeriod: 1-1
-                    teacherId: 1847
-                    teacherName: Antonio Lioy
+                    teacher:
+                      id: 1847
+                      name: Antonio Lioy
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -2830,8 +2875,11 @@ paths:
                     shortcode: 01UDROV
                     cfu: 6
                     teachingPeriod: 2-2
-                    teacherId: 1847
-                    teacherName: Antonio Lioy
+                    teacher:
+                      id: 1847
+                      name: Antonio Lioy
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -2842,8 +2890,11 @@ paths:
                     shortcode: 02GOLOV
                     cfu: 10
                     teachingPeriod: 1-1
-                    teacherId: 12684
-                    teacherName: Edgar Ernesto Sanchez Sanchez
+                    teacher:
+                      id: 12684
+                      name: Edgar Ernesto Sanchez Sanchez
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -2854,8 +2905,11 @@ paths:
                     shortcode: 02JSKOV
                     cfu: 6
                     teachingPeriod: 1-1
-                    teacherId: 25734
-                    teacherName: Luigi De Russis
+                    teacher:
+                      id: 25734
+                      name: Luigi De Russis
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -2866,8 +2920,11 @@ paths:
                     shortcode: 03LPYOV
                     cfu: 6
                     teachingPeriod: 2-2
-                    teacherId: 13461
-                    teacherName: Antonio Jose Di Scala
+                    teacher:
+                      id: 13461
+                      name: Antonio Jose Di Scala
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -2878,8 +2935,9 @@ paths:
                     shortcode: 29EBHOV
                     cfu: 30
                     teachingPeriod: 1-1
-                    teacherId: null
-                    teacherName: null
+                    teacher: null
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -4009,8 +4067,9 @@ components:
         - shortcode
         - name
         - teachingPeriod
-        - teacherId
-        - teacherName
+        - teacher
+        - surnameRange
+        - courseInstanceId
         - isOverBooking
         - enrollmentRole
         - year
@@ -4032,14 +4091,22 @@ components:
           type: string
           description: The semester(s) this course belongs to
           example: 2-2
-        teacherId:
-          type: integer
+        teacher:
+          type: object
+          allOf:
+            - $ref: '#/components/schemas/CourseTeacher'
           nullable: true
-          example: 2893
-        teacherName:
+          description: Teacher of this course instance, if available. | Docente di questa istanza dell'insegnamento, se disponibile.
+        surnameRange:
           type: string
           nullable: true
-          example: Mario Rossi
+          description: Alphabetical surname range assigned to this course instance, if available. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento, se disponibile.
+          example: AAA-ZZZ
+        courseInstanceId:
+          type: integer
+          nullable: true
+          description: Instance number assigned to the course (num_cor), if available. | Numero di istanza dell'insegnamento (num_cor), se disponibile.
+          example: 0
         isOverBooking:
           type: boolean
           example: false
@@ -4056,8 +4123,11 @@ components:
         name: Programming Module A
         shortcode: ProgModA
         teachingPeriod: 2-2
-        teacherId: 3001
-        teacherName: Mario Rossi
+        teacher:
+          id: 3001
+          name: Mario Rossi
+        surnameRange: null
+        courseInstanceId: null
         isOverBooking: false
         enrollmentRole: student
         year: '2025'
@@ -4141,6 +4211,20 @@ components:
             lectures:
               type: boolean
               example: true
+    CourseTeacher:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          description: Teacher's ID number (matricola). | Matricola del docente.
+          example: 2893
+        name:
+          type: string
+          description: Teacher's full name. | Nome completo del docente.
+          example: Stefano Quer
     CreateBookingRequest:
       type: object
       required:
@@ -4448,20 +4532,83 @@ components:
     ExamEnrolledStudent:
       type: object
       required:
+        - course
         - attendanceYear
       properties:
+        course:
+          allOf:
+            - $ref: '#/components/schemas/ExamEnrolledStudentCourse'
+          description: Course instance assigned to this student for the exam. | Istanza dell'insegnamento assegnata allo studente per l'appello.
         attendanceYear:
           type: string
           description: Four-digit academic year of attendance for the course (YYYY). | Anno accademico di frequenza dell'insegnamento espresso con quattro cifre (YYYY).
           example: '2026'
       allOf:
         - $ref: '#/components/schemas/Student'
+    ExamEnrolledStudentCourse:
+      type: object
+      required:
+        - teacher
+        - surnameRange
+        - courseInstanceId
+      properties:
+        teacher:
+          $ref: '#/components/schemas/FacultyExamTeacher'
+        surnameRange:
+          type: string
+          description: Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento.
+          example: AAA-MMM
+        courseInstanceId:
+          type: integer
+          description: Instance number assigned to the course (num_cor). | Numero di istanza dell'insegnamento (num_cor).
+          example: 0
+    ExamNotificationCourseRecipients:
+      type: object
+      required:
+        - type
+        - courseInstanceIds
+      properties:
+        type:
+          type: string
+          enum:
+            - courses
+        courseInstanceIds:
+          type: array
+          items:
+            type: integer
+          minItems: 1
+          description: Course instances whose enrolled students receive the message. | Istanze degli insegnamenti i cui iscritti ricevono il messaggio.
+          example:
+            - 0
+            - 1
+    ExamNotificationGraduatingRecipients:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - graduating
+    ExamNotificationRecipients:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/ExamNotificationSpecialNeedsRecipients'
+        - $ref: '#/components/schemas/ExamNotificationGraduatingRecipients'
+        - $ref: '#/components/schemas/ExamNotificationCourseRecipients'
+      discriminator:
+        propertyName: type
+        mapping:
+          specialNeeds: '#/components/schemas/ExamNotificationSpecialNeedsRecipients'
+          graduating: '#/components/schemas/ExamNotificationGraduatingRecipients'
+          courses: '#/components/schemas/ExamNotificationCourseRecipients'
     ExamNotificationRequest:
       type: object
       required:
         - subject
         - message
         - channels
+        - recipients
       properties:
         subject:
           type: string
@@ -4480,16 +4627,24 @@ components:
           example:
             - email
             - notification
-        recipientPersonIds:
-          type: array
-          items:
-            type: integer
-          description: |-
-            Student ID numbers (matricole) of the recipients.
-            If omitted, the message is sent to all students booked for the exam
+        recipients:
+          allOf:
+            - $ref: '#/components/schemas/ExamNotificationRecipients'
+          description: Students booked for the exam who should receive the message. | Studenti iscritti all'appello a cui inviare il messaggio.
           example:
-            - 290683
-            - 291045
+            type: courses
+            courseInstanceIds:
+              - 0
+              - 1
+    ExamNotificationSpecialNeedsRecipients:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - specialNeeds
     ExamStatus:
       type: string
       enum:
@@ -4556,6 +4711,174 @@ components:
           type: integer
           description: Students about to graduate
           example: 2
+    FacultyExam:
+      type: object
+      required:
+        - teacher
+        - surnameRange
+        - courseInstanceId
+        - aggregatedCourses
+      properties:
+        teacher:
+          allOf:
+            - $ref: '#/components/schemas/FacultyExamTeacher'
+          description: Teacher of this exam call. | Docente di questo appello.
+        surnameRange:
+          type: string
+          description: Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento.
+          example: AAA-MMM
+        courseInstanceId:
+          type: integer
+          description: Instance number assigned to the course (num_cor). | Numero di istanza dell'insegnamento (num_cor).
+          example: 0
+        aggregatedCourses:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacultyExamAggregatedCourse'
+          description: Courses aggregated in this exam call. | Insegnamenti aggregati in questo appello.
+      allOf:
+        - type: object
+          required:
+            - id
+            - courseId
+            - courseShortcode
+            - courseName
+            - type
+            - bookingStartsAt
+            - bookingEndsAt
+            - examStartsAt
+            - examEndsAt
+            - bookedCount
+            - availableCount
+            - moduleNumber
+          properties:
+            id:
+              type: integer
+              description: The exam call (appello) identifier
+            courseId:
+              type: number
+              description: Corresponds to the internal "id_inc" value
+            courseShortcode:
+              type: string
+            courseName:
+              type: string
+            enrollmentRole:
+              allOf:
+                - $ref: '#/components/schemas/CourseEnrollmentRole'
+              description: Not returned for faculty calls
+              example: student
+            type:
+              type: string
+            places:
+              type: array
+              items:
+                $ref: '#/components/schemas/PlaceRef'
+            bookingStartsAt:
+              type: string
+              format: date-time
+              nullable: true
+            bookingEndsAt:
+              type: string
+              format: date-time
+            examStartsAt:
+              type: string
+              format: date-time
+              nullable: true
+            examEndsAt:
+              type: string
+              format: date-time
+              nullable: true
+            bookedCount:
+              type: integer
+              description: Number of students booked for this exam call
+            availableCount:
+              type: integer
+              description: Corresponds to the internal "max_pren" value
+            feedback:
+              type: string
+              nullable: true
+              description: |-
+                Message returned by the booking system about the exam status
+                (e.g. why a booking is not possible). Not returned for faculty calls
+            notes:
+              type: string
+              nullable: true
+              description: Free-text notes attached to the exam call. Not returned for faculty calls
+            moduleNumber:
+              type: integer
+              description: The module number, if this is a module
+            modulePermanentId:
+              type: integer
+              description: |-
+                Permanent module identifier within the parent course.
+                Stable across academic years and associated with the course shortcode.
+              example: 1
+            status:
+              allOf:
+                - $ref: '#/components/schemas/ExamStatus'
+              description: Not returned for faculty calls
+            question:
+              type: object
+              properties:
+                id:
+                  type: integer
+                statement:
+                  type: string
+                options:
+                  type: array
+                  items:
+                    type: string
+              required:
+                - id
+                - statement
+                - options
+              nullable: true
+              description: Not returned for faculty calls
+            isReschedulable:
+              type: boolean
+              description: |-
+                If true, the student can ask the professor to reschedule the exam.
+                Not returned for faculty calls
+            requestReason:
+              type: string
+              nullable: true
+              description: Not returned for faculty calls
+            requestDetails:
+              type: string
+              nullable: true
+              description: Not returned for faculty calls
+          description: The template for omitting properties.
+    FacultyExamAggregatedCourse:
+      type: object
+      required:
+        - teacher
+        - surnameRange
+        - courseInstanceId
+      properties:
+        teacher:
+          $ref: '#/components/schemas/FacultyExamTeacher'
+        surnameRange:
+          type: string
+          description: Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento.
+          example: AAA-MMM
+        courseInstanceId:
+          type: integer
+          description: Instance number assigned to the course (num_cor). | Numero di istanza dell'insegnamento (num_cor).
+          example: 0
+    FacultyExamTeacher:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          description: Teacher's ID number (matricola). | Matricola del docente.
+          example: 1847
+        name:
+          type: string
+          description: Teacher's full name. | Nome completo del docente.
+          example: Antonio Lioy
     FcmRegistrationRequest:
       type: object
       properties:

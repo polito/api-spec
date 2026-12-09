@@ -15,7 +15,13 @@ const _ex_getExams_resp = #{
           courseId: 262147,
           courseShortcode: "02JSKOV",
           courseName: "Human Computer Interaction",
-          teacherId: 1847,
+          teacher: #{ id: 1847, name: "Antonio Lioy" },
+          surnameRange: "AAA-MMM",
+          courseInstanceId: 0,
+          aggregatedCourses: #[
+            #{ teacher: #{ id: 1847, name: "Antonio Lioy" }, surnameRange: "AAA-MMM", courseInstanceId: 0 },
+            #{ teacher: #{ id: 2893, name: "Stefano Quer" }, surnameRange: "NNN-ZZZ", courseInstanceId: 1 }
+          ],
           type: "Esami scritti a risposta aperta o chiusa tramite PC",
           places: #[
             #{
@@ -56,6 +62,7 @@ const _ex_listStudentsInExam_resp = #{
             studentId: "290683",
             name: "Mario",
             surname: "Rossi",
+            course: #{ teacher: #{ id: 2893, name: "Stefano Quer" }, surnameRange: "NNN-ZZZ", courseInstanceId: 1 },
             hasSpecialNeeds: true,
             isPresent: null,
             isWithdrawn: false,
@@ -67,6 +74,7 @@ const _ex_listStudentsInExam_resp = #{
             studentId: "291045",
             name: "Laura",
             surname: "Bianchi",
+            course: #{ teacher: #{ id: 1847, name: "Antonio Lioy" }, surnameRange: "AAA-MMM", courseInstanceId: 0 },
             hasSpecialNeeds: false,
             isPresent: false,
             isWithdrawn: false,

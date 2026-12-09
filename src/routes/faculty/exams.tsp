@@ -9,6 +9,44 @@ using Http;
 
 namespace PolitoAPI;
 
+model FacultyExamTeacher {
+  /** Teacher's ID number (matricola). | Matricola del docente. */
+  @example(1847)
+  id: integer;
+
+  /** Teacher's full name. | Nome completo del docente. */
+  @example("Antonio Lioy")
+  name: string;
+}
+
+model FacultyExamAggregatedCourse {
+  teacher: FacultyExamTeacher;
+
+  /** Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento. */
+  @example("AAA-MMM")
+  surnameRange: string;
+
+  /** Instance number assigned to the course (num_cor). | Numero di istanza dell'insegnamento (num_cor). */
+  @example(0)
+  courseInstanceId: integer;
+}
+
+model FacultyExam extends OmitProperties<Exam, "teacherId" | "surnameRange" | "courseInstanceId"> {
+  /** Teacher of this exam call. | Docente di questo appello. */
+  teacher: FacultyExamTeacher;
+
+  /** Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento. */
+  @example("AAA-MMM")
+  surnameRange: string;
+
+  /** Instance number assigned to the course (num_cor). | Numero di istanza dell'insegnamento (num_cor). */
+  @example(0)
+  courseInstanceId: integer;
+
+  /** Courses aggregated in this exam call. | Insegnamenti aggregati in questo appello. */
+  aggregatedCourses: FacultyExamAggregatedCourse[];
+}
+
 model Student {
   @example("290683")
   studentId: string;
@@ -40,7 +78,22 @@ model Student {
   notes: string[];
 }
 
+model ExamEnrolledStudentCourse {
+  teacher: FacultyExamTeacher;
+
+  /** Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento. */
+  @example("AAA-MMM")
+  surnameRange: string;
+
+  /** Instance number assigned to the course (num_cor). | Numero di istanza dell'insegnamento (num_cor). */
+  @example(0)
+  courseInstanceId: integer;
+}
+
 model ExamEnrolledStudent extends Student {
+  /** Course instance assigned to this student for the exam. | Istanza dell'insegnamento assegnata allo studente per l'appello. */
+  course: ExamEnrolledStudentCourse;
+
   /** Four-digit academic year of attendance for the course (YYYY). | Anno accademico di frequenza dell'insegnamento espresso con quattro cifre (YYYY). */
   @example("2026")
   attendanceYear: string;
@@ -93,6 +146,30 @@ union NotificationChannel {
   notification: "notification",
 }
 
+model ExamNotificationSpecialNeedsRecipients {
+  type: "specialNeeds";
+}
+
+model ExamNotificationGraduatingRecipients {
+  type: "graduating";
+}
+
+model ExamNotificationCourseRecipients {
+  type: "courses";
+
+  /** Course instances whose enrolled students receive the message. | Istanze degli insegnamenti i cui iscritti ricevono il messaggio. */
+  @example(#[0, 1])
+  @minItems(1)
+  courseInstanceIds: integer[];
+}
+
+@discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
+union ExamNotificationRecipients {
+  specialNeeds: ExamNotificationSpecialNeedsRecipients,
+  graduating: ExamNotificationGraduatingRecipients,
+  courses: ExamNotificationCourseRecipients,
+}
+
 model ExamNotificationRequest {
   /** Subject of the message. Null when sending a notification only */
   @example("Importante: modifica orario esame")
@@ -106,12 +183,9 @@ model ExamNotificationRequest {
   @example(#[NotificationChannel.email, NotificationChannel.notification])
   channels: NotificationChannel[];
 
-  /**
-   * Student ID numbers (matricole) of the recipients.
-   * If omitted, the message is sent to all students booked for the exam
-   */
-  @example(#[290683, 291045])
-  recipientPersonIds?: integer[];
+  /** Students booked for the exam who should receive the message. | Studenti iscritti all'appello a cui inviare il messaggio. */
+  @example(#{ type: "courses", courseInstanceIds: #[0, 1] })
+  recipients: ExamNotificationRecipients;
 }
 
 model EnrollmentCheckResult {
@@ -134,7 +208,7 @@ model AcceptedData {
 
 @tag("Faculty - Exams")
 @route("/exams")
-interface FacultyExams extends Exams<Exam> {
+interface FacultyExams extends Exams<FacultyExam> {
   @route("/{examId}/students")
   @get
   @summary("List students in exam | Elenca studenti nell'esame")

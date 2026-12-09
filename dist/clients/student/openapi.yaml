@@ -3895,8 +3895,11 @@ paths:
                     shortcode: 01NYHOV
                     cfu: 10
                     teachingPeriod: 2-2
-                    teacherId: 2893
-                    teacherName: Stefano Quer
+                    teacher:
+                      id: 2893
+                      name: Stefano Quer
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -3906,8 +3909,11 @@ paths:
                         name: Programming Module A
                         shortcode: 01NYHOV
                         teachingPeriod: 2-2
-                        teacherId: 3001
-                        teacherName: Mario Rossi
+                        teacher:
+                          id: 3001
+                          name: Mario Rossi
+                        surnameRange: null
+                        courseInstanceId: null
                         previousEditions:
                           - id: 251005
                             year: '2024'
@@ -3918,8 +3924,11 @@ paths:
                         name: Programming Module B
                         shortcode: 01NYHOV
                         teachingPeriod: 2-2
-                        teacherId: 3002
-                        teacherName: Giovanni Verdi
+                        teacher:
+                          id: 3002
+                          name: Giovanni Verdi
+                        surnameRange: null
+                        courseInstanceId: null
                         previousEditions:
                           - id: 251006
                             year: '2024'
@@ -3931,8 +3940,11 @@ paths:
                     shortcode: 01TXSOV
                     cfu: 6
                     teachingPeriod: 2-2
-                    teacherId: 2235
-                    teacherName: Giovanni Malnati
+                    teacher:
+                      id: 2235
+                      name: Giovanni Malnati
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -3943,8 +3955,11 @@ paths:
                     shortcode: 01TYAOV
                     cfu: 6
                     teachingPeriod: 1-1
-                    teacherId: 1943
-                    teacherName: Riccardo Sisto
+                    teacher:
+                      id: 1943
+                      name: Riccardo Sisto
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -3955,8 +3970,11 @@ paths:
                     shortcode: 01TYMOV
                     cfu: 6
                     teachingPeriod: 1-1
-                    teacherId: 1847
-                    teacherName: Antonio Lioy
+                    teacher:
+                      id: 1847
+                      name: Antonio Lioy
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -3967,8 +3985,11 @@ paths:
                     shortcode: 01UDROV
                     cfu: 6
                     teachingPeriod: 2-2
-                    teacherId: 1847
-                    teacherName: Antonio Lioy
+                    teacher:
+                      id: 1847
+                      name: Antonio Lioy
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -3979,8 +4000,11 @@ paths:
                     shortcode: 02GOLOV
                     cfu: 10
                     teachingPeriod: 1-1
-                    teacherId: 12684
-                    teacherName: Edgar Ernesto Sanchez Sanchez
+                    teacher:
+                      id: 12684
+                      name: Edgar Ernesto Sanchez Sanchez
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -3991,8 +4015,11 @@ paths:
                     shortcode: 02JSKOV
                     cfu: 6
                     teachingPeriod: 1-1
-                    teacherId: 25734
-                    teacherName: Luigi De Russis
+                    teacher:
+                      id: 25734
+                      name: Luigi De Russis
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -4003,8 +4030,11 @@ paths:
                     shortcode: 03LPYOV
                     cfu: 6
                     teachingPeriod: 2-2
-                    teacherId: 13461
-                    teacherName: Antonio Jose Di Scala
+                    teacher:
+                      id: 13461
+                      name: Antonio Jose Di Scala
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -4015,8 +4045,9 @@ paths:
                     shortcode: 29EBHOV
                     cfu: 30
                     teachingPeriod: 1-1
-                    teacherId: null
-                    teacherName: null
+                    teacher: null
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     enrollmentRole: student
@@ -5149,8 +5180,9 @@ components:
         - shortcode
         - name
         - teachingPeriod
-        - teacherId
-        - teacherName
+        - teacher
+        - surnameRange
+        - courseInstanceId
         - isOverBooking
         - enrollmentRole
         - year
@@ -5172,14 +5204,22 @@ components:
           type: string
           description: The semester(s) this course belongs to
           example: 2-2
-        teacherId:
-          type: integer
+        teacher:
+          type: object
+          allOf:
+            - $ref: '#/components/schemas/CourseTeacher'
           nullable: true
-          example: 2893
-        teacherName:
+          description: Teacher of this course instance, if available. | Docente di questa istanza dell'insegnamento, se disponibile.
+        surnameRange:
           type: string
           nullable: true
-          example: Mario Rossi
+          description: Alphabetical surname range assigned to this course instance, if available. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento, se disponibile.
+          example: AAA-ZZZ
+        courseInstanceId:
+          type: integer
+          nullable: true
+          description: Instance number assigned to the course (num_cor), if available. | Numero di istanza dell'insegnamento (num_cor), se disponibile.
+          example: 0
         isOverBooking:
           type: boolean
           example: false
@@ -5196,8 +5236,11 @@ components:
         name: Programming Module A
         shortcode: ProgModA
         teachingPeriod: 2-2
-        teacherId: 3001
-        teacherName: Mario Rossi
+        teacher:
+          id: 3001
+          name: Mario Rossi
+        surnameRange: null
+        courseInstanceId: null
         isOverBooking: false
         enrollmentRole: student
         year: '2025'
@@ -5324,6 +5367,20 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Teacher'
+    CourseTeacher:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          description: Teacher's ID number (matricola). | Matricola del docente.
+          example: 2893
+        name:
+          type: string
+          description: Teacher's full name. | Nome completo del docente.
+          example: Stefano Quer
     CreateBookingRequest:
       type: object
       required:
