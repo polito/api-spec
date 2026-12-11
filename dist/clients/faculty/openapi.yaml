@@ -20,7 +20,7 @@ tags:
   - name: Geography
   - name: Profile
   - name: Students
-  - name: Faculty - Tickets
+  - name: Tickets
 paths:
   /announcements:
     get:
@@ -3812,7 +3812,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
-        - Faculty - Tickets
+        - Tickets
   /faculty/ticket-topics:
     get:
       operationId: TicketTopics_getTicketTopics
@@ -3845,7 +3845,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
-        - Faculty - Tickets
+        - Tickets
   /faculty/tickets:
     get:
       operationId: Tickets_getTickets
@@ -3878,7 +3878,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
-        - Faculty - Tickets
+        - Tickets
     post:
       operationId: Tickets_createTicket
       summary: Create ticket | Crea ticket
@@ -3908,7 +3908,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
-        - Faculty - Tickets
+        - Tickets
       requestBody:
         required: true
         content:
@@ -3950,7 +3950,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
-        - Faculty - Tickets
+        - Tickets
   /faculty/tickets/{ticketId}/attachments/{attachmentId}:
     get:
       operationId: Tickets_getTicketAttachment
@@ -3991,7 +3991,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
-        - Faculty - Tickets
+        - Tickets
   /faculty/tickets/{ticketId}/feedback:
     post:
       operationId: Tickets_provideTicketFeedback
@@ -4018,7 +4018,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
-        - Faculty - Tickets
+        - Tickets
       requestBody:
         required: true
         content:
@@ -4051,7 +4051,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
-        - Faculty - Tickets
+        - Tickets
   /faculty/tickets/{ticketId}/replies:
     post:
       operationId: Tickets_replyToTicket
@@ -4078,7 +4078,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
-        - Faculty - Tickets
+        - Tickets
       requestBody:
         required: true
         content:
@@ -4130,7 +4130,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
-        - Faculty - Tickets
+        - Tickets
   /faculty/tickets/{ticketId}/replies/{replyId}/feedback:
     put:
       operationId: Tickets_setTicketReplyFeedback
@@ -4168,7 +4168,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
-        - Faculty - Tickets
+        - Tickets
   /faculty/tickets/{ticketId}/resolve:
     put:
       operationId: Tickets_markTicketAsClosed
@@ -4195,7 +4195,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
-        - Faculty - Tickets
+        - Tickets
   /incidents/categories:
     get:
       operationId: Factotum_getIssueCategories
