@@ -8,7 +8,6 @@ const _ex_person_overview = #{
   id: 2154,
   firstName: "Fulvio",
   lastName: "Corno",
-  picture: "https://www.swas.polito.it/_library/image_pub.asp?matricola=002154",
   role: "Docente",
 };
 
@@ -26,7 +25,6 @@ const _ex_person = #{
   id: 2154,
   firstName: "Fulvio",
   lastName: "Corno",
-  picture: "https://www.swas.polito.it/_library/image_pub.asp?matricola=002154",
   role: "Docente",
   email: "fulvio.corno@polito.it",
   phoneNumbers: #[#{ full: "0110907053", internal: "7053" }],
