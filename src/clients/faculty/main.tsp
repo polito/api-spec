@@ -16,6 +16,7 @@ import "../../routes/common/people.tsp";
 
 // Faculty routes
 import "../../routes/faculty/bookings.tsp";
+import "../../routes/faculty/exams.tsp";
 import "../../routes/faculty/factotum.tsp";
 import "../../routes/faculty/geography.tsp";
 import "../../routes/faculty/profile.tsp";

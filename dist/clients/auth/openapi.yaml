@@ -588,6 +588,13 @@ components:
         appVersion:
           type: string
           example: 1.6.2
+    CourseEnrollmentRole:
+      type: string
+      enum:
+        - student
+        - viewer
+        - teacher
+        - collaborator
     Device:
       type: object
       required:
@@ -796,6 +803,20 @@ components:
           description: |-
             Additional information about the MFA session.
             Present only if status is `active` or `locked`
+    PersonRef:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          description: Person's ID number (matricola). | Matricola della persona.
+          example: 2893
+        name:
+          type: string
+          description: Person's full name. | Nome completo della persona.
+          example: Stefano Quer
     TokenType:
       type: string
       enum:

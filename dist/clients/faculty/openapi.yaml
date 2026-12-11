@@ -16,6 +16,7 @@ tags:
   - name: News
   - name: People
   - name: Departmental Spaces
+  - name: Faculty - Exams
   - name: Geography
   - name: Profile
   - name: Faculty - Tickets
@@ -1603,6 +1604,365 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
         - Event Admissions
+  /exams:
+    get:
+      operationId: FacultyExams_getExams
+      summary: List exams | Elenca esami
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FacultyExam'
+                required:
+                  - data
+              example:
+                data:
+                  - id: 888122
+                    course:
+                      id: 262147
+                      shortcode: 02JSKOV
+                      name: Human Computer Interaction
+                      teacher:
+                        id: 1847
+                        name: Antonio Lioy
+                      surnameRange: AAA-MMM
+                      courseInstanceId: 0
+                      moduleNumber: 1
+                    aggregatedCourses:
+                      - teacher:
+                          id: 1847
+                          name: Antonio Lioy
+                        surnameRange: AAA-MMM
+                        courseInstanceId: 0
+                      - teacher:
+                          id: 2893
+                          name: Stefano Quer
+                        surnameRange: NNN-ZZZ
+                        courseInstanceId: 1
+                    type: Esami scritti a risposta aperta o chiusa tramite PC
+                    places:
+                      - buildingId: TO_CIT22
+                        floorId: XPTE
+                        name: Aula 1P
+                        roomId: '30'
+                        siteId: TO_CIT
+                    bookingStartsAt: null
+                    bookingEndsAt: '2026-08-31T14:00:00Z'
+                    examStartsAt: '2026-09-02T14:00:00Z'
+                    examEndsAt: '2026-09-02T17:00:00Z'
+                    bookedCount: 42
+                    availableCount: 8
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Exams
+  /exams/{examId}/attendance:
+    post:
+      operationId: FacultyExams_checkAttendance
+      summary: Record exam attendance and withdrawals | Registra presenze e ritiri all'esame
+      description: Submit the complete list of students enrolled in the exam, with presence and withdrawal status for each. The response returns their updated statuses. | Invia l'elenco completo degli iscritti all'appello, con lo stato di presenza e ritiro di ciascuno. La risposta restituisce gli stati aggiornati.
+      parameters:
+        - name: examId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Student'
+                required:
+                  - data
+              example:
+                data:
+                  - studentId: '290683'
+                    name: Mario
+                    surname: Rossi
+                    hasSpecialNeeds: true
+                    isPresent: null
+                    isWithdrawn: false
+                    isGraduating: false
+                    notes:
+                      - Necessita di supporto per la lettura
+                  - studentId: '291045'
+                    name: Laura
+                    surname: Bianchi
+                    hasSpecialNeeds: false
+                    isPresent: true
+                    isWithdrawn: true
+                    isGraduating: true
+                    notes: []
+        '401':
+          description: Access is unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The server cannot find the requested resource.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Exams
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckAttendanceRequest'
+            example:
+              students:
+                - studentId: '290683'
+                  isPresent: null
+                  isWithdrawn: false
+                - studentId: '291045'
+                  isPresent: true
+                  isWithdrawn: true
+  /exams/{examId}/notify:
+    post:
+      operationId: FacultyExams_notifyExamSubscribers
+      summary: Notify exam subscribers | Invia comunicazione agli iscritti all'esame
+      description: Invia un messaggio/avviso agli studenti iscritti a un appello specifico, permettendo l'invio sia all'intera lista sia a un sottoinsieme selezionato.
+      parameters:
+        - name: examId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '202':
+          description: The request has been accepted for processing, but processing has not yet completed.
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Access is unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Exams
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExamNotificationRequest'
+  /exams/{examId}/students:
+    get:
+      operationId: FacultyExams_listStudentsInExam
+      summary: List students in exam | Elenca studenti nell'esame
+      description: Restituisce la lista degli studenti iscritti a un appello specifico, preceduta da un riepilogo con i contatori.
+      parameters:
+        - name: examId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ExamStudents'
+                required:
+                  - data
+              example:
+                data:
+                  summary:
+                    attendanceDebtCount: 10
+                    firstAttendanceCount: 70
+                    extraTimeCount: 19
+                    graduatingCount: 2
+                  students:
+                    - studentId: '290683'
+                      name: Mario
+                      surname: Rossi
+                      course:
+                        teacher:
+                          id: 2893
+                          name: Stefano Quer
+                        surnameRange: NNN-ZZZ
+                        courseInstanceId: 1
+                      hasSpecialNeeds: true
+                      isPresent: null
+                      isWithdrawn: false
+                      isGraduating: false
+                      attendanceYear: '2026'
+                      notes:
+                        - Necessita di supporto per la lettura
+                    - studentId: '291045'
+                      name: Laura
+                      surname: Bianchi
+                      course:
+                        teacher:
+                          id: 1847
+                          name: Antonio Lioy
+                        surnameRange: AAA-MMM
+                        courseInstanceId: 0
+                      hasSpecialNeeds: false
+                      isPresent: false
+                      isWithdrawn: false
+                      isGraduating: true
+                      attendanceYear: '2025'
+                      notes: []
+        '401':
+          description: Access is unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The server cannot find the requested resource.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Exams
+  /exams/{examId}/students/{studentId}:
+    get:
+      operationId: FacultyExams_checkStudentEnrollment
+      summary: Check if student registration for the exam is possible | Verifica se possibile l'iscrizione studente all'esame
+      parameters:
+        - name: examId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: studentId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/EnrollmentCheckResult'
+                required:
+                  - data
+              example:
+                data:
+                  checkPassed: true
+                  message: Lo studente può essere iscritto all'appello
+        '401':
+          description: Access is unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The server cannot find the requested resource.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Exams
+    post:
+      operationId: FacultyExams_enrollStudentToExam
+      summary: Enroll student to exam | Iscrivi studente all'esame
+      description: Iscrive uno studente a un appello specifico. Operazione
+      parameters:
+        - name: examId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: studentId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: 'There is no content to send for this request, but the headers may be useful. '
+        '401':
+          description: Access is unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The server cannot find the requested resource.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Exams
   /faculty/me:
     get:
       operationId: FacultyProfile_Routes_getFacultyProfile
@@ -3782,8 +4142,11 @@ paths:
                     shortcode: 01NYHOV
                     cfu: 10
                     teachingPeriod: 2-2
-                    teacherId: 2893
-                    teacherName: Stefano Quer
+                    teacher:
+                      id: 2893
+                      name: Stefano Quer
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     category: I
@@ -3798,8 +4161,11 @@ paths:
                         name: Programming Module A
                         shortcode: 01NYHOV
                         teachingPeriod: 2-2
-                        teacherId: 3001
-                        teacherName: Mario Rossi
+                        teacher:
+                          id: 3001
+                          name: Mario Rossi
+                        surnameRange: null
+                        courseInstanceId: null
                         previousEditions:
                           - id: 251005
                             name: Programming Module A
@@ -3816,8 +4182,11 @@ paths:
                         name: Programming Module B
                         shortcode: 01NYHOV
                         teachingPeriod: 2-2
-                        teacherId: 3002
-                        teacherName: Giovanni Verdi
+                        teacher:
+                          id: 3002
+                          name: Giovanni Verdi
+                        surnameRange: null
+                        courseInstanceId: null
                         previousEditions:
                           - id: 251006
                             name: Programming Module B
@@ -3835,8 +4204,11 @@ paths:
                     shortcode: 01TXSOV
                     cfu: 6
                     teachingPeriod: 2-2
-                    teacherId: 2235
-                    teacherName: Giovanni Malnati
+                    teacher:
+                      id: 2235
+                      name: Giovanni Malnati
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     category: I
@@ -3852,8 +4224,11 @@ paths:
                     shortcode: 01TYAOV
                     cfu: 6
                     teachingPeriod: 1-1
-                    teacherId: 1943
-                    teacherName: Riccardo Sisto
+                    teacher:
+                      id: 1943
+                      name: Riccardo Sisto
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     category: I
@@ -3869,8 +4244,11 @@ paths:
                     shortcode: 01TYMOV
                     cfu: 6
                     teachingPeriod: 1-1
-                    teacherId: 1847
-                    teacherName: Antonio Lioy
+                    teacher:
+                      id: 1847
+                      name: Antonio Lioy
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     category: I
@@ -3886,8 +4264,11 @@ paths:
                     shortcode: 01UDROV
                     cfu: 6
                     teachingPeriod: 2-2
-                    teacherId: 1847
-                    teacherName: Antonio Lioy
+                    teacher:
+                      id: 1847
+                      name: Antonio Lioy
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     category: I
@@ -3903,8 +4284,11 @@ paths:
                     shortcode: 02GOLOV
                     cfu: 10
                     teachingPeriod: 1-1
-                    teacherId: 12684
-                    teacherName: Edgar Ernesto Sanchez Sanchez
+                    teacher:
+                      id: 12684
+                      name: Edgar Ernesto Sanchez Sanchez
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     category: I
@@ -3920,8 +4304,11 @@ paths:
                     shortcode: 02JSKOV
                     cfu: 6
                     teachingPeriod: 1-1
-                    teacherId: 25734
-                    teacherName: Luigi De Russis
+                    teacher:
+                      id: 25734
+                      name: Luigi De Russis
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     category: I
@@ -3937,8 +4324,11 @@ paths:
                     shortcode: 03LPYOV
                     cfu: 6
                     teachingPeriod: 2-2
-                    teacherId: 13461
-                    teacherName: Antonio Jose Di Scala
+                    teacher:
+                      id: 13461
+                      name: Antonio Jose Di Scala
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     category: I
@@ -3954,8 +4344,9 @@ paths:
                     shortcode: 29EBHOV
                     cfu: 30
                     teachingPeriod: 1-1
-                    teacherId: null
-                    teacherName: null
+                    teacher: null
+                    surnameRange: null
+                    courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
                     category: I
@@ -4407,6 +4798,16 @@ components:
           type: string
         url:
           type: string
+    CheckAttendanceRequest:
+      type: object
+      required:
+        - students
+      properties:
+        students:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExamStudentAttendance'
+          description: Complete list of students enrolled in the exam, each exactly once. Include both statuses for every student. | Elenco completo degli iscritti all'appello, ciascuno una sola volta. Includere entrambi gli stati per ogni studente.
     Country:
       type: object
       required:
@@ -4664,8 +5065,9 @@ components:
         - shortcode
         - name
         - teachingPeriod
-        - teacherId
-        - teacherName
+        - teacher
+        - surnameRange
+        - courseInstanceId
         - isOverBooking
         - category
         - enrollmentRole
@@ -4689,14 +5091,22 @@ components:
           type: string
           description: The semester(s) this course belongs to
           example: 2-2
-        teacherId:
-          type: integer
+        teacher:
+          type: object
+          allOf:
+            - $ref: '#/components/schemas/PersonRef'
           nullable: true
-          example: 2893
-        teacherName:
+          description: Teacher of this course instance, if available. | Docente di questa istanza dell'insegnamento, se disponibile.
+        surnameRange:
           type: string
           nullable: true
-          example: Mario Rossi
+          description: Alphabetical surname range assigned to this course instance, if available. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento, se disponibile.
+          example: AAA-ZZZ
+        courseInstanceId:
+          type: integer
+          nullable: true
+          description: Instance number assigned to the course (num_cor), if available. | Numero di istanza dell'insegnamento (num_cor), se disponibile.
+          example: 0
         isOverBooking:
           type: boolean
           example: false
@@ -4729,8 +5139,11 @@ components:
         name: Programming Module A
         shortcode: ProgModA
         teachingPeriod: 2-2
-        teacherId: 3001
-        teacherName: Mario Rossi
+        teacher:
+          id: 3001
+          name: Mario Rossi
+        surnameRange: null
+        courseInstanceId: null
         isOverBooking: false
         category: I
         enrollmentRole: student
@@ -5532,6 +5945,20 @@ components:
             open: '09:00'
             close: '18:00'
         backup: false
+    EnrollmentCheckResult:
+      type: object
+      required:
+        - checkPassed
+        - message
+      properties:
+        checkPassed:
+          type: boolean
+          description: Whether the student can be enrolled to the exam
+          example: true
+        message:
+          type: string
+          description: Outcome message of the enrollment check
+          example: Lo studente può essere iscritto all'appello
     ErrorResponse:
       type: object
       properties:
@@ -5594,6 +6021,324 @@ components:
         remainingAdmissions:
           type: integer
           example: 8
+    Exam:
+      type: object
+      required:
+        - id
+        - course
+        - type
+        - bookingStartsAt
+        - bookingEndsAt
+        - examStartsAt
+        - examEndsAt
+        - bookedCount
+        - availableCount
+      properties:
+        id:
+          type: integer
+          description: The exam call (appello) identifier
+        course:
+          allOf:
+            - $ref: '#/components/schemas/ExamCourse'
+          description: Main course associated with this exam call. | Insegnamento principale associato a questo appello.
+        type:
+          type: string
+        places:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlaceRef'
+        bookingStartsAt:
+          type: string
+          format: date-time
+          nullable: true
+        bookingEndsAt:
+          type: string
+          format: date-time
+        examStartsAt:
+          type: string
+          format: date-time
+          nullable: true
+        examEndsAt:
+          type: string
+          format: date-time
+          nullable: true
+        bookedCount:
+          type: integer
+          description: Number of students booked for this exam call
+        availableCount:
+          type: integer
+          description: Corresponds to the internal "max_pren" value
+        feedback:
+          type: string
+          nullable: true
+          description: |-
+            Message returned by the booking system about the exam status
+            (e.g. why a booking is not possible). Not returned for faculty calls
+        notes:
+          type: string
+          nullable: true
+          description: Free-text notes attached to the exam call. Not returned for faculty calls
+        status:
+          allOf:
+            - $ref: '#/components/schemas/ExamStatus'
+          description: Not returned for faculty calls
+        question:
+          type: object
+          properties:
+            id:
+              type: integer
+            statement:
+              type: string
+            options:
+              type: array
+              items:
+                type: string
+          required:
+            - id
+            - statement
+            - options
+          nullable: true
+          description: Not returned for faculty calls
+        isReschedulable:
+          type: boolean
+          description: |-
+            If true, the student can ask the professor to reschedule the exam.
+            Not returned for faculty calls
+        requestReason:
+          type: string
+          nullable: true
+          description: Not returned for faculty calls
+        requestDetails:
+          type: string
+          nullable: true
+          description: Not returned for faculty calls
+    ExamCourse:
+      type: object
+      required:
+        - id
+        - shortcode
+        - name
+        - teacher
+        - courseInstanceId
+        - surnameRange
+        - moduleNumber
+      properties:
+        id:
+          type: number
+          description: Corresponds to the internal "id_inc" value. | Corrisponde al valore interno "id_inc".
+        shortcode:
+          type: string
+        name:
+          type: string
+        teacher:
+          allOf:
+            - $ref: '#/components/schemas/PersonRef'
+          description: Teacher of this course instance. | Docente di questa istanza dell'insegnamento.
+        courseInstanceId:
+          type: integer
+          description: |-
+            Instance number assigned to this course.
+            Corresponds to the internal "num_cor" value.
+          example: 0
+        surnameRange:
+          type: string
+          description: |-
+            Alphabetical surname range assigned to this course instance.
+            Format: "<letters>-<letters>".
+          example: AAA-ZZZ
+        enrollmentRole:
+          allOf:
+            - $ref: '#/components/schemas/CourseEnrollmentRole'
+          description: Type of enrollment of the user for this course. Not returned for faculty calls.
+          example: student
+        moduleNumber:
+          type: integer
+          description: The module number, if this is a module
+        modulePermanentId:
+          type: integer
+          description: |-
+            Permanent module identifier within the parent course.
+            Stable across academic years and associated with the course shortcode.
+          example: 1
+    ExamEnrolledStudent:
+      type: object
+      required:
+        - course
+        - attendanceYear
+      properties:
+        course:
+          allOf:
+            - $ref: '#/components/schemas/ExamEnrolledStudentCourse'
+          description: Course instance assigned to this student for the exam. | Istanza dell'insegnamento assegnata allo studente per l'appello.
+        attendanceYear:
+          type: string
+          description: Four-digit academic year of attendance for the course (YYYY). | Anno accademico di frequenza dell'insegnamento espresso con quattro cifre (YYYY).
+          example: '2026'
+      allOf:
+        - $ref: '#/components/schemas/Student'
+    ExamEnrolledStudentCourse:
+      type: object
+      required:
+        - teacher
+        - surnameRange
+        - courseInstanceId
+      properties:
+        teacher:
+          $ref: '#/components/schemas/PersonRef'
+        surnameRange:
+          type: string
+          description: Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento.
+          example: AAA-MMM
+        courseInstanceId:
+          type: integer
+          description: Instance number assigned to the course (num_cor). | Numero di istanza dell'insegnamento (num_cor).
+          example: 0
+    ExamNotificationCourseRecipients:
+      type: object
+      required:
+        - type
+        - courseInstanceIds
+      properties:
+        type:
+          type: string
+          enum:
+            - courses
+        courseInstanceIds:
+          type: array
+          items:
+            type: integer
+          minItems: 1
+          description: Course instances whose enrolled students receive the message. | Istanze degli insegnamenti i cui iscritti ricevono il messaggio.
+          example:
+            - 0
+            - 1
+    ExamNotificationGraduatingRecipients:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - graduating
+    ExamNotificationRecipients:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/ExamNotificationSpecialNeedsRecipients'
+        - $ref: '#/components/schemas/ExamNotificationGraduatingRecipients'
+        - $ref: '#/components/schemas/ExamNotificationCourseRecipients'
+      discriminator:
+        propertyName: type
+        mapping:
+          specialNeeds: '#/components/schemas/ExamNotificationSpecialNeedsRecipients'
+          graduating: '#/components/schemas/ExamNotificationGraduatingRecipients'
+          courses: '#/components/schemas/ExamNotificationCourseRecipients'
+    ExamNotificationRequest:
+      type: object
+      required:
+        - subject
+        - message
+        - channel
+        - recipients
+      properties:
+        subject:
+          type: string
+          nullable: true
+          description: Subject of the message. Null when sending a notification only
+          example: 'Importante: modifica orario esame'
+        message:
+          type: string
+          description: Body of the message
+          example: Si comunica che l'orario dell'esame è stato spostato alle ore 14:00.
+        channel:
+          allOf:
+            - $ref: '#/components/schemas/NotificationChannel'
+          description: Delivery channel for the message
+          example: email
+        recipients:
+          allOf:
+            - $ref: '#/components/schemas/ExamNotificationRecipients'
+          description: Students booked for the exam who should receive the message. | Studenti iscritti all'appello a cui inviare il messaggio.
+          example:
+            type: courses
+            courseInstanceIds:
+              - 0
+              - 1
+    ExamNotificationSpecialNeedsRecipients:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - specialNeeds
+    ExamStatus:
+      type: string
+      enum:
+        - available
+        - booked
+        - requestable
+        - requested
+        - requestAccepted
+        - requestRejected
+        - unavailable
+    ExamStudentAttendance:
+      type: object
+      required:
+        - studentId
+        - isPresent
+        - isWithdrawn
+      properties:
+        studentId:
+          type: string
+          description: Student ID (matricola). | Matricola dello studente.
+          example: '290683'
+        isPresent:
+          type: boolean
+          nullable: true
+          description: Whether the student is marked as present at the exam. Null means the teacher has not yet marked the student as present or absent. | Indica se lo studente è segnato come presente all'esame. Null indica che il docente non ha ancora segnato lo studente come presente o assente.
+          example: true
+        isWithdrawn:
+          type: boolean
+          description: Whether the student withdrew from the exam. | Indica se lo studente si è ritirato dall'esame.
+          example: false
+    ExamStudents:
+      type: object
+      required:
+        - summary
+        - students
+      properties:
+        summary:
+          $ref: '#/components/schemas/ExamStudentsSummary'
+        students:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExamEnrolledStudent'
+    ExamStudentsSummary:
+      type: object
+      required:
+        - attendanceDebtCount
+        - firstAttendanceCount
+        - extraTimeCount
+        - graduatingCount
+      properties:
+        attendanceDebtCount:
+          type: integer
+          description: Students with attendance debt (debito di frequenza)
+          example: 10
+        firstAttendanceCount:
+          type: integer
+          description: Students attending the course for the first time
+          example: 70
+        extraTimeCount:
+          type: integer
+          description: Students entitled to extra time (DSA/BES)
+          example: 19
+        graduatingCount:
+          type: integer
+          description: Students about to graduate
+          example: 2
     FacultyBankDetailsUpdateRequest:
       type: object
       properties:
@@ -5644,6 +6389,35 @@ components:
           format: binary
       required:
         - file
+    FacultyExam:
+      type: object
+      required:
+        - aggregatedCourses
+      properties:
+        aggregatedCourses:
+          type: array
+          items:
+            $ref: '#/components/schemas/FacultyExamAggregatedCourse'
+          description: Courses aggregated in this exam call. | Insegnamenti aggregati in questo appello.
+      allOf:
+        - $ref: '#/components/schemas/Exam'
+    FacultyExamAggregatedCourse:
+      type: object
+      required:
+        - teacher
+        - surnameRange
+        - courseInstanceId
+      properties:
+        teacher:
+          $ref: '#/components/schemas/PersonRef'
+        surnameRange:
+          type: string
+          description: Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento.
+          example: AAA-MMM
+        courseInstanceId:
+          type: integer
+          description: Instance number assigned to the course (num_cor). | Numero di istanza dell'insegnamento (num_cor).
+          example: 0
     FacultyPersonalContacts:
       type: object
       required:
@@ -6164,6 +6938,11 @@ components:
         eventStartTime: Dal 30 agosto 2023
         eventEndTime: Al 30 agosto 2023
         createdAt: '2022-08-31T14:00:00Z'
+    NotificationChannel:
+      type: string
+      enum:
+        - email
+        - notification
     Person:
       type: object
       required:
@@ -6277,6 +7056,20 @@ components:
         lastName: Corno
         picture: https://www.swas.polito.it/_library/image_pub.asp?matricola=002154
         role: Docente
+    PersonRef:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          description: Person's ID number (matricola). | Matricola della persona.
+          example: 2893
+        name:
+          type: string
+          description: Person's full name. | Nome completo della persona.
+          example: Stefano Quer
     PhoneNumber:
       type: object
       required:
@@ -6541,6 +7334,51 @@ components:
           type: integer
           description: Identifier of the updated recurrence.
           example: 12960
+    Student:
+      type: object
+      required:
+        - studentId
+        - name
+        - surname
+        - hasSpecialNeeds
+        - isPresent
+        - isWithdrawn
+        - isGraduating
+        - notes
+      properties:
+        studentId:
+          type: string
+          example: '290683'
+        name:
+          type: string
+          example: Mario
+        surname:
+          type: string
+          example: Rossi
+        hasSpecialNeeds:
+          type: boolean
+          description: Whether the student is entitled to extra time (DSA/BES)
+          example: true
+        isPresent:
+          type: boolean
+          nullable: true
+          description: Whether the student is marked as present at the exam. Null means the teacher has not yet marked the student as present or absent. | Indica se lo studente è segnato come presente all'esame. Null indica che il docente non ha ancora segnato lo studente come presente o assente.
+          example: false
+        isWithdrawn:
+          type: boolean
+          description: Whether the student withdrew from the exam. | Indica se lo studente si è ritirato dall'esame.
+          example: false
+        isGraduating:
+          type: boolean
+          description: Whether the student is about to graduate
+          example: false
+        notes:
+          type: array
+          items:
+            type: string
+          description: Additional notes about the student for this exam
+          example:
+            - Necessita di supporto per la lettura
     Symbol:
       type: object
       properties:
