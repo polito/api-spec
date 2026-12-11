@@ -10,6 +10,8 @@ on:
         options:
           - student
           - faculty
+          - places
+          - auth
       version:
         description: "Version (e.g. 1.0.0 or 1.0.0-ALPHA.1)"
         required: true
@@ -69,7 +71,7 @@ jobs:
           npm run generate -- $CLIENT
 
       - name: Publish the client
-        run: npm publish
+        run: npm install && npm publish
         working-directory: ./dist/clients/${{ steps.detect.outputs.client }}/client
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

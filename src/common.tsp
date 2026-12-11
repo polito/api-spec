@@ -4,68 +4,6 @@ using Http;
 
 namespace PolitoAPI;
 
-/* MODELS */
-
-model UpdatePreferencesRequest {
-  @example("it")
-  language?: "it" | "en";
-}
-
-model PlaceIds {
-  buildingId: string;
-  floorId: string;
-  roomId: string;
-  siteId: string;
-}
-
-model PlaceRef {
-  ...PlaceIds;
-  name: string;
-}
-
-model EuropeanStudentCard {
-  canBeRequested: boolean;
-  details: {
-    status: "active" | "inactive" | "expired";
-    inactiveStatusReason: string | null;
-    cardNumber: string;
-    expiresAt: string;
-    qrCode: string;
-  } | null;
-}
-
-model RelatedVirtualClassroom {
-  @example(150157)
-  id: integer;
-
-  @example("Lecture 1")
-  title: string;
-}
-
-model Lecture {
-  id: numeric;
-  startsAt: utcDateTime;
-  endsAt: utcDateTime;
-  type: string;
-  virtualClassrooms: RelatedVirtualClassroom[];
-  description: string | null;
-  courseId: integer;
-  courseName: string;
-
-  @example(150157)
-  teacherId: integer;
-
-  place: PlaceRef;
-}
-
-model GuideSection {
-  @example("Title")
-  title: string;
-
-  @example("HTML content")
-  content: string;
-}
-
 /* UTILS */
 
 @error
@@ -117,21 +55,3 @@ alias OkDataCreatedResponse<T> = CreatedResponse<{
 }>;
 
 alias BaseErrors = BadRequest | ServerError;
-
-model EscError {
-  @example(500)
-  code?: integer;
-
-  @example("An error occurred")
-  message?: string;
-
-  @example(123456)
-  careerId?: integer;
-}
-
-alias EscServerError = {
-  @statusCode statusCode: 500;
-  @body body: ErrorResponse & {
-    errors: EscError[];
-  };
-};

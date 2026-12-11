@@ -2,6 +2,7 @@ import "@typespec/http";
 import "@typespec/openapi3";
 
 import "../../common.tsp";
+import "../../models/auth.tsp";
 import "../../examples/common/auth.tsp";
 
 using Http;
@@ -9,56 +10,13 @@ using OpenAPI;
 
 namespace PolitoAPI;
 
-@example(_ex_identity)
-model Identity {
-  @example("s290683")
-  username: string;
-
-  @example("student")
-  type: string;
-
-  @example("5a54f626-4b7e-488e-a0e3-300f54051510")
-  clientId: string;
-
-  @example("c679fa38ff665df6a676acd833194385")
-  token: string;
-}
-
-model Device {
-  name?: string;
-  platform: string;
-  version?: string;
-  `model`?: string;
-  manufacturer?: string;
-  toothPicCompatible: boolean;
+enum TokenType {
+  card,
+  event,
 }
 
 model UpdateInfo {
   suggestUpdate: boolean;
-}
-
-model ClientVersionRequest {
-  @example("1060200")
-  buildNumber: string;
-
-  @example("1.6.2")
-  appVersion: string;
-}
-
-model FcmRegistrationRequest {
-  @example("a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4")
-  fcmRegistrationToken?: string;
-}
-
-model Client {
-  ...ClientVersionRequest;
-  ...FcmRegistrationRequest;
-
-  @example("Students app")
-  name: string;
-
-  @example("5a54f626-4b7e-488e-a0e3-300f54051510")
-  id?: string;
 }
 
 model LoginRequestBase {
@@ -92,15 +50,6 @@ model LoginCredentialsSSO extends LoginRequestBase {
 union LoginRequest {
   basic: LoginCredentialsBasic,
   sso: LoginCredentialsSSO,
-}
-
-@example(_ex_switchCareer_req)
-model SwitchCareerRequest {
-  @example("s290683")
-  username: string;
-
-  client?: Client;
-  device?: Device;
 }
 
 @example(_ex_validateMfa_req)
@@ -157,6 +106,20 @@ model LinkToService {
   url: string;
 }
 
+model AuthProfile {
+  @example("s290683")
+  username: string;
+
+  @example("Luca")
+  firstName: string;
+
+  @example("Pezzolla")
+  lastName: string;
+
+  @example(#["S290683", "S213956"])
+  allUsernames: string[];
+}
+
 model AppInfoRequest {
   ...ClientVersionRequest;
   ...FcmRegistrationRequest;
@@ -170,13 +133,6 @@ interface Auth {
   @summary("Login")
   @useAuth(NoAuth)
   login(@body body: LoginRequest): OkDataResponse<Identity> | BaseErrors;
-
-  @post
-  @route("/switch-career")
-  @summary("Switch career | Cambia carriera")
-  switchCareer(
-    @body body: SwitchCareerRequest,
-  ): OkDataResponse<Identity> | BaseErrors;
 
   /** Invalidates the provided token */
   @delete
@@ -197,6 +153,27 @@ model EnrolMfaRequest {
 
   @example("dGhpcyBzaG91bGQgYmUgYW4gZWNkcyBwdWJsaWMga2V5Li4uIHdoYXQgZGlkIHlvdSB0aGluayB0aGlzIHdhcz8hIPCfp5AK")
   pubkey: string;
+}
+
+/** QR rendered as an SVG image */
+model SvgResponse {
+  @statusCode statusCode: 200;
+  @header contentType: "image/svg+xml";
+  @body svg: string;
+}
+
+/** Raw token content as plain text */
+model AccessTokenResponse {
+  @statusCode statusCode: 200;
+  @header contentType: "text/plain";
+  @body token: string;
+}
+
+/** Image rendered as a JPEG */
+model JpegResponse {
+  @statusCode statusCode: 200;
+  @header contentType: "image/jpeg";
+  @body image: bytes;
 }
 
 @tag("Auth")
@@ -255,4 +232,32 @@ interface ServiceLink {
   @route("/mail")
   @summary("Get authorised service link for Mail")
   getMailLink(): OkDataResponse<LinkToService> | BaseErrors;
+
+  @get
+  @route("/smartcard")
+  @summary("Get authenticated smartcard picture endpoint | Ottieni l'endpoint autenticato per l'immagine della smartcard")
+  getSmartCardLink(): OkDataResponse<LinkToService> | BaseErrors;
+}
+
+@tag("Auth")
+@route("/auth/profile")
+interface Profile {
+  @get
+  @summary("Get user profile | Ottieni il profilo utente")
+  getProfile(): OkDataResponse<AuthProfile> | BaseErrors;
+
+  @route("/picture")
+  @get
+  @summary("Get user profile picture | Ottieni la foto del profilo utente")
+  getProfilePicture(): JpegResponse | BaseErrors;
+
+  @route("/token")
+  @get
+  @summary("Get an access token for a specific service | Ottieni un token di accesso per un servizio specifico")
+  @doc("Returns the access token as plain text, or rendered as a QR code (SVG) when requested with `Accept: image/svg+xml`. | Restituisce il token di accesso come testo, oppure come codice QR (SVG) se richiesto con `Accept: image/svg+xml`.")
+  getAccessToken(
+    @query type: TokenType,
+    @query id?: string,
+    @header accept: "image/svg+xml" | "text/plain",
+  ): SvgResponse | AccessTokenResponse | BaseErrors;
 }

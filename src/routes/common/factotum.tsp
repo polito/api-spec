@@ -8,6 +8,13 @@ namespace PolitoAPI;
 
 using Http;
 
+model PlaceIds {
+  buildingId: string;
+  floorId: string;
+  roomId: string;
+  siteId: string;
+}
+
 enum IncidentStatus {
   new: "new",
   inProgress: "in_progress",
