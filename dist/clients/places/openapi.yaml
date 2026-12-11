@@ -411,13 +411,6 @@ components:
           $ref: '#/components/schemas/PlaceCategoryOverview'
         geoJson:
           $ref: '#/components/schemas/GeoJsonPolygon'
-    CourseEnrollmentRole:
-      type: string
-      enum:
-        - student
-        - viewer
-        - teacher
-        - collaborator
     Department:
       type: object
       required:

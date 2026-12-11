@@ -588,13 +588,6 @@ components:
         appVersion:
           type: string
           example: 1.6.2
-    CourseEnrollmentRole:
-      type: string
-      enum:
-        - student
-        - viewer
-        - teacher
-        - collaborator
     Device:
       type: object
       required:

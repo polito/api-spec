@@ -236,7 +236,7 @@ model StudentCareer {
     color: #{ light: "#007595", dark: "#53EAFD" },
     icon: "fas/graduation-cap",
   })
-  state: Symbol;
+  state: Symbol<ThemeColors>;
 
   @example("81-6")
   degreeId: string;
