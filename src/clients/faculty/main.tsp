@@ -10,10 +10,12 @@ import "../../routes/common/bookings.tsp";
 import "../../routes/common/courses.tsp";
 import "../../routes/common/emergencies.tsp";
 import "../../routes/common/event-admissions.tsp";
+import "../../routes/common/factotum.tsp";
 import "../../routes/common/news.tsp";
 import "../../routes/common/people.tsp";
 
 // Faculty routes
+import "../../routes/faculty/factotum.tsp";
 
 import "./version.tsp";
 

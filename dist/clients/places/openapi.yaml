@@ -599,6 +599,8 @@ components:
           items:
             type: object
             properties:
+              id:
+                type: string
               name:
                 type: string
               description:
@@ -606,6 +608,7 @@ components:
               category:
                 type: string
             required:
+              - id
               - name
               - description
               - category

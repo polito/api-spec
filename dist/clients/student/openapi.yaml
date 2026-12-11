@@ -12,6 +12,7 @@ tags:
   - name: Lectures
   - name: Emergencies
   - name: Event Admissions
+  - name: Factotum
   - name: News
   - name: People
   - name: Student Auth
@@ -1456,6 +1457,214 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
         - Student
+  /incidents/categories:
+    get:
+      operationId: Factotum_getIssueCategories
+      summary: List issue categories | Elenca categorie di problema
+      description: |-
+        Lists the available issue categories. Categories are global
+        and do not depend on the place. The `name` and `description` fields of
+        the categories and the `description` of their priorities are localized
+        according to the `Accept-Language` header.
+      parameters:
+        - name: accept-language
+          in: header
+          required: false
+          schema:
+            type: string
+            enum:
+              - it
+              - en
+            default: it
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/IssueCategory'
+                required:
+                  - data
+              example:
+                data:
+                  - id: ELETTRICO
+                    name: Elettrico
+                    description: Problemi elettrici
+                    priority:
+                      - id: 3
+                        description: Completamento necessario entro 1 Mesi
+                      - id: 4
+                        description: Flusso di lavoro
+                  - id: IDRAULICO
+                    name: Idraulico
+                    description: Problemi idraulici
+                    priority:
+                      - id: 2
+                        description: Risposta necessaria entro 1 Settimana
+                      - id: 3
+                        description: Completamento necessario entro 1 Mesi
+                  - id: ARREDI
+                    name: Arredi
+                    description: Arredi danneggiati
+                    priority:
+                      - id: 1
+                        description: Nessuna procedura necessaria
+                      - id: 2
+                        description: Risposta necessaria entro 1 Settimana
+                  - id: CLIMA
+                    name: Condizionamento e Riscaldamento
+                    description: Problemi climatizzazione
+                    priority:
+                      - id: 1
+                        description: Nessuna procedura necessaria
+                      - id: 2
+                        description: Risposta necessaria entro 1 Settimana
+                      - id: 3
+                        description: Completamento necessario entro 1 Mesi
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Factotum
+  /incidents/reports:
+    get:
+      operationId: Factotum_listIncidents
+      summary: List incidents | Elenca segnalazioni
+      description: |-
+        Lists incidents in minimal view (id, date, issue category id). If the
+        place filters are specified, returns only the incidents associated with
+        that place (useful for consulting the history before opening a new one);
+        without filters it returns all the incidents of the authenticated user.
+      parameters:
+        - name: buildingId
+          in: query
+          required: false
+          schema:
+            type: string
+          explode: false
+        - name: floorId
+          in: query
+          required: false
+          schema:
+            type: string
+          explode: false
+        - name: roomId
+          in: query
+          required: false
+          schema:
+            type: string
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/IncidentOverview'
+                required:
+                  - data
+              example:
+                data:
+                  - id: INC-2026-0042
+                    date: '2026-04-20T18:30:00Z'
+                    issueCategoryId: IDRAULICO
+                    place:
+                      siteId: TO_CIT
+                      buildingId: TO_CIT11
+                      floorId: XP02
+                      roomId: '017'
+                  - id: INC-2026-0039
+                    date: '2026-01-25T15:09:00Z'
+                    issueCategoryId: ELETTRICO
+                    place:
+                      siteId: TO_CIT
+                      buildingId: TO_CIT11
+                      floorId: XP02
+                      roomId: '017'
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Factotum
+    post:
+      operationId: Factotum_createIncident
+      summary: Create incident | Crea segnalazione
+      description: |-
+        Creates a new fault/anomaly incident. The request is
+        multipart/form-data to allow the optional upload of an attachment
+        (e.g. photo of the problem). The place reference, the category, the
+        priority id and the description are mandatory.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      insertedId:
+                        type: integer
+                    required:
+                      - insertedId
+                required:
+                  - data
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Factotum
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/IncidentRequest'
+            encoding:
+              place:
+                contentType: application/json
+              priorityId:
+                contentType: text/plain
   /job-offers:
     get:
       operationId: JobOffers_getJobOffers
@@ -5308,6 +5517,111 @@ components:
       description: |-
         Kind of user the credentials belong to. Open union: unknown values are
         accepted as plain strings so new user kinds don't break existing clients.
+    IncidentOverview:
+      type: object
+      required:
+        - id
+        - date
+        - issueCategoryId
+        - place
+      properties:
+        id:
+          type: string
+        date:
+          type: string
+          format: date-time
+        issueCategoryId:
+          type: string
+        place:
+          $ref: '#/components/schemas/PlaceIds'
+      description: |-
+        Minimal view of an incident: id, date, place and issue category id.
+        Category details are retrieved from `/incidents/categories`. Faculty
+        extends this model with the full details.
+      example:
+        id: INC-2026-0042
+        date: '2026-04-20T18:30:00Z'
+        issueCategoryId: IDRAULICO
+        place:
+          siteId: TO_CIT
+          buildingId: TO_CIT11
+          floorId: XP02
+          roomId: '017'
+    IncidentPriority:
+      type: object
+      required:
+        - id
+        - description
+      properties:
+        id:
+          type: integer
+        description:
+          type: string
+      description: |-
+        Intervention priority associated with an issue category.
+        Determines the urgency with which the incident is handled.
+        `description` is localized according to the `Accept-Language` header.
+      example:
+        id: 2
+        description: Risposta necessaria entro 1 Settimana
+    IncidentRequest:
+      type: object
+      properties:
+        place:
+          $ref: '#/components/schemas/PlaceIds'
+        issueCategoryId:
+          type: string
+        priorityId:
+          type: integer
+          description: Id of one of the priorities listed for the chosen issue category.
+        description:
+          type: string
+        attachment:
+          type: string
+          format: binary
+      required:
+        - place
+        - issueCategoryId
+        - priorityId
+        - description
+    IncidentStatus:
+      type: string
+      enum:
+        - new
+        - in_progress
+        - resolved
+        - closed
+    IssueCategory:
+      type: object
+      required:
+        - id
+        - name
+        - description
+        - priority
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        priority:
+          type: array
+          items:
+            $ref: '#/components/schemas/IncidentPriority'
+          description: Priorities selectable when opening an incident of this category.
+      description: Related to the type of issue
+      example:
+        id: IDRAULICO
+        name: Idraulico
+        description: 'Problemi idraulici: rubinetti, scarichi, perdite'
+        priority:
+          - id: 2
+            description: Risposta necessaria entro 1 Settimana
+          - id: 3
+            description: Completamento necessario entro 1 Mesi
+          - id: 4
+            description: Flusso di lavoro
     JobOffer:
       type: object
       required:
@@ -5890,6 +6204,22 @@ components:
       example:
         full: '0110907053'
         internal: '7053'
+    PlaceIds:
+      type: object
+      required:
+        - buildingId
+        - floorId
+        - roomId
+        - siteId
+      properties:
+        buildingId:
+          type: string
+        floorId:
+          type: string
+        roomId:
+          type: string
+        siteId:
+          type: string
     PlaceRef:
       type: object
       required:
