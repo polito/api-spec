@@ -5334,8 +5334,13 @@ components:
           example: '2022'
         style:
           type: object
-          allOf:
-            - $ref: '#/components/schemas/Symbol'
+          properties:
+            label:
+              type: string
+            color:
+              type: string
+            icon:
+              type: string
           nullable: true
           description: Custom icon, color and label (acronym) chosen by the user for this course. `null` if never set
           example:
@@ -7582,8 +7587,14 @@ components:
         - enrollmentAcquiredCredits
       properties:
         state:
-          allOf:
-            - $ref: '#/components/schemas/Symbol'
+          type: object
+          properties:
+            label:
+              type: string
+            color:
+              $ref: '#/components/schemas/ThemeColors'
+            icon:
+              type: string
           example:
             label: Conclusa
             color:
@@ -7784,20 +7795,6 @@ components:
           $ref: '#/components/schemas/Device'
       example:
         username: s290683
-    Symbol:
-      type: object
-      properties:
-        label:
-          type: string
-        color:
-          anyOf:
-            - type: string
-            - $ref: '#/components/schemas/ThemeColors'
-        icon:
-          type: string
-      example:
-        color: '#000095'
-        icon: graduation-cap
     Teacher:
       type: object
       required:

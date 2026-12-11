@@ -77,7 +77,7 @@ model CourseModule {
 
   /** Custom icon, color and label (acronym) chosen by the user for this course. `null` if never set */
   @example(#{ color: "#2563EB", icon: "faCode", label: "SDP" })
-  style: Symbol | null;
+  style: Symbol<string> | null;
 }
 
 model CourseModuleOverview extends CourseModule {

@@ -70,12 +70,9 @@ model ThemeColors {
   dark: string;
 }
 
-alias Color = string | ThemeColors;
-
-@example(#{ color: "#000095", icon: "graduation-cap" })
-model Symbol {
+model Symbol<TColor extends string | ThemeColors> {
   label?: string;
-  color?: Color;
+  color?: TColor;
   icon?: string;
 }
 
