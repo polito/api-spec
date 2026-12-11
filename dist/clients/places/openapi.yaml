@@ -411,6 +411,13 @@ components:
           $ref: '#/components/schemas/PlaceCategoryOverview'
         geoJson:
           $ref: '#/components/schemas/GeoJsonPolygon'
+    CourseEnrollmentRole:
+      type: string
+      enum:
+        - student
+        - viewer
+        - teacher
+        - collaborator
     Department:
       type: object
       required:
@@ -517,6 +524,20 @@ components:
       example:
         latitude: 45.064254
         longitude: 7.657823
+    PersonRef:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          description: Person's ID number (matricola). | Matricola della persona.
+          example: 2893
+        name:
+          type: string
+          description: Person's full name. | Nome completo della persona.
+          example: Stefano Quer
     Place:
       type: object
       required:

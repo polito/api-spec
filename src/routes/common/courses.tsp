@@ -48,20 +48,6 @@ model CourseModuleEdition {
   id: integer;
 }
 
-enum CourseEnrollmentRole {
-  /** A student enrolled in the course, in personal study plan */
-  student: "student",
-
-  /** A user who can access the course content, not in the personal study plan */
-  viewer: "viewer",
-
-  /** A user who is the teacher of the course */
-  teacher: "teacher",
-
-  /** A user who is a collaborator in the course */
-  collaborator: "collaborator",
-}
-
 @example(_ex_course_module)
 model CourseModule {
   /** The identifier for the current instance of this course.
@@ -79,11 +65,16 @@ model CourseModule {
   @example("2-2")
   teachingPeriod: string;
 
-  @example(2893)
-  teacherId: integer | null;
+  /** Teacher of this course instance, if available. | Docente di questa istanza dell'insegnamento, se disponibile. */
+  teacher: PersonRef | null;
 
-  @example("Mario Rossi")
-  teacherName: string | null;
+  /** Alphabetical surname range assigned to this course instance, if available. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento, se disponibile. */
+  @example("AAA-ZZZ")
+  surnameRange: string | null;
+
+  /** Instance number assigned to the course (num_cor), if available. | Numero di istanza dell'insegnamento (num_cor), se disponibile. */
+  @example(0)
+  courseInstanceId: integer | null;
 
   @example(false)
   isOverBooking: boolean;
