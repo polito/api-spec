@@ -7,14 +7,13 @@ info:
     url: https://creativecommons.org/licenses/by-nc/4.0/
 tags:
   - name: Announcements
-  - name: Auth
-  - name: Event Admissions
   - name: Bookings
   - name: Courses
   - name: Lectures
+  - name: Emergencies
+  - name: Event Admissions
   - name: News
   - name: People
-  - name: Places
   - name: Faculty - Exams
 paths:
   /announcements:
@@ -98,549 +97,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
         - Announcements
-  /auth/client:
-    patch:
-      operationId: Auth_appInfo
-      summary: Update client version fields | Aggiorna i campi di versione del client
-      parameters: []
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/UpdateInfo'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/AppInfoRequest'
-  /auth/login:
-    post:
-      operationId: Auth_login
-      summary: Login
-      parameters: []
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/Identity'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/LoginRequest'
-      security:
-        - {}
-  /auth/logout:
-    delete:
-      operationId: Auth_logout
-      summary: Logout
-      description: Invalidates the provided token
-      parameters: []
-      responses:
-        '204':
-          description: 'There is no content to send for this request, but the headers may be useful. '
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-  /auth/mfa/challenge:
-    get:
-      operationId: Mfa_fetchChallenge
-      summary: Fetch pending challenge
-      parameters: []
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    allOf:
-                      - $ref: '#/components/schemas/MfaChallenge'
-                    nullable: true
-                required:
-                  - data
-              example:
-                data:
-                  serial: EDUP000123456
-                  challenge: dGhpcyBzaG91bGQgYmUgYW4gZWNkcyBwdWJsaWMga2V5Li4uIHdoYXQgZGlkIHlvdSB0aGluayB0aGlzIHdhcz8hIPCfp5AK
-                  requestTs: '2025-01-01T00:00:00Z'
-                  expirationTs: '2025-01-01T01:00:00Z'
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-  /auth/mfa/enrol:
-    post:
-      operationId: Mfa_enrolMfa
-      summary: Enroll a new PUSH token
-      parameters: []
-      responses:
-        '201':
-          description: The request has succeeded and a new resource has been created as a result.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties:
-                      serial:
-                        type: string
-                        example: EDUP000123456
-                    required:
-                      - serial
-                required:
-                  - data
-              example:
-                data:
-                  serial: EDUP000123456
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/EnrolMfaRequest'
-  /auth/mfa/status:
-    get:
-      operationId: Mfa_getMfaStatus
-      summary: Get MFA status for the current user
-      parameters: []
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/MfaStatusResponse'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-  /auth/mfa/validate:
-    post:
-      operationId: Mfa_validateMfa
-      summary: Validate a challenge
-      parameters: []
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                    properties:
-                      success:
-                        type: boolean
-                        example: true
-                    required:
-                      - success
-                required:
-                  - data
-              example:
-                data:
-                  success: true
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/ValidateMfaRequest'
-  /auth/profile:
-    get:
-      operationId: Profile_getProfile
-      summary: Get user profile | Ottieni il profilo utente
-      parameters: []
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/AuthProfile'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-  /auth/profile/picture:
-    get:
-      operationId: Profile_getProfilePicture
-      summary: Get user profile picture | Ottieni la foto del profilo utente
-      parameters: []
-      responses:
-        '200':
-          description: Image rendered as a JPEG
-          content:
-            image/jpeg:
-              schema:
-                type: string
-                format: binary
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-  /auth/profile/token:
-    get:
-      operationId: Profile_getAccessToken
-      summary: Get an access token for a specific service | Ottieni un token di accesso per un servizio specifico
-      description: 'Returns the access token as plain text, or rendered as a QR code (SVG) when requested with `Accept: image/svg+xml`. | Restituisce il token di accesso come testo, oppure come codice QR (SVG) se richiesto con `Accept: image/svg+xml`.'
-      parameters:
-        - name: type
-          in: query
-          required: true
-          schema:
-            $ref: '#/components/schemas/TokenType'
-          explode: false
-        - name: id
-          in: query
-          required: false
-          schema:
-            type: string
-          explode: false
-        - name: accept
-          in: header
-          required: true
-          schema:
-            type: string
-            enum:
-              - image/svg+xml
-              - text/plain
-      responses:
-        '200':
-          description: QR rendered as an SVG image
-          content:
-            image/svg+xml:
-              schema:
-                type: string
-            text/plain:
-              schema:
-                type: string
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-  /auth/serviceLink/liveClass/{meetingID}:
-    get:
-      operationId: ServiceLink_getLiveClassLink
-      summary: Get authorised service link for LiveClass meeting
-      parameters:
-        - name: meetingID
-          in: path
-          required: true
-          description: LiveClass meeting identifier
-          schema:
-            type: string
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/LinkToService'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-  /auth/serviceLink/mail:
-    get:
-      operationId: ServiceLink_getMailLink
-      summary: Get authorised service link for Mail
-      parameters: []
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/LinkToService'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-  /auth/serviceLink/moodle/{course}:
-    get:
-      operationId: ServiceLink_getMoodleLink
-      summary: Get authorised service link for Moodle course
-      parameters:
-        - name: course
-          in: path
-          required: true
-          description: Moodle course identifier
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/LinkToService'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-  /auth/serviceLink/smartcard:
-    get:
-      operationId: ServiceLink_getSmartCardLink
-      summary: Get authenticated smartcard picture endpoint | Ottieni l'endpoint autenticato per l'immagine della smartcard
-      parameters: []
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/LinkToService'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-  /auth/switch-career:
-    post:
-      operationId: Auth_switchCareer
-      summary: Switch career | Cambia carriera
-      parameters: []
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/Identity'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Auth
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SwitchCareerRequest'
   /booking-topics:
     get:
       operationId: BookingTopics_getBookingTopics
@@ -1032,6 +488,7 @@ paths:
     patch:
       operationId: Courses_updateAssignment
       summary: Update assignment | Aggiorna elaborato
+      description: Withdraws the assignment if `deletedAt` is set to a date, restores it if `deletedAt` is `null`.
       parameters:
         - name: courseId
           in: path
@@ -1494,23 +951,11 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
         - Courses
-  /departments:
+  /emergencies:
     get:
-      operationId: Departments_getDepartments
-      summary: List departments | Elenca dipartimenti
-      parameters:
-        - name: siteId
-          in: query
-          required: false
-          schema:
-            type: string
-          explode: false
-        - name: departmentType
-          in: query
-          required: false
-          schema:
-            type: string
-          explode: false
+      operationId: Emergencies_getEmergencies
+      summary: Show emergency procedures and contacts | Mostra procedure e contatti di emergenza
+      parameters: []
       responses:
         '200':
           description: The request has succeeded.
@@ -1520,19 +965,9 @@ paths:
                 type: object
                 properties:
                   data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/Department'
+                    $ref: '#/components/schemas/EmergencyData'
                 required:
                   - data
-              example:
-                data:
-                  - id: DAUIN
-                    name: Dipartimento di Automatica e Informatica
-                    type: DIP.
-                  - id: DIMEAS
-                    name: Dipartimento di Ingegneria Meccanica e Aerospaziale
-                    type: DIP.
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
@@ -1546,7 +981,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
-        - Places
+        - Emergencies
   /event-admissions:
     get:
       operationId: EventAdmission_getEventAdmissions
@@ -2780,8 +2215,13 @@ paths:
                     courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
+                    category: I
                     enrollmentRole: student
                     year: '2025'
+                    style:
+                      color: '#2563EB'
+                      icon: faCode
+                      label: SDP
                     modules:
                       - id: 251008
                         name: Programming Module A
@@ -2794,10 +2234,16 @@ paths:
                         courseInstanceId: null
                         previousEditions:
                           - id: 251005
+                            name: Programming Module A
                             year: '2024'
                         isOverBooking: false
+                        category: I
                         enrollmentRole: student
                         year: '2025'
+                        style:
+                          color: '#4F46E5'
+                          icon: faCode
+                          label: SDP-A
                       - id: 251009
                         name: Programming Module B
                         shortcode: 01NYHOV
@@ -2809,10 +2255,16 @@ paths:
                         courseInstanceId: null
                         previousEditions:
                           - id: 251006
+                            name: Programming Module B
                             year: '2024'
                         isOverBooking: false
+                        category: I
                         enrollmentRole: student
                         year: '2025'
+                        style:
+                          color: '#7C3AED'
+                          icon: faCode
+                          label: SDP-B
                   - id: 252121
                     name: Web Applications II
                     shortcode: 01TXSOV
@@ -2825,8 +2277,13 @@ paths:
                     courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
+                    category: I
                     enrollmentRole: student
                     year: '2025'
+                    style:
+                      color: '#0891B2'
+                      icon: faGlobe
+                      label: WA2
                     modules: null
                   - id: 252126
                     name: Security verification and testing
@@ -2840,8 +2297,13 @@ paths:
                     courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
+                    category: I
                     enrollmentRole: student
                     year: '2025'
+                    style:
+                      color: '#16A34A'
+                      icon: faShieldHalved
+                      label: SVT
                     modules: null
                   - id: 252138
                     name: Information systems security
@@ -2855,8 +2317,13 @@ paths:
                     courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
+                    category: I
                     enrollmentRole: student
                     year: '2025'
+                    style:
+                      color: '#DC2626'
+                      icon: faServer
+                      label: ISS
                     modules: null
                   - id: 252258
                     name: Cybersecurity
@@ -2870,8 +2337,13 @@ paths:
                     courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
+                    category: I
                     enrollmentRole: student
                     year: '2025'
+                    style:
+                      color: '#EA580C'
+                      icon: faNetworkWired
+                      label: CYB
                     modules: null
                   - id: 252788
                     name: Architetture dei sistemi di elaborazione
@@ -2885,8 +2357,13 @@ paths:
                     courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
+                    category: I
                     enrollmentRole: student
                     year: '2025'
+                    style:
+                      color: '#D97706'
+                      icon: faMicrochip
+                      label: ASE
                     modules: null
                   - id: 252842
                     name: Human Computer Interaction
@@ -2900,8 +2377,13 @@ paths:
                     courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
+                    category: I
                     enrollmentRole: student
                     year: '2025'
+                    style:
+                      color: '#DB2777'
+                      icon: faComputer
+                      label: HCI
                     modules: null
                   - id: 253378
                     name: Cryptography
@@ -2915,8 +2397,13 @@ paths:
                     courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
+                    category: I
                     enrollmentRole: student
                     year: '2025'
+                    style:
+                      color: '#0D9488'
+                      icon: faKey
+                      label: CRY
                     modules: null
                   - id: null
                     name: Tesi
@@ -2928,8 +2415,10 @@ paths:
                     courseInstanceId: null
                     previousEditions: []
                     isOverBooking: false
+                    category: I
                     enrollmentRole: student
                     year: '2025'
+                    style: null
                     modules: null
         '400':
           description: The server could not understand the request due to invalid syntax.
@@ -2945,308 +2434,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
         - Courses
-  /v2/place-categories:
-    get:
-      operationId: PlaceCategories_getPlaceCategories
-      summary: List place categories | Elenca categorie luoghi
-      parameters:
-        - name: siteId
-          in: query
-          required: false
-          schema:
-            type: string
-          explode: false
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/RootPlaceCategory'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Places
-  /v2/places:
-    get:
-      operationId: Places_getPlaces
-      summary: Search places | Cerca luoghi
-      parameters:
-        - name: search
-          in: query
-          required: false
-          description: Filter places containing 'search' in their name
-          schema:
-            type: string
-          explode: false
-        - name: placeCategoryId
-          in: query
-          required: false
-          schema:
-            type: string
-          explode: false
-        - name: placeSubCategoryId[]
-          in: query
-          required: false
-          schema:
-            type: array
-            items:
-              type: string
-        - name: siteId
-          in: query
-          required: false
-          schema:
-            type: string
-          explode: false
-        - name: buildingId
-          in: query
-          required: false
-          schema:
-            type: string
-          explode: false
-        - name: floorId
-          in: query
-          required: false
-          schema:
-            type: string
-          explode: false
-        - name: departmentId
-          in: query
-          required: false
-          schema:
-            type: string
-          explode: false
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/PlaceOverview'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Places
-  /v2/places/{placeId}:
-    get:
-      operationId: Places_getPlace
-      summary: Show place | Mostra luogo
-      parameters:
-        - name: placeId
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/Place'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Places
-  /v2/sites:
-    get:
-      operationId: Sites_getSites
-      summary: List sites | Elenca sedi
-      parameters: []
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/Site'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Places
-  /v2/sites/{siteId}/buildings:
-    get:
-      operationId: Sites_getBuildings
-      summary: List buildings | Elenca edifici
-      parameters:
-        - name: siteId
-          in: path
-          required: true
-          schema:
-            type: string
-        - name: search
-          in: query
-          required: false
-          description: Filter buildings containing 'search' in their name
-          schema:
-            type: string
-          explode: false
-        - name: placeCategoryId
-          in: query
-          required: false
-          schema:
-            type: string
-          explode: false
-        - name: placeSubCategoryId[]
-          in: query
-          required: false
-          schema:
-            type: array
-            items:
-              type: string
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/Building'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Places
-  /v2/sites/{siteId}/free-rooms:
-    get:
-      operationId: Sites_getFreeRooms
-      summary: List free rooms | Elenca aule libere
-      parameters:
-        - name: date
-          in: query
-          required: true
-          description: Date
-          schema:
-            type: string
-          explode: false
-        - name: timeFrom
-          in: query
-          required: true
-          description: Start time
-          schema:
-            type: string
-          explode: false
-        - name: timeTo
-          in: query
-          required: true
-          description: End time
-          schema:
-            type: string
-          explode: false
-        - name: siteId
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/FreeRoom'
-                required:
-                  - data
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Places
 security:
   - BearerAuth: []
 components:
@@ -3300,42 +2487,6 @@ components:
       enum:
         - onboarding
         - appInfo
-    AppInfoRequest:
-      type: object
-      properties:
-        buildNumber:
-          type: string
-          example: '1060200'
-        appVersion:
-          type: string
-          example: 1.6.2
-        fcmRegistrationToken:
-          type: string
-          example: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
-    AuthProfile:
-      type: object
-      required:
-        - username
-        - firstName
-        - lastName
-        - allUsernames
-      properties:
-        username:
-          type: string
-          example: s290683
-        firstName:
-          type: string
-          example: Luca
-        lastName:
-          type: string
-          example: Pezzolla
-        allUsernames:
-          type: array
-          items:
-            type: string
-          example:
-            - S290683
-            - S213956
     Booking:
       type: object
       required:
@@ -3713,50 +2864,6 @@ components:
           type: string
         url:
           type: string
-    Building:
-      type: object
-      required:
-        - id
-        - name
-        - siteId
-        - category
-        - latitude
-        - longitude
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        siteId:
-          type: string
-        category:
-          $ref: '#/components/schemas/PlaceCategoryOverview'
-        geoJson:
-          $ref: '#/components/schemas/GeoJsonPolygon'
-        latitude:
-          type: number
-          example: 45.064254
-        longitude:
-          type: number
-          example: 7.657823
-    BuildingOverview:
-      type: object
-      required:
-        - id
-        - name
-        - siteId
-        - category
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        siteId:
-          type: string
-        category:
-          $ref: '#/components/schemas/PlaceCategoryOverview'
-        geoJson:
-          $ref: '#/components/schemas/GeoJsonPolygon'
     CheckAttendanceRequest:
       type: object
       required:
@@ -3767,40 +2874,6 @@ components:
           items:
             $ref: '#/components/schemas/ExamStudentAttendance'
           description: Complete list of students enrolled in the exam, each exactly once. Include both statuses for every student. | Elenco completo degli iscritti all'appello, ciascuno una sola volta. Includere entrambi gli stati per ogni studente.
-    Client:
-      type: object
-      required:
-        - buildNumber
-        - appVersion
-        - name
-      properties:
-        buildNumber:
-          type: string
-          example: '1060200'
-        appVersion:
-          type: string
-          example: 1.6.2
-        fcmRegistrationToken:
-          type: string
-          example: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
-        name:
-          type: string
-          example: Students app
-        id:
-          type: string
-          example: 5a54f626-4b7e-488e-a0e3-300f54051510
-    ClientVersionRequest:
-      type: object
-      required:
-        - buildNumber
-        - appVersion
-      properties:
-        buildNumber:
-          type: string
-          example: '1060200'
-        appVersion:
-          type: string
-          example: 1.6.2
     Course:
       type: object
       required:
@@ -3846,6 +2919,7 @@ components:
             $ref: '#/components/schemas/CourseModuleEdition'
           example:
             - id: 244577
+              name: Fisica I
               year: '2021'
         vcOtherCourses:
           type: array
@@ -3855,16 +2929,16 @@ components:
               year:
                 type: string
                 example: '2021'
-              id:
-                type: integer
-                example: 244577
               name:
                 type: string
                 example: Fisica II
+              id:
+                type: integer
+                example: 244577
             required:
               - year
-              - id
               - name
+              - id
           description: Other editions/courses to be included in virtual classrooms
         notifications:
           type: object
@@ -4047,8 +3121,10 @@ components:
         - surnameRange
         - courseInstanceId
         - isOverBooking
+        - category
         - enrollmentRole
         - year
+        - style
       properties:
         id:
           type: integer
@@ -4086,6 +3162,12 @@ components:
         isOverBooking:
           type: boolean
           example: false
+        category:
+          type: string
+          description: |-
+            Defines the course type and whether the course page should be opened
+            when no instructor is assigned to the course.
+          example: I
         enrollmentRole:
           allOf:
             - $ref: '#/components/schemas/CourseEnrollmentRole'
@@ -4094,6 +3176,16 @@ components:
         year:
           type: string
           example: '2022'
+        style:
+          type: object
+          allOf:
+            - $ref: '#/components/schemas/Symbol'
+          nullable: true
+          description: Custom icon, color and label (acronym) chosen by the user for this course. `null` if never set
+          example:
+            color: '#2563EB'
+            icon: faCode
+            label: SDP
       example:
         id: 251008
         name: Programming Module A
@@ -4105,17 +3197,26 @@ components:
         surnameRange: null
         courseInstanceId: null
         isOverBooking: false
+        category: I
         enrollmentRole: student
         year: '2025'
+        style:
+          color: '#4F46E5'
+          icon: faCode
+          label: PMA
     CourseModuleEdition:
       type: object
       required:
         - year
+        - name
         - id
       properties:
         year:
           type: string
           example: '2021'
+        name:
+          type: string
+          example: Fisica II
         id:
           type: integer
           example: 244577
@@ -4131,6 +3232,7 @@ components:
           description: Previous editions of this course that were part of the student's PSP
           example:
             - id: 244577
+              name: Fisica I
               year: '2021'
       allOf:
         - $ref: '#/components/schemas/CourseModule'
@@ -4187,6 +3289,16 @@ components:
             lectures:
               type: boolean
               example: true
+        style:
+          type: object
+          allOf:
+            - $ref: '#/components/schemas/Symbol'
+          nullable: true
+          description: Custom icon, color and label (acronym) for the course, `null` to reset it
+          example:
+            color: '#2563EB'
+            icon: faCode
+            label: SDP
     CreateBookingRequest:
       type: object
       required:
@@ -4198,53 +3310,218 @@ components:
         seatId:
           type: integer
           example: 20018
-    Department:
+    Emergency:
       type: object
       required:
         - id
         - name
-        - type
+        - title
+        - icon
+        - content
+        - cta
       properties:
         id:
           type: string
         name:
           type: string
-          nullable: true
-        type:
+        title:
           type: string
-    Device:
+        icon:
+          type: string
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmergencyContent'
+        cta:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmergencyCta'
+      example:
+        id: fire
+        name: Incendio
+        title: Come comportarsi in caso di incendio
+        icon: faHouseFire
+        content:
+          - htmlContent: <ul><li>Non utilizzare gli <b>ascensori</b>.</li></ul>
+            cta: []
+        cta:
+          - text: Chiama Soccorsi PoliTo
+            type: sites
+            icon: faPhone
+            primary: true
+    EmergencyContent:
       type: object
       required:
-        - platform
-        - toothPicCompatible
+        - htmlContent
+        - cta
       properties:
+        title:
+          type: string
+          description: Card title, omitted when the emergency has a single card
+        htmlContent:
+          type: string
+        cta:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmergencyCta'
+      example:
+        htmlContent: <ul><li>Non utilizzare gli <b>ascensori</b>.</li></ul>
+        cta: []
+    EmergencyCta:
+      type: object
+      required:
+        - text
+        - type
+        - primary
+      properties:
+        text:
+          type: string
+        type:
+          $ref: '#/components/schemas/EmergencyCtaType'
+        phoneNumber:
+          type: string
+          description: Set when `type` is `call`
+        url:
+          type: string
+          format: uri
+          description: Set when `type` is `link`
+        icon:
+          type: string
+          description: Font Awesome icon name shown in the button
+        primary:
+          type: boolean
+      example:
+        text: Emergenza 112
+        type: call
+        phoneNumber: '112'
+        icon: faPhone
+        primary: false
+    EmergencyCtaType:
+      type: string
+      enum:
+        - call
+        - link
+        - sites
+    EmergencyData:
+      type: object
+      required:
+        - emergencies
+        - sites
+        - cta
+      properties:
+        emergencies:
+          type: array
+          items:
+            $ref: '#/components/schemas/Emergency'
+          description: Content depends on the authenticated user's role
+        sites:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmergencySite'
+        cta:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmergencyCta'
+          description: Actions shown on the emergencies list
+      example:
+        emergencies:
+          - id: fire
+            name: Incendio
+            title: Come comportarsi in caso di incendio
+            icon: faHouseFire
+            content:
+              - htmlContent: <ul><li>Non utilizzare gli <b>ascensori</b>.</li></ul>
+                cta: []
+            cta:
+              - text: Chiama Soccorsi PoliTo
+                type: sites
+                icon: faPhone
+                primary: true
+        sites:
+          - siteId: TO_CEN
+            name: Torino - Sede Centrale
+            places:
+              - buildingId: TO_CEN01
+                floorId: XP00
+                roomId: TO_CEN01_XP00_001
+                siteId: TO_CEN
+                name: Portineria
+            phoneNumber: +39 011 090 1234
+            hours:
+              - day: Monday
+                open: '09:00'
+                close: '18:00'
+            backup: false
+        cta:
+          - text: Chiama Soccorsi PoliTo
+            type: sites
+            icon: faPhone
+            primary: true
+          - text: Emergenza 112
+            type: call
+            phoneNumber: '112'
+            icon: faPhone
+            primary: false
+    EmergencyHour:
+      type: object
+      required:
+        - day
+        - open
+        - close
+      properties:
+        day:
+          type: string
+        open:
+          type: string
+        close:
+          type: string
+      example:
+        day: Monday
+        open: '09:00'
+        close: '18:00'
+    EmergencySite:
+      type: object
+      required:
+        - siteId
+        - name
+        - places
+        - phoneNumber
+        - hours
+        - backup
+      properties:
+        siteId:
+          type: string
+          description: 'Matches `Site.id`: clients use its coordinates to find the nearest site'
         name:
           type: string
-        platform:
+        places:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlaceRef'
+          description: Places where the emergency service is located
+        phoneNumber:
           type: string
-        version:
-          type: string
-        model:
-          type: string
-        manufacturer:
-          type: string
-        toothPicCompatible:
+        hours:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmergencyHour'
+        backup:
           type: boolean
-    EnrolMfaRequest:
-      type: object
-      required:
-        - description
-        - pubkey
-      properties:
-        description:
-          type: string
-          example: some identifier you chose
-        pubkey:
-          type: string
-          example: dGhpcyBzaG91bGQgYmUgYW4gZWNkcyBwdWJsaWMga2V5Li4uIHdoYXQgZGlkIHlvdSB0aGluayB0aGlzIHdhcz8hIPCfp5AK
       example:
-        description: some identifier you chose
-        pubkey: dGhpcyBzaG91bGQgYmUgYW4gZWNkcyBwdWJsaWMga2V5Li4uIHdoYXQgZGlkIHlvdSB0aGluayB0aGlzIHdhcz8hIPCfp5AK
+        siteId: TO_CEN
+        name: Torino - Sede Centrale
+        places:
+          - buildingId: TO_CEN01
+            floorId: XP00
+            roomId: TO_CEN01_XP00_001
+            siteId: TO_CEN
+            name: Portineria
+        phoneNumber: +39 011 090 1234
+        hours:
+          - day: Monday
+            open: '09:00'
+            close: '18:00'
+        backup: false
     EnrollmentCheckResult:
       type: object
       required:
@@ -4266,51 +3543,6 @@ components:
           type: integer
         message:
           type: string
-    EscError:
-      type: object
-      properties:
-        code:
-          type: integer
-          example: 500
-        message:
-          type: string
-          example: An error occurred
-        careerId:
-          type: integer
-          example: 123456
-    EuropeanStudentCard:
-      type: object
-      required:
-        - canBeRequested
-        - details
-      properties:
-        canBeRequested:
-          type: boolean
-        details:
-          type: object
-          properties:
-            status:
-              type: string
-              enum:
-                - active
-                - inactive
-                - expired
-            inactiveStatusReason:
-              type: string
-              nullable: true
-            cardNumber:
-              type: string
-            expiresAt:
-              type: string
-            qrCode:
-              type: string
-          required:
-            - status
-            - inactiveStatusReason
-            - cardNumber
-            - expiresAt
-            - qrCode
-          nullable: true
     Event:
       type: object
       required:
@@ -4320,6 +3552,7 @@ components:
         - title
         - eventStartsAt
         - eventEndsAt
+        - accessInfo
         - place
         - placeName
         - totalAdmissions
@@ -4345,13 +3578,16 @@ components:
           type: string
           format: date-time
           example: '2026-07-20T12:00:00Z'
+        accessInfo:
+          type: string
+          example: La invitiamo a presentarsi mezz’ora prima dell’orario previsto
         description:
           type: string
           example: Cerimonia di proclamazione e consegna dei diplomi
         place:
           type: string
           nullable: true
-          example: aula-magna
+          example: TO_CEN03_XPTE_000
         placeName:
           type: string
           nullable: true
@@ -4709,97 +3945,6 @@ components:
           type: integer
           description: Instance number assigned to the course (num_cor). | Numero di istanza dell'insegnamento (num_cor).
           example: 0
-    FcmRegistrationRequest:
-      type: object
-      properties:
-        fcmRegistrationToken:
-          type: string
-          example: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
-    Floor:
-      type: object
-      required:
-        - id
-        - name
-        - level
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        level:
-          type: number
-    FreeRoom:
-      type: object
-      required:
-        - buildingId
-        - floorId
-        - roomId
-        - siteId
-        - name
-        - freeFrom
-        - freeTo
-      properties:
-        buildingId:
-          type: string
-        floorId:
-          type: string
-        roomId:
-          type: string
-        siteId:
-          type: string
-        name:
-          type: string
-        id:
-          type: string
-        freeFrom:
-          type: string
-          format: date-time
-        freeTo:
-          type: string
-          format: date-time
-    GeoJsonPolygon:
-      type: object
-      required:
-        - type
-        - geometry
-      properties:
-        type:
-          type: string
-          enum:
-            - Feature
-        geometry:
-          type: object
-          properties:
-            type:
-              type: string
-              enum:
-                - Polygon
-            coordinates:
-              type: array
-              items:
-                type: array
-                items:
-                  type: array
-                  items:
-                    type: number
-          required:
-            - type
-            - coordinates
-    GeoLocation:
-      type: object
-      required:
-        - latitude
-        - longitude
-      properties:
-        latitude:
-          type: number
-          example: 45.064254
-        longitude:
-          type: number
-          example: 7.657823
-      example:
-        latitude: 45.064254
-        longitude: 7.657823
     GuideSection:
       type: object
       required:
@@ -4812,31 +3957,6 @@ components:
         content:
           type: string
           example: HTML content
-    Identity:
-      type: object
-      required:
-        - username
-        - type
-        - clientId
-        - token
-      properties:
-        username:
-          type: string
-          example: s290683
-        type:
-          type: string
-          example: student
-        clientId:
-          type: string
-          example: 5a54f626-4b7e-488e-a0e3-300f54051510
-        token:
-          type: string
-          example: c679fa38ff665df6a676acd833194385
-      example:
-        username: s290683
-        type: student
-        clientId: 5a54f626-4b7e-488e-a0e3-300f54051510
-        token: c679fa38ff665df6a676acd833194385
     Lecture:
       type: object
       required:
@@ -4877,132 +3997,6 @@ components:
           example: 150157
         place:
           $ref: '#/components/schemas/PlaceRef'
-    LinkToService:
-      type: object
-      required:
-        - url
-      properties:
-        url:
-          type: string
-    LoginCredentialsBasic:
-      type: object
-      required:
-        - username
-        - password
-        - loginType
-      properties:
-        username:
-          type: string
-          example: s290683
-        password:
-          type: string
-          example: moreSecret
-        loginType:
-          type: string
-          enum:
-            - basic
-      allOf:
-        - $ref: '#/components/schemas/LoginRequestBase'
-    LoginCredentialsSSO:
-      type: object
-      required:
-        - uid
-        - key
-        - loginType
-      properties:
-        uid:
-          type: string
-          example: 123456-1234-5678-123456
-        key:
-          type: string
-          example: abcdef-abcd-efgh-abcdef
-        loginType:
-          type: string
-          enum:
-            - sso
-      allOf:
-        - $ref: '#/components/schemas/LoginRequestBase'
-    LoginRequest:
-      type: object
-      oneOf:
-        - $ref: '#/components/schemas/LoginCredentialsBasic'
-        - $ref: '#/components/schemas/LoginCredentialsSSO'
-      discriminator:
-        propertyName: loginType
-        mapping:
-          basic: '#/components/schemas/LoginCredentialsBasic'
-          sso: '#/components/schemas/LoginCredentialsSSO'
-    LoginRequestBase:
-      type: object
-      required:
-        - preferences
-      properties:
-        client:
-          $ref: '#/components/schemas/Client'
-        device:
-          $ref: '#/components/schemas/Device'
-        preferences:
-          $ref: '#/components/schemas/UpdatePreferencesRequest'
-    MfaChallenge:
-      type: object
-      required:
-        - serial
-        - challenge
-        - requestTs
-        - expirationTs
-      properties:
-        serial:
-          type: string
-          example: EDUP000123456
-        challenge:
-          type: string
-          example: dGhpcyBzaG91bGQgYmUgYW4gZWNkcyBwdWJsaWMga2V5Li4uIHdoYXQgZGlkIHlvdSB0aGluayB0aGlzIHdhcz8hIPCfp5AK
-        requestTs:
-          type: string
-          format: date-time
-          example: '2025-01-01T00:00:00Z'
-        expirationTs:
-          type: string
-          format: date-time
-          example: '2025-01-01T01:00:00Z'
-    MfaStatusResponse:
-      type: object
-      required:
-        - status
-        - details
-      properties:
-        status:
-          type: string
-          enum:
-            - active
-            - locked
-            - available
-            - unavailable
-            - needsReauth
-          description: Current MFA status for the user
-        details:
-          type: object
-          properties:
-            lastAuth:
-              type: string
-              format: date-time
-              example: '2021-09-30T00:00:00Z'
-            authCount:
-              type: integer
-              example: 1
-            serial:
-              type: string
-              example: EDUP0000123456
-            description:
-              type: string
-              example: My phone
-          required:
-            - lastAuth
-            - authCount
-          nullable: true
-          description: |-
-            Additional information about the MFA session.
-            Present only if status is `active` or `locked`
     NewsItem:
       type: object
       required:
@@ -5257,216 +4251,6 @@ components:
       example:
         full: '0110907053'
         internal: '7053'
-    Place:
-      type: object
-      required:
-        - latitude
-        - longitude
-        - id
-        - room
-        - category
-        - site
-        - building
-        - floor
-        - department
-        - geoJson
-        - capacity
-        - structure
-        - resources
-      properties:
-        latitude:
-          type: number
-          example: 45.064254
-        longitude:
-          type: number
-          example: 7.657823
-        id:
-          type: string
-        room:
-          type: object
-          properties:
-            id:
-              type: string
-            name:
-              type: string
-          required:
-            - id
-            - name
-        category:
-          $ref: '#/components/schemas/PlaceCategoryOverview'
-        site:
-          type: object
-          properties:
-            id:
-              type: string
-            name:
-              type: string
-          required:
-            - id
-            - name
-        building:
-          $ref: '#/components/schemas/BuildingOverview'
-        floor:
-          $ref: '#/components/schemas/Floor'
-        department:
-          $ref: '#/components/schemas/Department'
-        geoJson:
-          $ref: '#/components/schemas/GeoJsonPolygon'
-        capacity:
-          type: integer
-          example: 300
-        structure:
-          type: object
-          properties:
-            name:
-              type: string
-            shortName:
-              type: string
-            email:
-              type: string
-              nullable: true
-            phone:
-              type: string
-              nullable: true
-          required:
-            - name
-            - shortName
-            - email
-            - phone
-          nullable: true
-        resources:
-          type: array
-          items:
-            type: object
-            properties:
-              name:
-                type: string
-              description:
-                type: string
-              category:
-                type: string
-            required:
-              - name
-              - description
-              - category
-    PlaceCategory:
-      type: object
-      required:
-        - id
-        - name
-      properties:
-        id:
-          type: string
-          example: AULA
-        name:
-          type: string
-          example: Aula
-        showInMenu:
-          type: boolean
-        color:
-          type: string
-          example: lightBlue
-          default: gray
-        markerUrl:
-          type: string
-          format: url
-        priority:
-          type: number
-          description: A MapBox style priority number. 0 means most important, larger numbers are less important
-          example: 60
-          default: 100
-        highlighted:
-          type: boolean
-          description: If true, markers of this category should be shown initially on the map
-          example: false
-      example:
-        id: AULA
-        name: Aula
-        showInMenu: false
-        color: lightBlue
-        priority: 60
-        highlighted: false
-    PlaceCategoryOverview:
-      type: object
-      required:
-        - id
-        - name
-      properties:
-        id:
-          type: string
-          example: AULA
-        name:
-          type: string
-          example: Aula
-        showInMenu:
-          type: boolean
-        color:
-          type: string
-          example: lightBlue
-          default: gray
-        markerUrl:
-          type: string
-          format: url
-        priority:
-          type: number
-          description: A MapBox style priority number. 0 means most important, larger numbers are less important
-          example: 60
-          default: 100
-        highlighted:
-          type: boolean
-          description: If true, markers of this category should be shown initially on the map
-          example: false
-        subCategory:
-          $ref: '#/components/schemas/PlaceCategory'
-    PlaceOverview:
-      type: object
-      required:
-        - latitude
-        - longitude
-        - id
-        - room
-        - category
-        - site
-        - building
-        - floor
-        - department
-      properties:
-        latitude:
-          type: number
-          example: 45.064254
-        longitude:
-          type: number
-          example: 7.657823
-        id:
-          type: string
-        room:
-          type: object
-          properties:
-            id:
-              type: string
-            name:
-              type: string
-          required:
-            - id
-            - name
-        category:
-          $ref: '#/components/schemas/PlaceCategoryOverview'
-        site:
-          type: object
-          properties:
-            id:
-              type: string
-            name:
-              type: string
-          required:
-            - id
-            - name
-        building:
-          $ref: '#/components/schemas/BuildingOverview'
-        floor:
-          $ref: '#/components/schemas/Floor'
-        department:
-          $ref: '#/components/schemas/Department'
     PlaceRef:
       type: object
       required:
@@ -5498,80 +4282,6 @@ components:
         title:
           type: string
           example: Lecture 1
-    RootPlaceCategory:
-      type: object
-      required:
-        - id
-        - name
-      properties:
-        id:
-          type: string
-          example: AULA
-        name:
-          type: string
-          example: Aula
-        showInMenu:
-          type: boolean
-        color:
-          type: string
-          example: lightBlue
-          default: gray
-        markerUrl:
-          type: string
-          format: url
-        priority:
-          type: number
-          description: A MapBox style priority number. 0 means most important, larger numbers are less important
-          example: 60
-          default: 100
-        highlighted:
-          type: boolean
-          description: If true, markers of this category should be shown initially on the map
-          example: false
-        subCategories:
-          type: array
-          items:
-            $ref: '#/components/schemas/PlaceCategory'
-    Site:
-      type: object
-      required:
-        - id
-        - name
-        - latitude
-        - longitude
-        - floors
-        - city
-        - extent
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        latitude:
-          type: number
-          example: 45.064254
-        longitude:
-          type: number
-          example: 7.657823
-        floors:
-          type: array
-          items:
-            $ref: '#/components/schemas/Floor'
-        city:
-          type: object
-          properties:
-            id:
-              type: string
-            name:
-              type: string
-          required:
-            - id
-            - name
-        extent:
-          type: number
-          description: |-
-            A delta in degrees that applied to the centroid
-            coordinates of the site determines its extent
     Student:
       type: object
       required:
@@ -5617,35 +4327,43 @@ components:
           description: Additional notes about the student for this exam
           example:
             - Necessita di supporto per la lettura
-    SwitchCareerRequest:
+    Symbol:
+      type: object
+      properties:
+        label:
+          type: string
+        color:
+          anyOf:
+            - type: string
+            - $ref: '#/components/schemas/ThemeColors'
+        icon:
+          type: string
+      example:
+        color: '#000095'
+        icon: graduation-cap
+    ThemeColors:
       type: object
       required:
-        - username
+        - light
+        - dark
       properties:
-        username:
+        light:
           type: string
-          example: s290683
-        client:
-          $ref: '#/components/schemas/Client'
-        device:
-          $ref: '#/components/schemas/Device'
-      example:
-        username: s290683
-    TokenType:
-      type: string
-      enum:
-        - card
-        - event
+          description: Color used in light mode.
+        dark:
+          type: string
+          description: Color used in dark mode.
     UpdateAssignmentRequest:
       type: object
+      required:
+        - deletedAt
       properties:
-        delivery:
-          type: boolean
-        state:
+        deletedAt:
           type: string
-          enum:
-            - submitted
-            - uploaded
+          format: date-time
+          nullable: true
+          description: Set to a date to withdraw the assignment, `null` to restore it
+          example: '2022-09-03T10:00:00Z'
     UpdateBookingRequest:
       type: object
       required:
@@ -5654,46 +4372,6 @@ components:
         isLocationChecked:
           type: boolean
           example: true
-    UpdateInfo:
-      type: object
-      required:
-        - suggestUpdate
-      properties:
-        suggestUpdate:
-          type: boolean
-    UpdatePreferencesRequest:
-      type: object
-      properties:
-        language:
-          type: string
-          enum:
-            - it
-            - en
-          example: it
-    ValidateMfaRequest:
-      type: object
-      required:
-        - serial
-        - nonce
-        - signature
-      properties:
-        serial:
-          type: string
-          example: EDUP000123456
-        nonce:
-          type: string
-          example: 65ba9e0e5aac421a9150991638a9d697
-        signature:
-          type: string
-          example: 83e08d9fc4be3de046318eb3c2c9ae4ede1374a5423a1487b92febc70d106994
-        decline:
-          type: boolean
-          example: false
-      example:
-        serial: EDUP000123456
-        nonce: 65ba9e0e5aac421a9150991638a9d697
-        signature: 83e08d9fc4be3de046318eb3c2c9ae4ede1374a5423a1487b92febc70d106994
-        decline: false
     VideoLecture:
       type: object
       required:
