@@ -5217,7 +5217,7 @@ components:
         teacher:
           type: object
           allOf:
-            - $ref: '#/components/schemas/CourseTeacher'
+            - $ref: '#/components/schemas/PersonRef'
           nullable: true
           description: Teacher of this course instance, if available. | Docente di questa istanza dell'insegnamento, se disponibile.
         surnameRange:
@@ -5377,20 +5377,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Teacher'
-    CourseTeacher:
-      type: object
-      required:
-        - id
-        - name
-      properties:
-        id:
-          type: integer
-          description: Teacher's ID number (matricola). | Matricola del docente.
-          example: 2893
-        name:
-          type: string
-          description: Teacher's full name. | Nome completo del docente.
-          example: Stefano Quer
     CreateBookingRequest:
       type: object
       required:
@@ -5817,7 +5803,7 @@ components:
           type: string
         teacher:
           allOf:
-            - $ref: '#/components/schemas/ExamTeacher'
+            - $ref: '#/components/schemas/PersonRef'
           description: Teacher of this course instance. | Docente di questa istanza dell'insegnamento.
         courseInstanceId:
           type: integer
@@ -5900,20 +5886,6 @@ components:
         - requestAccepted
         - requestRejected
         - unavailable
-    ExamTeacher:
-      type: object
-      required:
-        - id
-        - name
-      properties:
-        id:
-          type: integer
-          description: Teacher's ID number (matricola). | Matricola del docente.
-          example: 1847
-        name:
-          type: string
-          description: Teacher's full name. | Nome completo del docente.
-          example: Antonio Lioy
     FcmRegistrationRequest:
       type: object
       properties:
@@ -6798,6 +6770,20 @@ components:
         lastName: Corno
         picture: https://www.swas.polito.it/_library/image_pub.asp?matricola=002154
         role: Docente
+    PersonRef:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          description: Person's ID number (matricola). | Matricola della persona.
+          example: 2893
+        name:
+          type: string
+          description: Person's full name. | Nome completo della persona.
+          example: Stefano Quer
     PhoneNumber:
       type: object
       required:

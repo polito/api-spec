@@ -17,16 +17,6 @@ union ExamStatus {
   unavailable: "unavailable",
 }
 
-model ExamTeacher {
-  /** Teacher's ID number (matricola). | Matricola del docente. */
-  @example(1847)
-  id: integer;
-
-  /** Teacher's full name. | Nome completo del docente. */
-  @example("Antonio Lioy")
-  name: string;
-}
-
 model ExamCourse {
   /** Corresponds to the internal "id_inc" value. | Corrisponde al valore interno "id_inc". */
   id: numeric;
@@ -35,7 +25,7 @@ model ExamCourse {
   name: string;
 
   /** Teacher of this course instance. | Docente di questa istanza dell'insegnamento. */
-  teacher: ExamTeacher;
+  teacher: PersonRef;
 
   /**
    * Instance number assigned to this course.

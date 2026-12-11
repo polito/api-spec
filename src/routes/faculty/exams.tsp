@@ -10,7 +10,7 @@ using Http;
 namespace PolitoAPI;
 
 model FacultyExamAggregatedCourse {
-  teacher: ExamTeacher;
+  teacher: PersonRef;
 
   /** Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento. */
   @example("AAA-MMM")
@@ -58,7 +58,7 @@ model Student {
 }
 
 model ExamEnrolledStudentCourse {
-  teacher: ExamTeacher;
+  teacher: PersonRef;
 
   /** Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento. */
   @example("AAA-MMM")

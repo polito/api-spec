@@ -4070,7 +4070,7 @@ components:
         teacher:
           type: object
           allOf:
-            - $ref: '#/components/schemas/CourseTeacher'
+            - $ref: '#/components/schemas/PersonRef'
           nullable: true
           description: Teacher of this course instance, if available. | Docente di questa istanza dell'insegnamento, se disponibile.
         surnameRange:
@@ -4187,20 +4187,6 @@ components:
             lectures:
               type: boolean
               example: true
-    CourseTeacher:
-      type: object
-      required:
-        - id
-        - name
-      properties:
-        id:
-          type: integer
-          description: Teacher's ID number (matricola). | Matricola del docente.
-          example: 2893
-        name:
-          type: string
-          description: Teacher's full name. | Nome completo del docente.
-          example: Stefano Quer
     CreateBookingRequest:
       type: object
       required:
@@ -4487,7 +4473,7 @@ components:
           type: string
         teacher:
           allOf:
-            - $ref: '#/components/schemas/ExamTeacher'
+            - $ref: '#/components/schemas/PersonRef'
           description: Teacher of this course instance. | Docente di questa istanza dell'insegnamento.
         courseInstanceId:
           type: integer
@@ -4539,7 +4525,7 @@ components:
         - courseInstanceId
       properties:
         teacher:
-          $ref: '#/components/schemas/ExamTeacher'
+          $ref: '#/components/schemas/PersonRef'
         surnameRange:
           type: string
           description: Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento.
@@ -4694,20 +4680,6 @@ components:
           type: integer
           description: Students about to graduate
           example: 2
-    ExamTeacher:
-      type: object
-      required:
-        - id
-        - name
-      properties:
-        id:
-          type: integer
-          description: Teacher's ID number (matricola). | Matricola del docente.
-          example: 1847
-        name:
-          type: string
-          description: Teacher's full name. | Nome completo del docente.
-          example: Antonio Lioy
     FacultyExam:
       type: object
       required:
@@ -4728,7 +4700,7 @@ components:
         - courseInstanceId
       properties:
         teacher:
-          $ref: '#/components/schemas/ExamTeacher'
+          $ref: '#/components/schemas/PersonRef'
         surnameRange:
           type: string
           description: Alphabetical surname range assigned to this course instance. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento.
@@ -5256,6 +5228,20 @@ components:
         lastName: Corno
         picture: https://www.swas.polito.it/_library/image_pub.asp?matricola=002154
         role: Docente
+    PersonRef:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          description: Person's ID number (matricola). | Matricola della persona.
+          example: 2893
+        name:
+          type: string
+          description: Person's full name. | Nome completo della persona.
+          example: Stefano Quer
     PhoneNumber:
       type: object
       required:

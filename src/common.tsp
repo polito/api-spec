@@ -25,6 +25,16 @@ enum CourseEnrollmentRole {
   collaborator: "collaborator",
 }
 
+model PersonRef {
+  /** Person's ID number (matricola). | Matricola della persona. */
+  @example(2893)
+  id: integer;
+
+  /** Person's full name. | Nome completo della persona. */
+  @example("Stefano Quer")
+  name: string;
+}
+
 model PlaceRef {
   buildingId: string;
   floorId: string;

@@ -18,16 +18,6 @@ model CourseModuleEdition {
   id: integer;
 }
 
-model CourseTeacher {
-  /** Teacher's ID number (matricola). | Matricola del docente. */
-  @example(2893)
-  id: integer;
-
-  /** Teacher's full name. | Nome completo del docente. */
-  @example("Stefano Quer")
-  name: string;
-}
-
 @example(_ex_course_module)
 model CourseModule {
   /** The identifier for the current instance of this course.
@@ -46,7 +36,7 @@ model CourseModule {
   teachingPeriod: string;
 
   /** Teacher of this course instance, if available. | Docente di questa istanza dell'insegnamento, se disponibile. */
-  teacher: CourseTeacher | null;
+  teacher: PersonRef | null;
 
   /** Alphabetical surname range assigned to this course instance, if available. | Intervallo alfabetico dei cognomi assegnato a questa istanza dell'insegnamento, se disponibile. */
   @example("AAA-ZZZ")
