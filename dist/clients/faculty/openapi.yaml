@@ -1110,6 +1110,72 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
         - Courses
+  /v2/courses/{courseId}:
+    get:
+      operationId: CoursesV2_getCourse
+      summary: Show course | Mostra corso
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/CourseV2'
+                required:
+                  - data
+              example:
+                data:
+                  id: 251008
+                  shortcode: 01NYHOV
+                  name: Programming Module A
+                  parentName: System and device programming
+                  teachingPeriod: 2-2
+                  teacherId: 3001
+                  teacherName: Mario Rossi
+                  isOverBooking: false
+                  category: I
+                  enrollmentRole: teacher
+                  year: '2025'
+                  style: null
+                  cfu: 5
+                  links: []
+                  moodleCourses: null
+                  vcPreviousYears: []
+                  vcOtherCourses: []
+                  notifications:
+                    notices: true
+                    files: true
+                    lectures: true
+                  staff:
+                    - role: teacher
+                      id: 3001
+                      name: Mario Rossi
+                    - role: collaborator
+                      id: 3002
+                      name: Giovanni Verdi
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Courses
   /courses/{courseId}/files:
     get:
       operationId: Courses_getCourseFiles
@@ -3705,72 +3771,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
         - Students
-  /v2/courses/{courseId}:
-    get:
-      operationId: CoursesV2_getCourse
-      summary: Show course | Mostra corso
-      parameters:
-        - name: courseId
-          in: path
-          required: true
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: The request has succeeded.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    $ref: '#/components/schemas/CourseV2'
-                required:
-                  - data
-              example:
-                data:
-                  id: 251008
-                  shortcode: 01NYHOV
-                  name: Programming Module A
-                  parentName: System and device programming
-                  teachingPeriod: 2-2
-                  teacherId: 3001
-                  teacherName: Mario Rossi
-                  isOverBooking: false
-                  category: I
-                  enrollmentRole: teacher
-                  year: '2025'
-                  style: null
-                  cfu: 5
-                  links: []
-                  moodleCourses: null
-                  vcPreviousYears: []
-                  vcOtherCourses: []
-                  notifications:
-                    notices: true
-                    files: true
-                    lectures: true
-                  staff:
-                    - role: teacher
-                      id: 3001
-                      name: Mario Rossi
-                    - role: collaborator
-                      id: 3002
-                      name: Giovanni Verdi
-        '400':
-          description: The server could not understand the request due to invalid syntax.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-      tags:
-        - Courses
   /v2/place-categories:
     get:
       operationId: PlaceCategories_getPlaceCategories
