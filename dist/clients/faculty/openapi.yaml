@@ -16,6 +16,7 @@ tags:
   - name: People
   - name: Geography
   - name: Profile
+  - name: Faculty - Tickets
 paths:
   /announcements:
     get:
@@ -1546,6 +1547,438 @@ paths:
               $ref: '#/components/schemas/UpdatePersonalContactRequest'
             example:
               value: +39 333 1234567
+  /faculty/ticket-faqs:
+    get:
+      operationId: TicketFAQs_searchTicketFAQs
+      summary: Search ticket FAQs | Ricerca FAQ ticket
+      parameters:
+        - name: accept-language
+          in: header
+          required: false
+          schema:
+            type: string
+            enum:
+              - it
+              - en
+            default: it
+        - name: search
+          in: query
+          required: true
+          description: Find FAQs containing 'search' in the question
+          schema:
+            type: string
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TicketFAQ'
+                required:
+                  - data
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Tickets
+  /faculty/ticket-topics:
+    get:
+      operationId: TicketTopics_getTicketTopics
+      summary: List ticket topics | Elenca ambiti ticket
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TicketTopic'
+                required:
+                  - data
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Tickets
+  /faculty/tickets:
+    get:
+      operationId: Tickets_getTickets
+      summary: List tickets | Elenca ticket
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TicketOverview'
+                required:
+                  - data
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Tickets
+    post:
+      operationId: Tickets_createTicket
+      summary: Create ticket | Crea ticket
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/TicketOverview'
+                required:
+                  - data
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Tickets
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateTicketRequest'
+  /faculty/tickets/{ticketId}:
+    get:
+      operationId: Tickets_getTicket
+      summary: Show a ticket | Mostra un ticket
+      parameters:
+        - name: ticketId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Ticket'
+                required:
+                  - data
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Tickets
+  /faculty/tickets/{ticketId}/attachments/{attachmentId}:
+    get:
+      operationId: Tickets_getTicketAttachment
+      summary: Download ticket attachment | Scarica allegato del ticket
+      parameters:
+        - name: ticketId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: attachmentId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '302':
+          description: Redirection
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The server cannot find the requested resource.
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Tickets
+  /faculty/tickets/{ticketId}/feedback:
+    post:
+      operationId: Tickets_provideTicketFeedback
+      summary: Provide feedback about a ticket | Fornisci feedback su un ticket
+      parameters:
+        - name: ticketId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: 'There is no content to send for this request, but the headers may be useful. '
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Tickets
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketFeedbackRequest'
+  /faculty/tickets/{ticketId}/read:
+    put:
+      operationId: Tickets_markTicketAsRead
+      summary: Mark a ticket as read | Segna un ticket come letto
+      parameters:
+        - name: ticketId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: 'There is no content to send for this request, but the headers may be useful. '
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Tickets
+  /faculty/tickets/{ticketId}/replies:
+    post:
+      operationId: Tickets_replyToTicket
+      summary: Reply to a ticket | Rispondi ad un ticket
+      parameters:
+        - name: ticketId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: 'There is no content to send for this request, but the headers may be useful. '
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Tickets
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReplyTicketRequest'
+  /faculty/tickets/{ticketId}/replies/{replyId}/attachments/{attachmentId}:
+    get:
+      operationId: Tickets_getTicketReplyAttachment
+      summary: Download ticket reply attachment | Scarica allegato di una risposta al ticket
+      parameters:
+        - name: ticketId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: replyId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: attachmentId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '302':
+          description: Redirection
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The server cannot find the requested resource.
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Tickets
+  /faculty/tickets/{ticketId}/replies/{replyId}/feedback:
+    put:
+      operationId: Tickets_setTicketReplyFeedback
+      summary: Give feedback on the bot reply | Fornisci feedback sulla risposta del bot
+      parameters:
+        - name: ticketId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: replyId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: positive
+          in: query
+          required: true
+          schema:
+            type: boolean
+          explode: false
+      responses:
+        '204':
+          description: 'There is no content to send for this request, but the headers may be useful. '
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Tickets
+  /faculty/tickets/{ticketId}/resolve:
+    put:
+      operationId: Tickets_markTicketAsClosed
+      summary: Mark a ticket as resolved | Segna un ticket come risolto
+      parameters:
+        - name: ticketId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: 'There is no content to send for this request, but the headers may be useful. '
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Faculty - Tickets
   /italian-municipalities:
     get:
       operationId: ItalianMunicipalities_getItalianMunicipalities
@@ -3539,6 +3972,22 @@ components:
         value:
           type: string
           example: +39 011 1234567
+    CreateTicketRequest:
+      type: object
+      properties:
+        subject:
+          type: string
+        message:
+          type: string
+        subtopicId:
+          type: number
+        attachment:
+          type: string
+          format: binary
+      required:
+        - subject
+        - message
+        - subtopicId
     Emergency:
       type: object
       required:
@@ -4475,6 +4924,22 @@ components:
         value:
           type: string
           example: mario.rossi@example.com
+    ProvidedFeedback:
+      type: object
+      required:
+        - rating
+        - createdAt
+      properties:
+        rating:
+          type: number
+          example: 3
+        createdAt:
+          type: string
+          format: date-time
+          example: '2022-08-31T14:00:00Z'
+      example:
+        rating: 3
+        createdAt: '2022-08-31T14:00:00Z'
     Province:
       type: object
       required:
@@ -4501,6 +4966,16 @@ components:
         title:
           type: string
           example: Lecture 1
+    ReplyTicketRequest:
+      type: object
+      properties:
+        message:
+          type: string
+        attachment:
+          type: string
+          format: binary
+      required:
+        - message
     ResidenceAddressUpdateRequest:
       type: object
       properties:
@@ -4540,6 +5015,294 @@ components:
         dark:
           type: string
           description: Color used in dark mode.
+    Ticket:
+      type: object
+      required:
+        - id
+        - subject
+        - message
+        - status
+        - hasAttachments
+        - needsFeedback
+        - isFromAgent
+        - agentId
+        - unreadCount
+        - createdAt
+        - updatedAt
+        - replies
+        - attachments
+        - duplicateId
+      properties:
+        id:
+          type: number
+          example: 1145890
+        subject:
+          type: string
+          example: Sostituzione esame in piano carriera
+        message:
+          type: string
+          example: Buongiorno, vi contatto per sostituire A con B
+        status:
+          $ref: '#/components/schemas/TicketStatus'
+        hasAttachments:
+          type: boolean
+          example: true
+        needsFeedback:
+          type: boolean
+          example: true
+        isFromAgent:
+          type: boolean
+          description: If true, this ticket was opened by an agent (not by the faculty member)
+          example: false
+        agentId:
+          type: number
+          nullable: true
+        unreadCount:
+          type: number
+          example: 2
+        createdAt:
+          type: string
+          format: date-time
+          example: '2022-08-31T14:00:00Z'
+        updatedAt:
+          type: string
+          format: date-time
+          example: '2022-08-31T14:00:00Z'
+        replies:
+          type: array
+          items:
+            $ref: '#/components/schemas/TicketReply'
+        attachments:
+          type: array
+          items:
+            $ref: '#/components/schemas/TicketAttachment'
+        providedFeedback:
+          $ref: '#/components/schemas/ProvidedFeedback'
+        duplicateId:
+          type: integer
+          nullable: true
+    TicketAttachment:
+      type: object
+      required:
+        - id
+        - filename
+        - mimeType
+        - sizeInKiloBytes
+      properties:
+        id:
+          type: number
+          example: 0
+        filename:
+          type: string
+          example: screenshot.png
+        mimeType:
+          type: string
+          example: image/png
+        sizeInKiloBytes:
+          type: integer
+          example: 305
+      example:
+        id: 0
+        filename: screenshot.png
+        mimeType: image/png
+        sizeInKiloBytes: 305
+    TicketFAQ:
+      type: object
+      required:
+        - id
+        - question
+        - answer
+      properties:
+        id:
+          type: number
+          example: 3623
+        question:
+          type: string
+          example: Ho dimenticato il mio nome utente e/o la password e non riesco più ad accedere ad Apply@Polito. Come posso fare?
+        answer:
+          type: string
+          example: Clicca sul link &quot;<u>Codice e/o Password dimenticata</u>?&quot; presente sulla pagina di <a href="https://didattica.polito.it/pls/portal30/sviluppo.pkg_apply.login?p_lang=IT">Log-in</a>&nbsp;e segui le istruzioni.
+      example:
+        id: 3623
+        question: Ho dimenticato il mio nome utente e/o la password e non riesco più ad accedere ad Apply@Polito. Come posso fare?
+        answer: Clicca sul link &quot;<u>Codice e/o Password dimenticata</u>?&quot; presente sulla pagina di <a href="https://didattica.polito.it/pls/portal30/sviluppo.pkg_apply.login?p_lang=IT">Log-in</a>&nbsp;e segui le istruzioni.
+    TicketFeedbackRequest:
+      type: object
+      required:
+        - rating
+      properties:
+        rating:
+          type: integer
+          example: 4
+        comment:
+          type: string
+          example: La risposta è stata molto utile, grazie!
+    TicketOverview:
+      type: object
+      required:
+        - id
+        - subject
+        - message
+        - status
+        - hasAttachments
+        - needsFeedback
+        - isFromAgent
+        - agentId
+        - unreadCount
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: number
+          example: 1145890
+        subject:
+          type: string
+          example: Sostituzione esame in piano carriera
+        message:
+          type: string
+          example: Buongiorno, vi contatto per sostituire A con B
+        status:
+          $ref: '#/components/schemas/TicketStatus'
+        hasAttachments:
+          type: boolean
+          example: true
+        needsFeedback:
+          type: boolean
+          example: true
+        isFromAgent:
+          type: boolean
+          description: If true, this ticket was opened by an agent (not by the faculty member)
+          example: false
+        agentId:
+          type: number
+          nullable: true
+        unreadCount:
+          type: number
+          example: 2
+        createdAt:
+          type: string
+          format: date-time
+          example: '2022-08-31T14:00:00Z'
+        updatedAt:
+          type: string
+          format: date-time
+          example: '2022-08-31T14:00:00Z'
+      example:
+        id: 1145890
+        subject: Sostituzione esame in piano carriera
+        message: Buongiorno, vi contatto per sostituire A con B
+        status: open
+        needsFeedback: false
+        hasAttachments: true
+        isFromAgent: false
+        agentId: null
+        unreadCount: 2
+        createdAt: '2022-08-31T14:00:00Z'
+        updatedAt: '2022-08-31T14:00:00Z'
+    TicketReply:
+      type: object
+      required:
+        - id
+        - message
+        - isFromAgent
+        - agentId
+        - isRead
+        - createdAt
+        - attachments
+      properties:
+        id:
+          type: number
+          example: 1145890
+        message:
+          type: string
+          example: Non si può fare.
+        isFromAgent:
+          type: boolean
+          description: If true, this reply was sent by an agent (not by the faculty member)
+          example: true
+        agentId:
+          anyOf:
+            - allOf:
+                - $ref: '#/components/schemas/TicketSpecialAgent'
+              nullable: true
+            - type: number
+              nullable: true
+          example: 351
+        needsFeedback:
+          type: boolean
+          description: Indicates whether the user should be prompted to provide feedback for the ticket
+          example: false
+        isRead:
+          type: boolean
+          example: true
+        createdAt:
+          type: string
+          format: date-time
+          example: '2022-08-31T14:00:00Z'
+        attachments:
+          type: array
+          items:
+            $ref: '#/components/schemas/TicketAttachment'
+      example:
+        id: 1145890
+        message: Non si può fare.
+        isFromAgent: true
+        agentId: 351
+        isRead: true
+        createdAt: '2022-08-31T14:00:00Z'
+        attachments: []
+    TicketSpecialAgent:
+      type: string
+      enum:
+        - AIAgent
+    TicketStatus:
+      type: string
+      enum:
+        - open
+        - pending
+        - waiting_user
+        - incoming
+        - resolved
+        - autoresolved
+        - duplicate
+    TicketSubtopic:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: number
+          example: 103
+        name:
+          type: string
+          example: Accesso studenti esterni
+      example:
+        id: 103
+        name: Accesso studenti esterni
+    TicketTopic:
+      type: object
+      required:
+        - id
+        - name
+        - subtopics
+      properties:
+        id:
+          type: number
+          example: 103
+        name:
+          type: string
+          example: Accesso studenti esterni
+        subtopics:
+          type: array
+          items:
+            $ref: '#/components/schemas/TicketSubtopic'
+      example:
+        id: 61
+        name: ACCESSO LAUREE MAGISTRALI
+        subtopics:
+          - id: 103
+            name: Accesso studenti esterni
     UpdateAssignmentRequest:
       type: object
       required:
