@@ -166,7 +166,7 @@ model TicketFeedbackRequest {
   comment?: string;
 }
 
-@tag("Faculty - Tickets")
+@tag("Tickets")
 @route("/faculty/ticket-faqs")
 interface TicketFAQs {
   @get
@@ -179,7 +179,7 @@ interface TicketFAQs {
   ): OkDataResponse<TicketFAQ[]> | BaseErrors;
 }
 
-@tag("Faculty - Tickets")
+@tag("Tickets")
 @route("/faculty/ticket-topics")
 interface TicketTopics {
   @get
@@ -187,7 +187,7 @@ interface TicketTopics {
   getTicketTopics(): OkDataResponse<TicketTopic[]> | BaseErrors;
 }
 
-@tag("Faculty - Tickets")
+@tag("Tickets")
 @route("/faculty/tickets")
 interface Tickets {
   @get
