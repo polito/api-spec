@@ -14,6 +14,8 @@ import "../../routes/common/news.tsp";
 import "../../routes/common/people.tsp";
 
 // Faculty routes
+import "../../routes/faculty/courses.tsp";
+import "../../routes/faculty/students.tsp";
 
 import "./version.tsp";
 
