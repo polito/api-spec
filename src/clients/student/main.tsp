@@ -15,6 +15,7 @@ import "../../routes/common/people.tsp";
 
 // Student routes
 import "../../routes/student/auth.tsp";
+import "../../routes/student/courses.tsp";
 import "../../routes/student/esc.tsp";
 import "../../routes/student/exams.tsp";
 import "../../routes/student/job-offers.tsp";
