@@ -134,7 +134,7 @@ model FacultyPersonalData {
   @example("Coniugato/a")
   maritalStatus: string;
 
-  residenceAddress: ProfileAddress;
+  residenceAddress: ProfileAddress | null;
 }
 
 model FacultyTaxData {
@@ -142,12 +142,12 @@ model FacultyTaxData {
   iban: string;
 
   /** Tax domicile address. | Indirizzo del domicilio fiscale. */
-  taxDomicileAddress: ProfileAddress;
+  taxDomicileAddress: ProfileAddress | null;
 }
 
 model FacultyPersonalContacts {
   /** Correspondence address. | Indirizzo di recapito. */
-  contactAddress: ProfileAddress;
+  contactAddress: ProfileAddress | null;
 
   /** Personal email addresses and phone numbers, with at most one contact per type. Type is the unique key; there is no separate contact ID. | Email e telefoni personali, al massimo un contatto per tipo. Il tipo è la chiave univoca; non è previsto un ID separato. */
   contacts: ProfileContact[];

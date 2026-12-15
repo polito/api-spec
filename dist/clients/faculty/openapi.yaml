@@ -7988,8 +7988,10 @@ components:
         - contacts
       properties:
         contactAddress:
+          type: object
           allOf:
             - $ref: '#/components/schemas/ProfileAddress'
+          nullable: true
           description: Correspondence address. | Indirizzo di recapito.
         contacts:
           type: array
@@ -8036,7 +8038,10 @@ components:
           description: 'NOTA: Verificare i valori disponibili, la loro rappresentazione e la possibilità di ottenerli in inglese chiamando il webservice con header `Accept-Language: en`.'
           example: Coniugato/a
         residenceAddress:
-          $ref: '#/components/schemas/ProfileAddress'
+          type: object
+          allOf:
+            - $ref: '#/components/schemas/ProfileAddress'
+          nullable: true
     FacultyPersonalDataUpdateRequest:
       type: object
       properties:
@@ -8106,8 +8111,10 @@ components:
           type: string
           example: IT60X0542811101000000123456
         taxDomicileAddress:
+          type: object
           allOf:
             - $ref: '#/components/schemas/ProfileAddress'
+          nullable: true
           description: Tax domicile address. | Indirizzo del domicilio fiscale.
     FacultyTaxDataUpdateRequest:
       type: object
