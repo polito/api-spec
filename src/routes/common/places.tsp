@@ -51,49 +51,52 @@ model GeoJsonPolygon {
   };
 }
 
+@minItems(2)
+@maxItems(2)
+model GeoJSONPosition is Array<numeric>;
+
 @example(_ex_geo_json_point)
 model GeoJSONPoint {
   @example("Point")
   type: "Point";
 
-  @example(#[45.064254, 7.657823])
-  coordinates: numeric[];
+  /** Longitude, latitude (WGS 84). */
+  @example(#[7.657823, 45.064254])
+  coordinates: GeoJSONPosition;
 }
 
-@example(_ex_geo_json_feature_geometry)
-model GeoJSONFeatureGeometry {
+model GeoJSONLineString {
+  @example("LineString")
+  type: "LineString";
+
+  @example(#[#[7.657823, 45.064254], #[7.658123, 45.064754]])
+  @minItems(2)
+  coordinates: GeoJSONPosition[];
+}
+
+@example(_ex_navigation_response_feature)
+model NavigationResponseFeature {
   @example("Feature")
   type: "Feature";
 
-  geometry: {
-    @example("LineString")
-    type: "LineString";
-
-    @example(#[#[7.657823, 45.064254], #[7.658123, 45.064754]])
-    coordinates: numeric[][];
-  };
+  geometry: GeoJSONLineString;
   properties: {
     @example("B1")
     bl_id: string;
 
     @example("F1")
     fn_fl_id: string;
+
+    startPoint: GeoJSONPoint;
+    endPoint: GeoJSONPoint;
+
+    /** Zero-based segment index in traversal order. */
+    @minValue(0)
+    @example(0)
+    segmentId: integer;
+
+    isPrivate: boolean;
   };
-}
-
-@example(_ex_navigation_response_feature)
-model NavigationResponseFeature {
-  @example("FeatureCollection")
-  type: "FeatureCollection";
-
-  startPoint: GeoJSONPoint;
-  endPoint: GeoJSONPoint;
-
-  @example(1)
-  segmentId: integer;
-
-  isPrivate: boolean;
-  features: GeoJSONFeatureGeometry;
 }
 
 @example(_ex_navigation_response)
@@ -101,18 +104,25 @@ model NavigationResponse {
   @example("FeatureCollection")
   type: "FeatureCollection";
 
+  /** Total length of the returned path segments, in meters. */
+  @minValue(0)
   @example(1240)
   totDistance: numeric;
 
+  @minValue(0)
   @example(2)
-  stairsCount: numeric;
+  stairsCount: integer;
 
+  @minValue(0)
   @example(1)
-  elevatorsCount: numeric;
+  elevatorsCount: integer;
 
+  @minValue(0)
   @example(18)
-  stepsCount: numeric;
+  stepsCount: integer;
 
+  /** Path segments ordered from origin to destination. */
+  @minItems(1)
   features: NavigationResponseFeature[];
 }
 
@@ -297,7 +307,14 @@ interface Directions {
   getDirections(
     @path startPlaceId: string,
     @path endPlaceId: string,
-    @query avoidStairs?: boolean,
-    @query usePrivate?: boolean,
-  ): OkDataResponse<NavigationResponse> | BaseErrors;
+
+    /** Exclude edges marked as inaccessible. */
+    @query avoidStairs?: boolean = false,
+
+    /**
+     * Disable the cost penalty for private paths.
+     * When false, private paths may still be selected.
+     */
+    @query usePrivate?: boolean = false,
+  ): OkDataResponse<NavigationResponse> | NotFound | BaseErrors;
 }

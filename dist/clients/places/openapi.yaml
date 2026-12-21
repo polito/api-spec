@@ -79,14 +79,20 @@ paths:
         - name: avoidStairs
           in: query
           required: false
+          description: Exclude edges marked as inaccessible.
           schema:
             type: boolean
+            default: false
           explode: false
         - name: usePrivate
           in: query
           required: false
+          description: |-
+            Disable the cost penalty for private paths.
+            When false, private paths may still be selected.
           schema:
             type: boolean
+            default: false
           explode: false
       responses:
         '200':
@@ -102,6 +108,12 @@ paths:
                   - data
         '400':
           description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The server cannot find the requested resource.
           content:
             application/json:
               schema:
@@ -527,64 +539,27 @@ components:
         freeTo:
           type: string
           format: date-time
-    GeoJSONFeatureGeometry:
+    GeoJSONLineString:
       type: object
       required:
         - type
-        - geometry
-        - properties
+        - coordinates
       properties:
         type:
           type: string
           enum:
-            - Feature
-          example: Feature
-        geometry:
-          type: object
-          properties:
-            type:
-              type: string
-              enum:
-                - LineString
-              example: LineString
-            coordinates:
-              type: array
-              items:
-                type: array
-                items:
-                  type: number
-              example:
-                - - 7.657823
-                  - 45.064254
-                - - 7.658123
-                  - 45.064754
-          required:
-            - type
-            - coordinates
-        properties:
-          type: object
-          properties:
-            bl_id:
-              type: string
-              example: B1
-            fn_fl_id:
-              type: string
-              example: F1
-          required:
-            - bl_id
-            - fn_fl_id
-      example:
-        type: Feature
-        geometry:
-          type: LineString
-          coordinates:
+            - LineString
+          example: LineString
+        coordinates:
+          type: array
+          items:
+            $ref: '#/components/schemas/GeoJSONPosition'
+          minItems: 2
+          example:
             - - 7.657823
               - 45.064254
             - - 7.658123
               - 45.064754
-        properties:
-          bl_id: B1
-          fn_fl_id: F1
     GeoJSONPoint:
       type: object
       required:
@@ -597,17 +572,22 @@ components:
             - Point
           example: Point
         coordinates:
-          type: array
-          items:
-            type: number
+          $ref: '#/components/schemas/GeoJSONPosition'
+          description: Longitude, latitude (WGS 84).
           example:
-            - 45.064254
             - 7.657823
+            - 45.064254
       example:
         type: Point
         coordinates:
-          - 45.064254
           - 7.657823
+          - 45.064254
+    GeoJSONPosition:
+      type: array
+      items:
+        type: number
+      minItems: 2
+      maxItems: 2
     GeoJsonPolygon:
       type: object
       required:
@@ -668,20 +648,27 @@ components:
           example: FeatureCollection
         totDistance:
           type: number
+          minimum: 0
+          description: Total length of the returned path segments, in meters.
           example: 1240
         stairsCount:
-          type: number
+          type: integer
+          minimum: 0
           example: 2
         elevatorsCount:
-          type: number
+          type: integer
+          minimum: 0
           example: 1
         stepsCount:
-          type: number
+          type: integer
+          minimum: 0
           example: 18
         features:
           type: array
           items:
             $ref: '#/components/schemas/NavigationResponseFeature'
+          minItems: 1
+          description: Path segments ordered from origin to destination.
       example:
         type: FeatureCollection
         totDistance: 1240
@@ -689,83 +676,94 @@ components:
         elevatorsCount: 1
         stepsCount: 18
         features:
-          - type: FeatureCollection
-            startPoint:
-              type: Point
+          - type: Feature
+            geometry:
+              type: LineString
               coordinates:
-                - 45.064254
-                - 7.657823
-            endPoint:
-              type: Point
-              coordinates:
-                - 7.658123
-                - 45.064754
-            segmentId: 1
-            isPrivate: false
-            features:
-              type: Feature
-              geometry:
-                type: LineString
+                - - 7.657823
+                  - 45.064254
+                - - 7.658123
+                  - 45.064754
+            properties:
+              bl_id: B1
+              fn_fl_id: F1
+              startPoint:
+                type: Point
                 coordinates:
-                  - - 7.657823
-                    - 45.064254
-                  - - 7.658123
-                    - 45.064754
-              properties:
-                bl_id: B1
-                fn_fl_id: F1
+                  - 7.657823
+                  - 45.064254
+              endPoint:
+                type: Point
+                coordinates:
+                  - 7.658123
+                  - 45.064754
+              segmentId: 0
+              isPrivate: false
     NavigationResponseFeature:
       type: object
       required:
         - type
-        - startPoint
-        - endPoint
-        - segmentId
-        - isPrivate
-        - features
+        - geometry
+        - properties
       properties:
         type:
           type: string
           enum:
-            - FeatureCollection
-          example: FeatureCollection
-        startPoint:
-          $ref: '#/components/schemas/GeoJSONPoint'
-        endPoint:
-          $ref: '#/components/schemas/GeoJSONPoint'
-        segmentId:
-          type: integer
-          example: 1
-        isPrivate:
-          type: boolean
-        features:
-          $ref: '#/components/schemas/GeoJSONFeatureGeometry'
-      example:
-        type: FeatureCollection
-        startPoint:
-          type: Point
-          coordinates:
-            - 45.064254
-            - 7.657823
-        endPoint:
-          type: Point
-          coordinates:
-            - 7.658123
-            - 45.064754
-        segmentId: 1
-        isPrivate: false
-        features:
-          type: Feature
-          geometry:
-            type: LineString
-            coordinates:
-              - - 7.657823
-                - 45.064254
-              - - 7.658123
-                - 45.064754
+            - Feature
+          example: Feature
+        geometry:
+          $ref: '#/components/schemas/GeoJSONLineString'
+        properties:
+          type: object
           properties:
-            bl_id: B1
-            fn_fl_id: F1
+            bl_id:
+              type: string
+              example: B1
+            fn_fl_id:
+              type: string
+              example: F1
+            startPoint:
+              $ref: '#/components/schemas/GeoJSONPoint'
+            endPoint:
+              $ref: '#/components/schemas/GeoJSONPoint'
+            segmentId:
+              type: integer
+              minimum: 0
+              description: Zero-based segment index in traversal order.
+              example: 0
+            isPrivate:
+              type: boolean
+          required:
+            - bl_id
+            - fn_fl_id
+            - startPoint
+            - endPoint
+            - segmentId
+            - isPrivate
+      example:
+        type: Feature
+        geometry:
+          type: LineString
+          coordinates:
+            - - 7.657823
+              - 45.064254
+            - - 7.658123
+              - 45.064754
+        properties:
+          bl_id: B1
+          fn_fl_id: F1
+          startPoint:
+            type: Point
+            coordinates:
+              - 7.657823
+              - 45.064254
+          endPoint:
+            type: Point
+            coordinates:
+              - 7.658123
+              - 45.064754
+          segmentId: 0
+          isPrivate: false
     Place:
       type: object
       required:
