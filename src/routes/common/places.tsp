@@ -51,13 +51,27 @@ model GeoJsonPolygon {
   };
 }
 
+@minItems(2)
+@maxItems(2)
+model GeoJSONPosition is Array<numeric>;
+
 @example(_ex_geo_json_point)
 model GeoJSONPoint {
   @example("Point")
   type: "Point";
 
-  @example(#[45.064254, 7.657823])
-  coordinates: numeric[];
+  /** Longitude, latitude (WGS 84). */
+  @example(#[7.657823, 45.064254])
+  coordinates: GeoJSONPosition;
+}
+
+model GeoJSONLineString {
+  @example("LineString")
+  type: "LineString";
+
+  @example(#[#[7.657823, 45.064254], #[7.658123, 45.064754]])
+  @minItems(2)
+  coordinates: GeoJSONPosition[];
 }
 
 @example(_ex_geo_json_feature_geometry)
@@ -65,13 +79,7 @@ model GeoJSONFeatureGeometry {
   @example("Feature")
   type: "Feature";
 
-  geometry: {
-    @example("LineString")
-    type: "LineString";
-
-    @example(#[#[7.657823, 45.064254], #[7.658123, 45.064754]])
-    coordinates: numeric[][];
-  };
+  geometry: GeoJSONLineString;
   properties: {
     @example("B1")
     bl_id: string;
@@ -83,17 +91,26 @@ model GeoJSONFeatureGeometry {
 
 @example(_ex_navigation_response_feature)
 model NavigationResponseFeature {
-  @example("FeatureCollection")
-  type: "FeatureCollection";
+  @example("Feature")
+  type: "Feature";
 
-  startPoint: GeoJSONPoint;
-  endPoint: GeoJSONPoint;
+  geometry: GeoJSONLineString;
 
-  @example(1)
-  segmentId: integer;
+  properties: {
+    @example("B1")
+    bl_id: string;
 
-  isPrivate: boolean;
-  features: GeoJSONFeatureGeometry;
+    @example("F1")
+    fn_fl_id: string;
+
+    startPoint: GeoJSONPoint;
+    endPoint: GeoJSONPoint;
+
+    @example(1)
+    segmentId: integer;
+
+    isPrivate: boolean;
+  };
 }
 
 @example(_ex_navigation_response)

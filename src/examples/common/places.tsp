@@ -15,7 +15,7 @@ const _ex_place_category = #{
 
 const _ex_geo_json_point = #{
   type: "Point",
-  coordinates: #[45.064254, 7.657823],
+  coordinates: #[7.657823, 45.064254],
 };
 
 const _ex_geo_json_feature_geometry = #{
@@ -28,12 +28,19 @@ const _ex_geo_json_feature_geometry = #{
 };
 
 const _ex_navigation_response_feature = #{
-  type: "FeatureCollection",
-  startPoint: _ex_geo_json_point,
-  endPoint: #{ type: "Point", coordinates: #[7.658123, 45.064754] },
-  segmentId: 1,
-  isPrivate: false,
-  features: _ex_geo_json_feature_geometry,
+  type: "Feature",
+  geometry: #{
+    type: "LineString",
+    coordinates: #[#[7.657823, 45.064254], #[7.658123, 45.064754]],
+  },
+  properties: #{
+    bl_id: "B1",
+    fn_fl_id: "F1",
+    startPoint: _ex_geo_json_point,
+    endPoint: #{ type: "Point", coordinates: #[7.658123, 45.064754] },
+    segmentId: 1,
+    isPrivate: false,
+  },
 };
 
 const _ex_navigation_response = #{

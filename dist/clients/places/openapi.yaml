@@ -540,27 +540,7 @@ components:
             - Feature
           example: Feature
         geometry:
-          type: object
-          properties:
-            type:
-              type: string
-              enum:
-                - LineString
-              example: LineString
-            coordinates:
-              type: array
-              items:
-                type: array
-                items:
-                  type: number
-              example:
-                - - 7.657823
-                  - 45.064254
-                - - 7.658123
-                  - 45.064754
-          required:
-            - type
-            - coordinates
+          $ref: '#/components/schemas/GeoJSONLineString'
         properties:
           type: object
           properties:
@@ -585,6 +565,27 @@ components:
         properties:
           bl_id: B1
           fn_fl_id: F1
+    GeoJSONLineString:
+      type: object
+      required:
+        - type
+        - coordinates
+      properties:
+        type:
+          type: string
+          enum:
+            - LineString
+          example: LineString
+        coordinates:
+          type: array
+          items:
+            $ref: '#/components/schemas/GeoJSONPositionItem'
+          minItems: 2
+          example:
+            - - 7.657823
+              - 45.064254
+            - - 7.658123
+              - 45.064754
     GeoJSONPoint:
       type: object
       required:
@@ -597,17 +598,22 @@ components:
             - Point
           example: Point
         coordinates:
-          type: array
-          items:
-            type: number
+          $ref: '#/components/schemas/GeoJSONPositionItem'
+          description: Longitude, latitude (WGS 84).
           example:
-            - 45.064254
             - 7.657823
+            - 45.064254
       example:
         type: Point
         coordinates:
-          - 45.064254
           - 7.657823
+          - 45.064254
+    GeoJSONPositionItem:
+      type: array
+      items:
+        type: number
+      minItems: 2
+      maxItems: 2
     GeoJsonPolygon:
       type: object
       required:
@@ -689,83 +695,92 @@ components:
         elevatorsCount: 1
         stepsCount: 18
         features:
-          - type: FeatureCollection
-            startPoint:
-              type: Point
+          - type: Feature
+            geometry:
+              type: LineString
               coordinates:
-                - 45.064254
-                - 7.657823
-            endPoint:
-              type: Point
-              coordinates:
-                - 7.658123
-                - 45.064754
-            segmentId: 1
-            isPrivate: false
-            features:
-              type: Feature
-              geometry:
-                type: LineString
+                - - 7.657823
+                  - 45.064254
+                - - 7.658123
+                  - 45.064754
+            properties:
+              bl_id: B1
+              fn_fl_id: F1
+              startPoint:
+                type: Point
                 coordinates:
-                  - - 7.657823
-                    - 45.064254
-                  - - 7.658123
-                    - 45.064754
-              properties:
-                bl_id: B1
-                fn_fl_id: F1
+                  - 7.657823
+                  - 45.064254
+              endPoint:
+                type: Point
+                coordinates:
+                  - 7.658123
+                  - 45.064754
+              segmentId: 1
+              isPrivate: false
     NavigationResponseFeature:
       type: object
       required:
         - type
-        - startPoint
-        - endPoint
-        - segmentId
-        - isPrivate
-        - features
+        - geometry
+        - properties
       properties:
         type:
           type: string
           enum:
-            - FeatureCollection
-          example: FeatureCollection
-        startPoint:
-          $ref: '#/components/schemas/GeoJSONPoint'
-        endPoint:
-          $ref: '#/components/schemas/GeoJSONPoint'
-        segmentId:
-          type: integer
-          example: 1
-        isPrivate:
-          type: boolean
-        features:
-          $ref: '#/components/schemas/GeoJSONFeatureGeometry'
-      example:
-        type: FeatureCollection
-        startPoint:
-          type: Point
-          coordinates:
-            - 45.064254
-            - 7.657823
-        endPoint:
-          type: Point
-          coordinates:
-            - 7.658123
-            - 45.064754
-        segmentId: 1
-        isPrivate: false
-        features:
-          type: Feature
-          geometry:
-            type: LineString
-            coordinates:
-              - - 7.657823
-                - 45.064254
-              - - 7.658123
-                - 45.064754
+            - Feature
+          example: Feature
+        geometry:
+          $ref: '#/components/schemas/GeoJSONLineString'
+        properties:
+          type: object
           properties:
-            bl_id: B1
-            fn_fl_id: F1
+            bl_id:
+              type: string
+              example: B1
+            fn_fl_id:
+              type: string
+              example: F1
+            startPoint:
+              $ref: '#/components/schemas/GeoJSONPoint'
+            endPoint:
+              $ref: '#/components/schemas/GeoJSONPoint'
+            segmentId:
+              type: integer
+              example: 1
+            isPrivate:
+              type: boolean
+          required:
+            - bl_id
+            - fn_fl_id
+            - startPoint
+            - endPoint
+            - segmentId
+            - isPrivate
+      example:
+        type: Feature
+        geometry:
+          type: LineString
+          coordinates:
+            - - 7.657823
+              - 45.064254
+            - - 7.658123
+              - 45.064754
+        properties:
+          bl_id: B1
+          fn_fl_id: F1
+          startPoint:
+            type: Point
+            coordinates:
+              - 7.657823
+              - 45.064254
+          endPoint:
+            type: Point
+            coordinates:
+              - 7.658123
+              - 45.064754
+          segmentId: 1
+          isPrivate: false
     Place:
       type: object
       required:
