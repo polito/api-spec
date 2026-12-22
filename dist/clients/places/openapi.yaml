@@ -698,6 +698,7 @@ components:
                   - 7.658123
                   - 45.064754
               segmentId: 0
+              nextTransition: elevator
               isPrivate: false
     NavigationResponseFeature:
       type: object
@@ -731,6 +732,12 @@ components:
               minimum: 0
               description: Zero-based segment index in traversal order.
               example: 0
+            nextTransition:
+              allOf:
+                - $ref: '#/components/schemas/NavigationTransition'
+              nullable: true
+              description: Transition required to reach the next segment.* Null for the last segment.
+              example: elevator
             isPrivate:
               type: boolean
           required:
@@ -739,6 +746,7 @@ components:
             - startPoint
             - endPoint
             - segmentId
+            - nextTransition
             - isPrivate
       example:
         type: Feature
@@ -763,7 +771,16 @@ components:
               - 7.658123
               - 45.064754
           segmentId: 0
+          nextTransition: elevator
           isPrivate: false
+    NavigationTransition:
+      type: string
+      enum:
+        - walk
+        - stairs
+        - elevator
+        - mixed
+        - unknown
     Place:
       type: object
       required:

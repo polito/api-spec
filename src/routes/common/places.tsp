@@ -74,6 +74,14 @@ model GeoJSONLineString {
   coordinates: GeoJSONPosition[];
 }
 
+enum NavigationTransition {
+  walk: "walk",
+  stairs: "stairs",
+  elevator: "elevator",
+  mixed: "mixed",
+  `unknown`: "unknown",
+}
+
 @example(_ex_navigation_response_feature)
 model NavigationResponseFeature {
   @example("Feature")
@@ -94,6 +102,10 @@ model NavigationResponseFeature {
     @minValue(0)
     @example(0)
     segmentId: integer;
+
+    /** Transition required to reach the next segment.* Null for the last segment. */
+    @example(NavigationTransition.elevator)
+    nextTransition: NavigationTransition | null;
 
     isPrivate: boolean;
   };

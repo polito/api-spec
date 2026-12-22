@@ -30,6 +30,7 @@ const _ex_navigation_response_feature = #{
     startPoint: _ex_geo_json_point,
     endPoint: #{ type: "Point", coordinates: #[7.658123, 45.064754] },
     segmentId: 0,
+    nextTransition: NavigationTransition.elevator,
     isPrivate: false,
   },
 };
