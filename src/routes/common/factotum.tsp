@@ -45,7 +45,7 @@ model IssueCategory {
 }
 
 /**
- * Minimal view of an incident: id, date, place and issue category id.
+ * Minimal view of an incident: id, date, status, place and issue category id.
  * Category details are retrieved from `/incidents/categories`. Faculty
  * extends this model with the full details.
  */
@@ -53,6 +53,7 @@ model IssueCategory {
 model IncidentOverview {
   id: string;
   date: utcDateTime;
+  status: IncidentStatus;
   issueCategoryId: string;
   place: PlaceIds;
 }
@@ -86,7 +87,7 @@ interface Factotum {
   ): OkDataResponse<IssueCategory[]> | BaseErrors;
 
   /**
-   * Lists incidents in minimal view (id, date, issue category id). If the
+   * Lists incidents in minimal view (id, date, status, issue category id). If the
    * place filters are specified, returns only the incidents associated with
    * that place (useful for consulting the history before opening a new one);
    * without filters it returns all the incidents of the authenticated user.

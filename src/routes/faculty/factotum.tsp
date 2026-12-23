@@ -23,13 +23,12 @@ model IncidentAttachment {
 
 /**
  * Full incident on the faculty side: extends `IncidentOverview` with
- * description, status and attachments. Category details are retrieved
+ * description and attachments. Category details are retrieved
  * from the relevant endpoint.
  */
 @example(_ex_incident)
 model Incident extends IncidentOverview {
   description: string;
-  status: IncidentStatus;
   attachments: IncidentAttachment[];
 }
 

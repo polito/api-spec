@@ -77,6 +77,7 @@ const _ex_predefined_descriptions = #[
 const _ex_incident_overview = #{
   id: "INC-2026-0042",
   date: utcDateTime.fromISO("2026-04-20T18:30:00Z"),
+  status: IncidentStatus.new,
   issueCategoryId: "IDRAULICO",
   place: _ex_place_id,
 };
@@ -90,6 +91,7 @@ const _ex_listIncidents_resp = #{
         #{
           id: "INC-2026-0039",
           date: utcDateTime.fromISO("2026-01-25T15:09:00Z"),
+          status: IncidentStatus.resolved,
           issueCategoryId: "ELETTRICO",
           place: _ex_place_id,
         }

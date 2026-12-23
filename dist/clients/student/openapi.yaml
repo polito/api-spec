@@ -1545,7 +1545,7 @@ paths:
       operationId: Factotum_listIncidents
       summary: List incidents | Elenca segnalazioni
       description: |-
-        Lists incidents in minimal view (id, date, issue category id). If the
+        Lists incidents in minimal view (id, date, status, issue category id). If the
         place filters are specified, returns only the incidents associated with
         that place (useful for consulting the history before opening a new one);
         without filters it returns all the incidents of the authenticated user.
@@ -1586,6 +1586,7 @@ paths:
                 data:
                   - id: INC-2026-0042
                     date: '2026-04-20T18:30:00Z'
+                    status: new
                     issueCategoryId: IDRAULICO
                     place:
                       siteId: TO_CIT
@@ -1594,6 +1595,7 @@ paths:
                       roomId: '017'
                   - id: INC-2026-0039
                     date: '2026-01-25T15:09:00Z'
+                    status: resolved
                     issueCategoryId: ELETTRICO
                     place:
                       siteId: TO_CIT
@@ -5522,6 +5524,7 @@ components:
       required:
         - id
         - date
+        - status
         - issueCategoryId
         - place
       properties:
@@ -5530,17 +5533,20 @@ components:
         date:
           type: string
           format: date-time
+        status:
+          $ref: '#/components/schemas/IncidentStatus'
         issueCategoryId:
           type: string
         place:
           $ref: '#/components/schemas/PlaceIds'
       description: |-
-        Minimal view of an incident: id, date, place and issue category id.
+        Minimal view of an incident: id, date, status, place and issue category id.
         Category details are retrieved from `/incidents/categories`. Faculty
         extends this model with the full details.
       example:
         id: INC-2026-0042
         date: '2026-04-20T18:30:00Z'
+        status: new
         issueCategoryId: IDRAULICO
         place:
           siteId: TO_CIT
