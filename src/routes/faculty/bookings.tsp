@@ -223,6 +223,30 @@ enum DayOfWeek {
   saturday: 6,
 }
 
+/** One existing departmental event or one occurrence of a recurrence booked
+ * for the specified requester. Teaching calendar events are excluded.
+ */
+model DepartmentalSpaceUserBooking {
+  /** Calendar event identifier, including for a recurring occurrence. */
+  id: integer;
+
+  /** Recurrence series identifier; null for an event that does not recur. */
+  recurrenceId: integer | null;
+
+  isPubliclyVisible: boolean;
+  space: DepartmentalSpaceRef;
+  placeId: string;
+  seatsOccupied: integer;
+  type: IdLabel<integer>;
+  note: string;
+  details: DepartmentalSpaceDepartmentEventDetails;
+
+  /** Start and end of this event or occurrence in UTC. */
+  startsAt: utcDateTime;
+
+  endsAt: utcDateTime;
+}
+
 /** Descriptive fields shared by event and recurrence requests. Recurrence updates cannot change dates, weekdays or times. | Campi descrittivi condivisi tra richieste di eventi e ricorrenze. La modifica di una ricorrenza non consente di cambiare date, giorni di ricorrenza o orari. */
 model UpdateSpaceRecurrenceRequest {
   /** Requester's ID (matricola), without the user-type prefix; corresponds to MatRichiedente. Required on creation and update; may differ from the authenticated caller. | Matricola dell'utente richiedente, senza prefisso del tipo utente. Obbligatoria in creazione e modifica; può differire dal chiamante autenticato. */
@@ -443,6 +467,19 @@ interface DepartmentalSpacesService {
     403,
     "The user is not enabled for the requested space. | L’utente non è abilitato sullo spazio richiesto."
   >;
+
+  @route("/users/{userId}/bookings")
+  @get
+  @summary("List a user's departmental space bookings | Elenca le prenotazioni di spazi dipartimentali di un utente")
+  @opExample(_ex_getUserDepartmentalSpaceBookings_resp)
+  @doc("List existing departmental bookings made for the specified user (requestedBy), across all spaces. Each single event and each occurrence of a recurrence is returned separately if it overlaps the inclusive date range. A non-null recurrenceId identifies an occurrence of a recurrence. Dates in the filter are interpreted in Europe/Rome. | Elenca le prenotazioni dipartimentali esistenti intestate all'utente indicato (requestedBy), per tutti gli spazi. Ogni evento singolo e ogni occorrenza di una ricorrenza sono restituiti separatamente se intersecano l'intervallo inclusivo. Un recurrenceId non nullo identifica un'occorrenza di una ricorrenza. Le date del filtro sono interpretate nel fuso Europe/Rome.")
+  getUserDepartmentalSpaceBookings(
+    /** Requester's ID (matricola), without the user-type prefix. */
+    @path userId: string,
+
+    @query fromDate: plainDate,
+    @query toDate: plainDate,
+  ): OkDataResponse<DepartmentalSpaceUserBooking[]> | DepartmentalSpaceErrors;
 
   @route("/event-types")
   @get

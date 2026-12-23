@@ -99,6 +99,72 @@ const _ex_getDepartmentalSpaceEvents_resp = #{
   },
 };
 
+const _ex_getUserDepartmentalSpaceBookings_resp = #{
+  parameters: #{
+    userId: "028889",
+    fromDate: plainDate.fromISO("2026-10-20"),
+    toDate: plainDate.fromISO("2026-10-26"),
+  },
+  returnType: #{
+    statusCode: 200,
+    body: #{
+      data: #[
+        #{
+          id: 9183864,
+          recurrenceId: null,
+          isPubliclyVisible: false,
+          space: _ex_departmental_space_ref,
+          placeId: _ex_departmental_space_place_id,
+          seatsOccupied: 10,
+          type: #{ id: 1, label: "Riunione" },
+          note: "Prepararsi in anticipo secondo documentazione inviata",
+          details: #{
+            description: "Riunione di dipartimento",
+            requestedBy: #{ id: "028889", name: "Mario Rossi" },
+            bookedBy: #{ id: "004435" },
+          },
+          startsAt: utcDateTime.fromISO("2026-10-20T08:00:00Z"),
+          endsAt: utcDateTime.fromISO("2026-10-20T09:30:00Z"),
+        },
+        #{
+          id: 9183867,
+          recurrenceId: 12962,
+          isPubliclyVisible: false,
+          space: _ex_departmental_space_ref,
+          placeId: _ex_departmental_space_place_id,
+          seatsOccupied: 10,
+          type: #{ id: 1, label: "Riunione" },
+          note: "Prepararsi in anticipo secondo documentazione inviata",
+          details: #{
+            description: "Riunione di dipartimento",
+            requestedBy: #{ id: "028889", name: "Mario Rossi" },
+            bookedBy: #{ id: "004435" },
+          },
+          startsAt: utcDateTime.fromISO("2026-10-20T10:00:00Z"),
+          endsAt: utcDateTime.fromISO("2026-10-20T11:30:00Z"),
+        },
+        #{
+          id: 9183868,
+          recurrenceId: 12962,
+          isPubliclyVisible: false,
+          space: _ex_departmental_space_ref,
+          placeId: _ex_departmental_space_place_id,
+          seatsOccupied: 10,
+          type: #{ id: 1, label: "Riunione" },
+          note: "Prepararsi in anticipo secondo documentazione inviata",
+          details: #{
+            description: "Riunione di dipartimento",
+            requestedBy: #{ id: "028889", name: "Mario Rossi" },
+            bookedBy: #{ id: "004435" },
+          },
+          startsAt: utcDateTime.fromISO("2026-10-22T10:00:00Z"),
+          endsAt: utcDateTime.fromISO("2026-10-22T11:30:00Z"),
+        }
+      ],
+    },
+  },
+};
+
 const _ex_getDepartmentalSpaceEventTypes_resp = #{
   returnType: #{
     statusCode: 200,

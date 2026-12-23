@@ -829,6 +829,134 @@ paths:
                 $ref: '#/components/schemas/DepartmentalSpaceErrorResponse'
       tags:
         - Departmental Spaces
+  /bookings/departmental-spaces/users/{userId}/bookings:
+    get:
+      operationId: DepartmentalSpacesService_getUserDepartmentalSpaceBookings
+      summary: List a user's departmental space bookings | Elenca le prenotazioni di spazi dipartimentali di un utente
+      description: List existing departmental bookings made for the specified user (requestedBy), across all spaces. Each single event and each occurrence of a recurrence is returned separately if it overlaps the inclusive date range. A non-null recurrenceId identifies an occurrence of a recurrence. Dates in the filter are interpreted in Europe/Rome. | Elenca le prenotazioni dipartimentali esistenti intestate all'utente indicato (requestedBy), per tutti gli spazi. Ogni evento singolo e ogni occorrenza di una ricorrenza sono restituiti separatamente se intersecano l'intervallo inclusivo. Un recurrenceId non nullo identifica un'occorrenza di una ricorrenza. Le date del filtro sono interpretate nel fuso Europe/Rome.
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          description: Requester's ID (matricola), without the user-type prefix.
+          schema:
+            type: string
+        - name: fromDate
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+          explode: false
+        - name: toDate
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DepartmentalSpaceUserBooking'
+                required:
+                  - data
+              example:
+                data:
+                  - id: 9183864
+                    recurrenceId: null
+                    isPubliclyVisible: false
+                    space:
+                      id: sala riunioni ISAD
+                      name: Sala riunioni ISAD
+                      description: Saletta ISIAD
+                    placeId: TO_CIT11_XP01_03XC
+                    seatsOccupied: 10
+                    type:
+                      id: 1
+                      label: Riunione
+                    note: Prepararsi in anticipo secondo documentazione inviata
+                    details:
+                      description: Riunione di dipartimento
+                      requestedBy:
+                        id: '028889'
+                        name: Mario Rossi
+                      bookedBy:
+                        id: '004435'
+                    startsAt: '2026-10-20T08:00:00Z'
+                    endsAt: '2026-10-20T09:30:00Z'
+                  - id: 9183867
+                    recurrenceId: 12962
+                    isPubliclyVisible: false
+                    space:
+                      id: sala riunioni ISAD
+                      name: Sala riunioni ISAD
+                      description: Saletta ISIAD
+                    placeId: TO_CIT11_XP01_03XC
+                    seatsOccupied: 10
+                    type:
+                      id: 1
+                      label: Riunione
+                    note: Prepararsi in anticipo secondo documentazione inviata
+                    details:
+                      description: Riunione di dipartimento
+                      requestedBy:
+                        id: '028889'
+                        name: Mario Rossi
+                      bookedBy:
+                        id: '004435'
+                    startsAt: '2026-10-20T10:00:00Z'
+                    endsAt: '2026-10-20T11:30:00Z'
+                  - id: 9183868
+                    recurrenceId: 12962
+                    isPubliclyVisible: false
+                    space:
+                      id: sala riunioni ISAD
+                      name: Sala riunioni ISAD
+                      description: Saletta ISIAD
+                    placeId: TO_CIT11_XP01_03XC
+                    seatsOccupied: 10
+                    type:
+                      id: 1
+                      label: Riunione
+                    note: Prepararsi in anticipo secondo documentazione inviata
+                    details:
+                      description: Riunione di dipartimento
+                      requestedBy:
+                        id: '028889'
+                        name: Mario Rossi
+                      bookedBy:
+                        id: '004435'
+                    startsAt: '2026-10-22T10:00:00Z'
+                    endsAt: '2026-10-22T11:30:00Z'
+        '400':
+          description: Invalid input. | Dati di input non validi.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepartmentalSpaceErrorResponse'
+        '403':
+          description: Insufficient permissions for this operation. | Permessi insufficienti per questa operazione.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepartmentalSpaceErrorResponse'
+        '500':
+          description: The operation failed because of an internal error. | Operazione fallita per un errore interno.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DepartmentalSpaceErrorResponse'
+      tags:
+        - Departmental Spaces
   /bookings/{bookingId}:
     delete:
       operationId: BookingsManagement_deleteBooking
@@ -3888,6 +4016,60 @@ components:
           description: Course instance identifier; corresponds to NumCor.
           example: 0
       description: Teaching event details (FlagDidattico = true).
+    DepartmentalSpaceUserBooking:
+      type: object
+      required:
+        - id
+        - recurrenceId
+        - isPubliclyVisible
+        - space
+        - placeId
+        - seatsOccupied
+        - type
+        - note
+        - details
+        - startsAt
+        - endsAt
+      properties:
+        id:
+          type: integer
+          description: Calendar event identifier, including for a recurring occurrence.
+        recurrenceId:
+          type: integer
+          nullable: true
+          description: Recurrence series identifier; null for an event that does not recur.
+        isPubliclyVisible:
+          type: boolean
+        space:
+          $ref: '#/components/schemas/DepartmentalSpaceRef'
+        placeId:
+          type: string
+        seatsOccupied:
+          type: integer
+        type:
+          type: object
+          required:
+            - id
+            - label
+          properties:
+            id:
+              type: integer
+            label:
+              type: string
+        note:
+          type: string
+        details:
+          $ref: '#/components/schemas/DepartmentalSpaceDepartmentEventDetails'
+        startsAt:
+          type: string
+          format: date-time
+          description: Start and end of this event or occurrence in UTC.
+        endsAt:
+          type: string
+          format: date-time
+      description: |-
+        One existing departmental event or one occurrence of a recurrence booked
+        for the specified requester. Teaching calendar events are excluded.
     Emergency:
       type: object
       required:
