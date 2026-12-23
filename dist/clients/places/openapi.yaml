@@ -61,6 +61,71 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
       tags:
         - Places
+  /directions/{startPlaceId}/to/{endPlaceId}:
+    get:
+      operationId: Directions_getDirections
+      summary: Get directions | Ottieni indicazioni
+      parameters:
+        - name: startPlaceId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: endPlaceId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: avoidStairs
+          in: query
+          required: false
+          description: Exclude edges marked as inaccessible.
+          schema:
+            type: boolean
+            default: false
+          explode: false
+        - name: usePrivate
+          in: query
+          required: false
+          description: |-
+            Disable the cost penalty for private paths.
+            When false, private paths may still be selected.
+          schema:
+            type: boolean
+            default: false
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/NavigationResponse'
+                required:
+                  - data
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The server cannot find the requested resource.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      tags:
+        - Places
   /v2/place-categories:
     get:
       operationId: PlaceCategories_getPlaceCategories
@@ -474,6 +539,55 @@ components:
         freeTo:
           type: string
           format: date-time
+    GeoJSONLineString:
+      type: object
+      required:
+        - type
+        - coordinates
+      properties:
+        type:
+          type: string
+          enum:
+            - LineString
+          example: LineString
+        coordinates:
+          type: array
+          items:
+            $ref: '#/components/schemas/GeoJSONPosition'
+          minItems: 2
+          example:
+            - - 7.657823
+              - 45.064254
+            - - 7.658123
+              - 45.064754
+    GeoJSONPoint:
+      type: object
+      required:
+        - type
+        - coordinates
+      properties:
+        type:
+          type: string
+          enum:
+            - Point
+          example: Point
+        coordinates:
+          $ref: '#/components/schemas/GeoJSONPosition'
+          description: Longitude, latitude (WGS 84).
+          example:
+            - 7.657823
+            - 45.064254
+      example:
+        type: Point
+        coordinates:
+          - 7.657823
+          - 45.064254
+    GeoJSONPosition:
+      type: array
+      items:
+        type: number
+      minItems: 2
+      maxItems: 2
     GeoJsonPolygon:
       type: object
       required:
@@ -517,6 +631,156 @@ components:
       example:
         latitude: 45.064254
         longitude: 7.657823
+    NavigationResponse:
+      type: object
+      required:
+        - type
+        - totDistance
+        - stairsCount
+        - elevatorsCount
+        - stepsCount
+        - features
+      properties:
+        type:
+          type: string
+          enum:
+            - FeatureCollection
+          example: FeatureCollection
+        totDistance:
+          type: number
+          minimum: 0
+          description: Total length of the returned path segments, in meters.
+          example: 1240
+        stairsCount:
+          type: integer
+          minimum: 0
+          example: 2
+        elevatorsCount:
+          type: integer
+          minimum: 0
+          example: 1
+        stepsCount:
+          type: integer
+          minimum: 0
+          example: 18
+        features:
+          type: array
+          items:
+            $ref: '#/components/schemas/NavigationResponseFeature'
+          minItems: 1
+          description: Path segments ordered from origin to destination.
+      example:
+        type: FeatureCollection
+        totDistance: 1240
+        stairsCount: 2
+        elevatorsCount: 1
+        stepsCount: 18
+        features:
+          - type: Feature
+            geometry:
+              type: LineString
+              coordinates:
+                - - 7.657823
+                  - 45.064254
+                - - 7.658123
+                  - 45.064754
+            properties:
+              bl_id: B1
+              fn_fl_id: F1
+              startPoint:
+                type: Point
+                coordinates:
+                  - 7.657823
+                  - 45.064254
+              endPoint:
+                type: Point
+                coordinates:
+                  - 7.658123
+                  - 45.064754
+              segmentId: 0
+              nextTransition: elevator
+              isPrivate: false
+    NavigationResponseFeature:
+      type: object
+      required:
+        - type
+        - geometry
+        - properties
+      properties:
+        type:
+          type: string
+          enum:
+            - Feature
+          example: Feature
+        geometry:
+          $ref: '#/components/schemas/GeoJSONLineString'
+        properties:
+          type: object
+          properties:
+            bl_id:
+              type: string
+              example: B1
+            fn_fl_id:
+              type: string
+              example: F1
+            startPoint:
+              $ref: '#/components/schemas/GeoJSONPoint'
+            endPoint:
+              $ref: '#/components/schemas/GeoJSONPoint'
+            segmentId:
+              type: integer
+              minimum: 0
+              description: Zero-based segment index in traversal order.
+              example: 0
+            nextTransition:
+              allOf:
+                - $ref: '#/components/schemas/NavigationTransition'
+              nullable: true
+              description: Transition required to reach the next segment.* Null for the last segment.
+              example: elevator
+            isPrivate:
+              type: boolean
+          required:
+            - bl_id
+            - fn_fl_id
+            - startPoint
+            - endPoint
+            - segmentId
+            - nextTransition
+            - isPrivate
+      example:
+        type: Feature
+        geometry:
+          type: LineString
+          coordinates:
+            - - 7.657823
+              - 45.064254
+            - - 7.658123
+              - 45.064754
+        properties:
+          bl_id: B1
+          fn_fl_id: F1
+          startPoint:
+            type: Point
+            coordinates:
+              - 7.657823
+              - 45.064254
+          endPoint:
+            type: Point
+            coordinates:
+              - 7.658123
+              - 45.064754
+          segmentId: 0
+          nextTransition: elevator
+          isPrivate: false
+    NavigationTransition:
+      type: string
+      enum:
+        - walk
+        - stairs
+        - elevator
+        - mixed
+        - unknown
     Place:
       type: object
       required:
