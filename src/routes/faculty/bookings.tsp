@@ -472,13 +472,16 @@ interface DepartmentalSpacesService {
   @get
   @summary("List a user's departmental space bookings | Elenca le prenotazioni di spazi dipartimentali di un utente")
   @opExample(_ex_getUserDepartmentalSpaceBookings_resp)
-  @doc("List existing departmental bookings made for the specified user (requestedBy), across all spaces. Each single event and each occurrence of a recurrence is returned separately if it overlaps the inclusive date range. A non-null recurrenceId identifies an occurrence of a recurrence. Dates in the filter are interpreted in Europe/Rome. | Elenca le prenotazioni dipartimentali esistenti intestate all'utente indicato (requestedBy), per tutti gli spazi. Ogni evento singolo e ogni occorrenza di una ricorrenza sono restituiti separatamente se intersecano l'intervallo inclusivo. Un recurrenceId non nullo identifica un'occorrenza di una ricorrenza. Le date del filtro sono interpretate nel fuso Europe/Rome.")
+  @doc("List departmental bookings made for the specified user (requestedBy), across all spaces. Each single event and each occurrence of a recurrence is returned separately if it overlaps the inclusive date range. A non-null recurrenceId identifies an occurrence of a recurrence. By default, only active bookings (endsAt after the time of the request) are returned; includePast also returns bookings that have ended. Dates in the filter are interpreted in Europe/Rome. | Elenca le prenotazioni dipartimentali intestate all'utente indicato (requestedBy), per tutti gli spazi. Ogni evento singolo e ogni occorrenza di una ricorrenza sono restituiti separatamente se intersecano l'intervallo inclusivo. Un recurrenceId non nullo identifica un'occorrenza di una ricorrenza. Per impostazione predefinita sono restituite solo le prenotazioni attive (endsAt successivo al momento della richiesta); includePast restituisce anche quelle terminate. Le date del filtro sono interpretate nel fuso Europe/Rome.")
   getUserDepartmentalSpaceBookings(
     /** Requester's ID (matricola), without the user-type prefix. */
     @path userId: string,
 
     @query fromDate: plainDate,
     @query toDate: plainDate,
+
+    /** Include bookings that have ended; false by default. | Include le prenotazioni terminate; false per impostazione predefinita. */
+    @query includePast?: boolean = false,
   ): OkDataResponse<DepartmentalSpaceUserBooking[]> | DepartmentalSpaceErrors;
 
   @route("/event-types")

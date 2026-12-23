@@ -104,6 +104,7 @@ const _ex_getUserDepartmentalSpaceBookings_resp = #{
     userId: "028889",
     fromDate: plainDate.fromISO("2026-10-20"),
     toDate: plainDate.fromISO("2026-10-26"),
+    includePast: true,
   },
   returnType: #{
     statusCode: 200,
